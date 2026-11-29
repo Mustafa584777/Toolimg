@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
       './public/**/*.png',
       './public/**/*.ico',
       './node_modules/firebase-tools/**',
+      './node_modules/@fontsource/**',
     ],
   },
   async redirects() {

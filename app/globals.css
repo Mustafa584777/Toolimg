@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+:root {
+  --font-jakarta: 'Plus Jakarta Sans';
+  --font-jetbrains-mono: 'JetBrains Mono';
+  --font-space-mono: 'Space Mono';
+}
+
 @theme inline {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
