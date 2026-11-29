@@ -7,11 +7,16 @@ interface SiloToolPageProps {
   params: Promise<{ pillar: string; tool: string }>;
 }
 
+export const dynamicParams = true;
+export const revalidate = 86400;
+
 export function generateStaticParams() {
-  return CORE_TOOLS.filter((t) => t.category !== 'ai-tools').map((t) => {
-    const [, pillar, tool] = t.href.split('/');
-    return { pillar, tool };
-  });
+  return CORE_TOOLS.filter((t) => t.category !== 'ai-tools')
+    .slice(0, 24)
+    .map((t) => {
+      const [, pillar, tool] = t.href.split('/');
+      return { pillar, tool };
+    });
 }
 
 export async function generateMetadata({

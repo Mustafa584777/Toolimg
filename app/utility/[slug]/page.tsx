@@ -10,8 +10,11 @@ interface UtilityPageProps {
   params: Promise<{ slug: string }>;
 }
 
+export const dynamicParams = true;
+export const revalidate = 86400;
+
 export function generateStaticParams() {
-  return EXTENDED_TOOLS.map((tool) => ({
+  return EXTENDED_TOOLS.slice(0, 24).map((tool) => ({
     slug: tool.slug,
   }));
 }

@@ -13,9 +13,9 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
-  // Allow access to remote image placeholder.
+  // Cloudflare Workers serves static assets from ASSETS binding; disable Next image optimization server proxy
   images: {
-    formats: ['image/avif', 'image/webp'],
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
@@ -26,6 +26,14 @@ const nextConfig: NextConfig = {
     ],
   },
   output: 'standalone',
+  outputFileTracingExcludes: {
+    '*': [
+      './public/assets/**',
+      './public/**/*.png',
+      './public/**/*.ico',
+      './node_modules/firebase-tools/**',
+    ],
+  },
   async redirects() {
     return [
       { source: '/about.html', destination: '/about', permanent: true },

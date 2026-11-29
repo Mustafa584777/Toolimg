@@ -15,11 +15,14 @@ interface PillarOrShortcutPageProps {
   params: Promise<{ pillar: string }>;
 }
 
+export const dynamicParams = true;
+export const revalidate = 86400;
+
 export function generateStaticParams() {
   return [
     ...SILO_PILLARS.map((p) => ({ pillar: p.id })),
     ...PROGRAMMATIC_SHORTCUTS.map((s) => ({ pillar: s.slug })),
-  ];
+  ].slice(0, 24);
 }
 
 export async function generateMetadata({

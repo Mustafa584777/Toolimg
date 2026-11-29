@@ -11,14 +11,26 @@ const HIGH_DEMAND_ERROR = 'This tool is in high demand. Please try later.';
 const SERVER_DEADLINE_MS = 13_000;
 const HEDGE_DELAYS_MS = [2800, 2400, 2200, 2000];
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-  httpOptions: {
-    headers: {
-      'User-Agent': 'aistudio-build',
+function getAiClient(): GoogleGenAI {
+  return new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY,
+    httpOptions: {
+      headers: {
+        'User-Agent': 'aistudio-build',
+      },
     },
-  },
-});
+  });
+}
+
+function arrayBufferToBase64(buffer: ArrayBuffer): string {
+  const bytes = new Uint8Array(buffer);
+  const chunkSize = 0x8000;
+  const chunks: string[] = [];
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    chunks.push(String.fromCharCode(...bytes.subarray(i, i + chunkSize)));
+  }
+  return btoa(chunks.join(''));
+}
 
 export type VisionToolType =
   | 'handwriting-to-text'
@@ -196,6 +208,7 @@ async function callVisionCandidate(
     config.responseMimeType = 'application/json';
   }
 
+  const ai = getAiClient();
   const response = await ai.models.generateContent({
     model: candidate.model,
     contents: {
@@ -327,8 +340,8 @@ async function parseVisionRequest(req: NextRequest): Promise<{
       return null;
     }
 
-    const buffer = Buffer.from(await imageEntry.arrayBuffer());
-    if (!buffer.byteLength) return null;
+    const arrayBuf = await imageEntry.arrayBuffer();
+    if (!arrayBuf.byteLength) return null;
 
     let options: VisionOptions | undefined;
     if (typeof rawOptions === 'string' && rawOptions.trim()) {
@@ -341,7 +354,7 @@ async function parseVisionRequest(req: NextRequest): Promise<{
 
     return {
       tool: rawTool,
-      cleanBase64: buffer.toString('base64'),
+      cleanBase64: arrayBufferToBase64(arrayBuf),
       mimeType: imageEntry.type || 'image/jpeg',
       options,
     };

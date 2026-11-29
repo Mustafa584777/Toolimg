@@ -7,8 +7,11 @@ interface CreatorToolPageProps {
   params: Promise<{ slug: string }>;
 }
 
+export const dynamicParams = true;
+export const revalidate = 86400;
+
 export function generateStaticParams() {
-  return CREATOR_TOOLS.map((t) => ({ slug: t.slug }));
+  return CREATOR_TOOLS.slice(0, 24).map((t) => ({ slug: t.slug }));
 }
 
 export async function generateMetadata({
