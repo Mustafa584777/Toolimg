@@ -39,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const pillar of SILO_PILLARS) {
     addEntry(pillar.href, 'weekly', 0.9);
   }
+  addEntry('/ocr', 'weekly', 0.9);
 
   // 3. All Tools (dynamically derived from CORE_TOOLS & CREATOR_TOOLS)
   for (const tool of CORE_TOOLS) {

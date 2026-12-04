@@ -177,7 +177,7 @@ export function HeroDropzone() {
 
     actions.push({
       label: 'Handwriting to Text',
-      href: '/tools/handwriting-to-text',
+      href: '/ocr/handwriting-to-text',
     });
     actions.push({
       label: 'Image to Code',

@@ -44,6 +44,16 @@ const nextConfig: NextConfig = {
       { source: '/refund-policy.html', destination: '/refund-policy', permanent: true },
       { source: '/terms.html', destination: '/terms', permanent: true },
       {
+        source: '/tools/handwriting-to-text',
+        destination: '/ocr/handwriting-to-text',
+        permanent: true,
+      },
+      {
+        source: '/tools/handwriting-to-text/',
+        destination: '/ocr/handwriting-to-text',
+        permanent: true,
+      },
+      {
         source: '/tools/gemini-image-to-prompt-2',
         destination: '/tools/gemini-image-to-prompt',
         permanent: true,

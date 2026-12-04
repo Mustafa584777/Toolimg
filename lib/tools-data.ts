@@ -3,6 +3,7 @@ export type SiloCategory =
   | 'convert'
   | 'social-resize'
   | 'privacy-dev'
+  | 'ocr'
   | 'ai-tools';
 
 export interface SiloPillar {
@@ -93,6 +94,7 @@ export interface CreatorToolRoute {
     | 'gemini-image-to-prompt';
   href: string;
   title: string;
+  h1Title?: string;
   metaTitle: string;
   description: string;
   mode:
@@ -146,21 +148,23 @@ export const SILO_PILLARS: SiloPillar[] = [
 export const CREATOR_TOOLS: CreatorToolRoute[] = [
   {
     slug: 'handwriting-to-text',
-    href: '/tools/handwriting-to-text',
+    href: '/ocr/handwriting-to-text',
     title: 'Handwriting to Text (OCR)',
-    metaTitle: 'Handwriting to Text OCR Online | toolimg.online',
+    h1Title: 'Handwriting to Text Converter Online Free',
+    metaTitle: 'Handwriting to Text Converter Online Free | AI Handwriting OCR',
     description:
-      'Convert handwritten notes, whiteboard snapshots, and scanned notebooks into clean editable text.',
+      'Use our handwriting to text converter online free to turn handwritten notes, cursive pages, and scans into editable text with a fast Handwriting to text AI free online scanner.',
     mode: 'handwriting-to-text',
-    badge: 'Smart Vision OCR',
+    badge: 'AI Handwriting OCR',
   },
   {
     slug: 'hindi-handwriting-to-text',
     href: '/tools/hindi-handwriting-to-text',
     title: 'Hindi Handwriting to Text',
-    metaTitle: 'Hindi Handwriting to Text (Devanagari OCR) | toolimg.online',
+    h1Title: 'Hindi Handwriting to Text Converter',
+    metaTitle: 'Hindi Handwriting to Text (Hindi Handwriting OCR) | toolimg.online',
     description:
-      'Transcribe handwritten Hindi (Devanagari) notes into clean Unicode text with optional English translation.',
+      'Convert handwritten notes to editable text with our free hindi handwriting ocr tool. Extract handwriting to text hindi accurately and translate writing to text online.',
     mode: 'hindi-handwriting-to-text',
     badge: 'Devanagari OCR',
   },
@@ -364,27 +368,27 @@ export const CORE_TOOLS: HubTool[] = [
   {
     id: 'handwriting-to-text',
     title: 'Handwriting to Text (OCR)',
-    benefit: 'Extract clean editable text from handwritten notes, notebooks, and whiteboards.',
-    href: '/tools/handwriting-to-text',
-    category: 'ai-tools',
+    benefit: 'Handwriting to text converter online free—turn handwritten notes into editable text.',
+    href: '/ocr/handwriting-to-text',
+    category: 'ocr',
     iconName: 'PenLine',
     mode: 'handwriting-to-text',
     tags: [
-      { label: 'Handwritten OCR', href: '/tools/handwriting-to-text' },
-      { label: 'Notes to TXT', href: '/tools/handwriting-to-text' },
+      { label: 'Handwritten to Text', href: '/ocr/handwriting-to-text' },
+      { label: 'AI OCR Scanner', href: '/ocr/handwriting-to-text' },
     ],
   },
   {
     id: 'hindi-handwriting-to-text',
     title: 'Hindi Handwriting to Text',
-    benefit: 'Transcribe Hindi (Devanagari) handwritten pages into Unicode text cleanly.',
+    benefit: 'Hindi handwriting OCR to convert handwritten notes to editable text and translate online.',
     href: '/tools/hindi-handwriting-to-text',
-    category: 'ai-tools',
+    category: 'ocr',
     iconName: 'Languages',
     mode: 'hindi-handwriting-to-text',
     tags: [
-      { label: 'Devanagari OCR', href: '/tools/hindi-handwriting-to-text' },
-      { label: 'Hindi Unicode', href: '/tools/hindi-handwriting-to-text' },
+      { label: 'Hindi OCR', href: '/tools/hindi-handwriting-to-text' },
+      { label: 'Translate Text', href: '/tools/hindi-handwriting-to-text' },
     ],
   },
   {
@@ -537,7 +541,7 @@ export const SILO_SHORTCUT_GROUPS: {
     title: 'OCR, Code & Privacy',
     href: '/privacy-dev',
     links: [
-      { label: 'Handwriting to Text (OCR)', href: '/tools/handwriting-to-text' },
+      { label: 'Handwriting to Text (OCR)', href: '/ocr/handwriting-to-text' },
       { label: 'Hindi Handwriting to Text', href: '/tools/hindi-handwriting-to-text' },
       { label: 'Image to Code Generator', href: '/tools/image-to-code' },
       { label: 'Gemini Image to Prompt', href: '/tools/gemini-image-to-prompt' },

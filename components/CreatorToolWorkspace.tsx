@@ -353,7 +353,7 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
 
         <div className="mx-auto mt-5 max-w-3xl text-center">
           <h1 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
-            {renderSplitHeadline(tool.title)}
+            {renderSplitHeadline(tool.h1Title ?? tool.title)}
           </h1>
           <p className="mx-auto mt-2.5 max-w-2xl text-sm leading-relaxed text-[#6B7280] sm:text-base">
             {tool.description}
@@ -896,26 +896,88 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
           </div>
         </div>
 
-        {/* Sibling /tools/* links */}
-        <div className="mt-12">
-          <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
-            More OCR, Code &amp; Creator Tools
-          </h2>
-          <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {CREATOR_TOOLS.filter((ct) => ct.slug !== tool.slug).map((ct) => (
+        {/* Reverse-Silo Internal Links */}
+        {tool.mode === 'handwriting-to-text' ? (
+          <div className="mt-12">
+            <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
+              Related OCR &amp; Hub Pages
+            </h2>
+            <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Link
-                key={ct.slug}
-                href={ct.href}
+                href="/"
                 className="card-orange-sheen rounded-2xl border border-[#E5E7EB] p-4 transition-all hover:-translate-y-0.5 hover:border-[#FDBA74]"
               >
                 <p className="text-sm font-bold text-[#111827]">
-                  {ct.title}
+                  toolimg.online Homepage
                 </p>
-                <p className="mt-1 text-xs text-[#6B7280]">{ct.description}</p>
+                <p className="mt-1 text-xs text-[#6B7280]">
+                  Return to the main toolimg.online hub to browse all free browser-based image &amp; OCR utilities.
+                </p>
               </Link>
-            ))}
+              <Link
+                href="/tools/hindi-handwriting-to-text"
+                className="card-orange-sheen rounded-2xl border border-[#E5E7EB] p-4 transition-all hover:-translate-y-0.5 hover:border-[#FDBA74]"
+              >
+                <p className="text-sm font-bold text-[#111827]">
+                  Hindi Handwriting to Text
+                </p>
+                <p className="mt-1 text-xs text-[#6B7280]">
+                  Convert Hindi handwritten notes (Devanagari script) to editable Unicode text or translate writing to text.
+                </p>
+              </Link>
+            </div>
           </div>
-        </div>
+        ) : tool.mode === 'hindi-handwriting-to-text' ? (
+          <div className="mt-12">
+            <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
+              Related OCR &amp; Hub Pages
+            </h2>
+            <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Link
+                href="/"
+                className="card-orange-sheen rounded-2xl border border-[#E5E7EB] p-4 transition-all hover:-translate-y-0.5 hover:border-[#FDBA74]"
+              >
+                <p className="text-sm font-bold text-[#111827]">
+                  toolimg.online Homepage
+                </p>
+                <p className="mt-1 text-xs text-[#6B7280]">
+                  Return to the main toolimg.online hub to explore all free online image &amp; OCR tools.
+                </p>
+              </Link>
+              <Link
+                href="/ocr/handwriting-to-text"
+                className="card-orange-sheen rounded-2xl border border-[#E5E7EB] p-4 transition-all hover:-translate-y-0.5 hover:border-[#FDBA74]"
+              >
+                <p className="text-sm font-bold text-[#111827]">
+                  Handwriting to Text Converter Online Free
+                </p>
+                <p className="mt-1 text-xs text-[#6B7280]">
+                  Extract English and multilingual handwritten notes into digital text with our AI handwriting OCR scanner.
+                </p>
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div className="mt-12">
+            <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
+              More OCR, Code &amp; Creator Tools
+            </h2>
+            <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {CREATOR_TOOLS.filter((ct) => ct.slug !== tool.slug).map((ct) => (
+                <Link
+                  key={ct.slug}
+                  href={ct.href}
+                  className="card-orange-sheen rounded-2xl border border-[#E5E7EB] p-4 transition-all hover:-translate-y-0.5 hover:border-[#FDBA74]"
+                >
+                  <p className="text-sm font-bold text-[#111827]">
+                    {ct.title}
+                  </p>
+                  <p className="mt-1 text-xs text-[#6B7280]">{ct.description}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

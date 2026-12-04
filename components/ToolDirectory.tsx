@@ -130,8 +130,13 @@ export function ToolDirectory() {
         count: CORE_TOOLS.filter((t) => t.category === p.id).length,
       })),
       {
+        id: 'ocr',
+        label: 'OCR & Handwriting',
+        count: CORE_TOOLS.filter((t) => t.category === 'ocr').length,
+      },
+      {
         id: 'ai-tools',
-        label: 'OCR, Code & Prompts',
+        label: 'Code & Prompts',
         count: CORE_TOOLS.filter((t) => t.category === 'ai-tools').length,
       },
     ],
