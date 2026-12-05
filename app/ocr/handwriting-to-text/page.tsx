@@ -181,18 +181,11 @@ export default function HandwritingToTextOcrPage() {
             </h2>
             <p className="mt-2 text-sm text-[#6B7280]">
               Before scanning, pick the preset above the upload zone that matches your paper source
-              or switch to our{' '}
-              <Link
-                href="/tools/hindi-handwriting-to-text"
-                className="font-semibold text-[#EA580C] underline underline-offset-2 hover:text-[#C2410C]"
-              >
-                hindi handwriting to text
-              </Link>{' '}
-              engine when acting as a{' '}
+              or switch to our Devanagari Hindi OCR engine below when acting as a{' '}
               <strong className="font-medium text-[#111827]">
                 Handwritten text translator AI tool
               </strong>{' '}
-              for Devanagari pages.
+              for Hindi pages.
             </p>
 
             <div className="mt-5 overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_1px_3px_rgba(17,24,39,0.04)]">
@@ -309,7 +302,7 @@ export default function HandwritingToTextOcrPage() {
             </div>
           </section>
 
-          {/* Strict Silo Footer Box: ONLY /ocr and /tools/hindi-handwriting-to-text (NO Homepage link) */}
+          {/* Strict Silo Footer Box: ONLY /ocr and /ocr/hindi-handwriting-to-text */}
           <section className="rounded-2xl border border-[#FED7AA] bg-[#FFF7ED]/60 p-6">
             <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
               Explore Our OCR Category Silo
@@ -320,7 +313,7 @@ export default function HandwritingToTextOcrPage() {
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Link
-                href="/tools/hindi-handwriting-to-text"
+                href="/ocr/hindi-handwriting-to-text"
                 className="btn-orange-gradient inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
               >
                 <span>hindi handwriting to text</span>

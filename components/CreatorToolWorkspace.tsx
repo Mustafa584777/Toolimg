@@ -338,23 +338,18 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 text-xs text-[#6B7280]"
           >
-            <Link
-              href={
-                tool.mode === 'handwriting-to-text' ||
-                tool.mode === 'hindi-handwriting-to-text'
-                  ? '/ocr'
-                  : '/'
-              }
-              className="inline-flex items-center gap-1 font-medium text-[#111827] hover:text-[#EA580C]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>
-                {tool.mode === 'handwriting-to-text' ||
-                tool.mode === 'hindi-handwriting-to-text'
-                  ? 'OCR Archive'
-                  : 'All Tools'}
-              </span>
-            </Link>
+            {tool.mode === 'handwriting-to-text' ||
+            tool.mode === 'hindi-handwriting-to-text' ? (
+              <span className="font-medium text-[#111827]">OCR Archive</span>
+            ) : (
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1 font-medium text-[#111827] hover:text-[#EA580C]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>All Tools</span>
+              </Link>
+            )}
             <span aria-hidden="true">/</span>
             <span className="text-[#9CA3AF]">{tool.title}</span>
           </nav>

@@ -54,6 +54,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/tools/hindi-handwriting-to-text',
+        destination: '/ocr/hindi-handwriting-to-text',
+        permanent: true,
+      },
+      {
+        source: '/tools/hindi-handwriting-to-text/',
+        destination: '/ocr/hindi-handwriting-to-text',
+        permanent: true,
+      },
+      {
         source: '/tools/gemini-image-to-prompt-2',
         destination: '/tools/gemini-image-to-prompt',
         permanent: true,

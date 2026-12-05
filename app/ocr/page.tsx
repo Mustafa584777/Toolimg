@@ -116,13 +116,13 @@ export default function OcrSiloPage() {
             <div>
               <div className="flex items-start justify-between">
                 <Link
-                  href="/tools/hindi-handwriting-to-text"
+                  href="/ocr/hindi-handwriting-to-text"
                   className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#FED7AA] bg-[#FFF7ED] text-[#EA580C]"
                 >
                   <Languages className="h-5 w-5" aria-hidden="true" />
                 </Link>
                 <Link
-                  href="/tools/hindi-handwriting-to-text"
+                  href="/ocr/hindi-handwriting-to-text"
                   aria-label="Open Hindi Handwriting to Text"
                   className="p-1.5 text-[#9CA3AF] group-hover:text-[#EA580C]"
                 >
@@ -130,7 +130,7 @@ export default function OcrSiloPage() {
                 </Link>
               </div>
               <h2 className="mt-4 font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
-                <Link href="/tools/hindi-handwriting-to-text" className="hover:text-[#EA580C]">
+                <Link href="/ocr/hindi-handwriting-to-text" className="hover:text-[#EA580C]">
                   Hindi Handwriting to Text
                 </Link>
               </h2>
@@ -153,7 +153,7 @@ export default function OcrSiloPage() {
 
             <div className="mt-5 border-t border-[#F3F4F6] pt-4">
               <Link
-                href="/tools/hindi-handwriting-to-text"
+                href="/ocr/hindi-handwriting-to-text"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#EA580C] hover:text-[#C2410C]"
               >
                 <span>Open hindi handwriting to text tool</span>

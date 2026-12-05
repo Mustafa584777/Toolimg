@@ -159,7 +159,7 @@ export const CREATOR_TOOLS: CreatorToolRoute[] = [
   },
   {
     slug: 'hindi-handwriting-to-text',
-    href: '/tools/hindi-handwriting-to-text',
+    href: '/ocr/hindi-handwriting-to-text',
     title: 'Hindi Handwriting to Text',
     h1Title: 'Hindi Handwriting to Text Converter',
     metaTitle: 'Hindi Handwriting to Text (Hindi Handwriting OCR) | toolimg.online',

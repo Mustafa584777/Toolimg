@@ -39,7 +39,7 @@ const privacyPolicySpec: LegalPageSpec = {
     {
       heading: '2. AI Vision & OCR Tools',
       paragraphs: [
-        'When you explicitly invoke an AI-assisted tool (/ocr/handwriting-to-text, /tools/hindi-handwriting-to-text/, /tools/image-to-code/, or /tools/gemini-image-to-prompt/), the selected image is sent securely over HTTPS to our server endpoint solely to perform the requested OCR, code generation, or prompt analysis.',
+        'When you explicitly invoke an AI-assisted tool (/ocr/handwriting-to-text, /ocr/hindi-handwriting-to-text, /tools/image-to-code/, or /tools/gemini-image-to-prompt/), the selected image is sent securely over HTTPS to our server endpoint solely to perform the requested OCR, code generation, or prompt analysis.',
         'toolimg.online does not permanently store, index, sell, or publish uploaded images on our servers.',
       ],
     },
