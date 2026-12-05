@@ -108,7 +108,10 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
   const [copied, setCopied] = useState(false);
 
   // Specific options
-  const [includeEnglishTranslation, setIncludeEnglishTranslation] = useState(false);
+  const [scanSource, setScanSource] = useState<'notes' | 'whiteboard' | 'forms'>('notes');
+  const [hindiOutputMode, setHindiOutputMode] = useState<
+    'unicode' | 'translate' | 'hinglish'
+  >('unicode');
   const [codeStack, setCodeStack] = useState<
     'html-tailwind' | 'react-tailwind' | 'html-css'
   >('html-tailwind');
@@ -245,7 +248,8 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
         JSON.stringify({
           codeStack,
           promptStyle,
-          includeEnglishTranslation,
+          scanSource,
+          hindiOutputMode,
         })
       );
 
@@ -335,11 +339,21 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
             className="flex flex-wrap items-center gap-2 text-xs text-[#6B7280]"
           >
             <Link
-              href="/"
+              href={
+                tool.mode === 'handwriting-to-text' ||
+                tool.mode === 'hindi-handwriting-to-text'
+                  ? '/ocr'
+                  : '/'
+              }
               className="inline-flex items-center gap-1 font-medium text-[#111827] hover:text-[#EA580C]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>All Tools</span>
+              <span>
+                {tool.mode === 'handwriting-to-text' ||
+                tool.mode === 'hindi-handwriting-to-text'
+                  ? 'OCR Archive'
+                  : 'All Tools'}
+              </span>
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-[#9CA3AF]">{tool.title}</span>
@@ -361,6 +375,66 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
         </div>
 
         {/* Horizontal Format / Mode Strip Above Upload Box */}
+        {tool.mode === 'handwriting-to-text' && (
+          <div className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
+              Scan Preset:
+            </span>
+            {[
+              { id: 'notes' as const, label: 'Notebook & Cursive' },
+              { id: 'whiteboard' as const, label: 'Whiteboard & Lecture' },
+              { id: 'forms' as const, label: 'Forms & Receipts' },
+            ].map((opt) => {
+              const active = scanSource === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setScanSource(opt.id)}
+                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                    active
+                      ? 'border-[#F97316] bg-[#FFF7ED] text-[#C2410C] shadow-[0_1px_3px_rgba(249,115,22,0.15)]'
+                      : 'border-[#E5E7EB] bg-white text-[#4B5563] hover:border-[#FDBA74]'
+                  }`}
+                >
+                  {active && <Check className="h-3 w-3 text-[#EA580C]" aria-hidden="true" />}
+                  <span>{opt.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {tool.mode === 'hindi-handwriting-to-text' && (
+          <div className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
+              Devanagari Mode:
+            </span>
+            {[
+              { id: 'unicode' as const, label: 'Hindi Unicode Only' },
+              { id: 'translate' as const, label: 'Hindi + English Translation' },
+              { id: 'hinglish' as const, label: 'Hindi + Hinglish Script' },
+            ].map((opt) => {
+              const active = hindiOutputMode === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setHindiOutputMode(opt.id)}
+                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                    active
+                      ? 'border-[#F97316] bg-[#FFF7ED] text-[#C2410C] shadow-[0_1px_3px_rgba(249,115,22,0.15)]'
+                      : 'border-[#E5E7EB] bg-white text-[#4B5563] hover:border-[#FDBA74]'
+                  }`}
+                >
+                  {active && <Check className="h-3 w-3 text-[#EA580C]" aria-hidden="true" />}
+                  <span>{opt.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         {tool.mode === 'image-to-code' && (
           <div className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
@@ -704,17 +778,29 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
             {/* Tool-specific controls */}
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
               {tool.mode === 'hindi-handwriting-to-text' && (
-                <label className="inline-flex items-center gap-2 text-xs font-medium text-[#111827]">
-                  <input
-                    type="checkbox"
-                    checked={includeEnglishTranslation}
-                    onChange={(e) =>
-                      setIncludeEnglishTranslation(e.target.checked)
-                    }
-                    className="h-4 w-4 rounded border-[#D1D5DB] accent-[#EA580C]"
-                  />
-                  <span>Also include English translation below Hindi text</span>
-                </label>
+                <p className="text-xs text-[#6B7280]">
+                  Active mode:{' '}
+                  <span className="font-semibold text-[#111827]">
+                    {hindiOutputMode === 'translate'
+                      ? 'Hindi Unicode + English Translation'
+                      : hindiOutputMode === 'hinglish'
+                      ? 'Hindi Unicode + Hinglish'
+                      : 'Pure Devanagari Unicode'}
+                  </span>
+                </p>
+              )}
+
+              {tool.mode === 'handwriting-to-text' && (
+                <p className="text-xs text-[#6B7280]">
+                  Active scanner preset:{' '}
+                  <span className="font-semibold text-[#111827]">
+                    {scanSource === 'whiteboard'
+                      ? 'Whiteboard & Lecture'
+                      : scanSource === 'forms'
+                      ? 'Forms & Receipts'
+                      : 'Notebook & Cursive'}
+                  </span>
+                </p>
               )}
 
               <button
@@ -733,7 +819,9 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
                     ? 'Generate Code'
                     : tool.mode === 'gemini-image-to-prompt'
                     ? 'Generate Prompt'
-                    : 'Extract Text'}
+                    : tool.mode === 'hindi-handwriting-to-text'
+                    ? 'Extract Hindi Text'
+                    : 'Scan Handwriting'}
                 </span>
               </button>
             </div>
@@ -747,10 +835,17 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
             {textOutput && (
               <div className="mt-6 space-y-3 border-t border-[#F3F4F6] pt-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="text-xs font-bold text-[#111827]">
                       Extracted Output
                     </span>
+                    {(tool.mode === 'handwriting-to-text' ||
+                      tool.mode === 'hindi-handwriting-to-text') && (
+                      <span className="rounded-lg bg-[#FFF7ED] px-2 py-0.5 font-mono text-[11px] font-medium text-[#C2410C] tabular-nums">
+                        {textOutput.trim().split(/\s+/).filter(Boolean).length} words &middot;{' '}
+                        {textOutput.split(/\r?\n/).length} lines
+                      </span>
+                    )}
                     {tool.mode === 'image-to-code' &&
                       codeStack !== 'react-tailwind' && (
                         <div className="ml-2 flex rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-0.5">
@@ -782,7 +877,25 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
                       )}
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {tool.mode === 'handwriting-to-text' && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setTextOutput((prev) =>
+                            prev
+                              .replace(/\r\n/g, '\n')
+                              .replace(/([^\n])\n([^\n])/g, '$1 $2')
+                              .replace(/\n{3,}/g, '\n\n')
+                              .trim()
+                          )
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#FDBA74] hover:bg-[#FFF7ED]"
+                      >
+                        <span>Merge Line Wraps</span>
+                      </button>
+                    )}
+
                     <button
                       type="button"
                       onClick={handleCopy}
@@ -800,6 +913,23 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
                         </>
                       )}
                     </button>
+
+                    {tool.mode === 'hindi-handwriting-to-text' && (
+                      <a
+                        href={`data:application/msword;charset=utf-8,${encodeURIComponent(
+                          `<!DOCTYPE html><html><head><meta charset="utf-8" /><style>body{font-family:"Noto Sans Devanagari","Mangal",Arial,sans-serif;font-size:14pt;line-height:1.7;white-space:pre-wrap;}</style></head><body>${textOutput
+                            .replace(/&/g, '&amp;')
+                            .replace(/</g, '&lt;')
+                            .replace(/>/g, '&gt;')}</body></html>`
+                        )}`}
+                        download="hindi-handwriting-to-text.doc"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-3 py-1.5 text-xs font-semibold text-[#C2410C] hover:bg-[#FFEDD5]"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        <span>Download .DOC (Word)</span>
+                      </a>
+                    )}
+
                     <a
                       href={`data:text/plain;charset=utf-8,${encodeURIComponent(
                         textOutput
@@ -810,7 +940,7 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
                       className="inline-flex items-center gap-1.5 rounded-xl bg-[#059669] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#047857]"
                     >
                       <Download className="h-3.5 w-3.5" />
-                      <span>Download</span>
+                      <span>Download .{tool.mode === 'image-to-code' ? 'HTML' : 'TXT'}</span>
                     </a>
                   </div>
                 </div>
@@ -841,143 +971,89 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
           </div>
         )}
 
-        {/* 4-Step Workflow Strip */}
-        <div className="mt-12">
-          <div className="text-center">
-            <h2 className="font-[family-name:var(--font-display)] text-xl font-extrabold text-[#111827] sm:text-2xl">
-              How {tool.title} Works in{' '}
-              <span className="text-orange-gradient">4 Simple Steps</span>
-            </h2>
-            <p className="mt-1.5 text-xs text-[#6B7280] sm:text-sm">
-              Clean, production-ready output in seconds
-            </p>
-          </div>
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                step: 'STEP 01',
-                title: 'Provide Your Input',
-                copy:
-                  tool.mode === 'html-to-image'
-                    ? 'Edit or paste your HTML markup and CSS styles into the live workspace.'
-                    : 'Upload, paste (Ctrl+V), or test a built-in sample image in one click.',
-              },
-              {
-                step: 'STEP 02',
-                title: 'Choose Output Format',
-                copy: 'Select your target framework, prompt structure, or export dimensions.',
-              },
-              {
-                step: 'STEP 03',
-                title: 'Instant Conversion',
-                copy: 'Generate clean code, structured text, or crisp Retina exports immediately.',
-              },
-              {
-                step: 'STEP 04',
-                title: 'Copy or Download',
-                copy: 'Preview live output, copy to clipboard, or save files directly to disk.',
-              },
-            ].map((item) => (
-              <div
-                key={item.step}
-                className="card-orange-sheen rounded-2xl border border-[#E5E7EB] p-5 shadow-[0_1px_3px_rgba(17,24,39,0.04)]"
-              >
-                <span className="font-mono text-[11px] font-semibold text-[#EA580C]">
-                  {item.step}
-                </span>
-                <h3 className="mt-2 font-[family-name:var(--font-display)] text-sm font-bold text-[#111827]">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#6B7280]">
-                  {item.copy}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Reverse-Silo Internal Links */}
-        {tool.mode === 'handwriting-to-text' ? (
-          <div className="mt-12">
-            <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
-              Related OCR &amp; Hub Pages
-            </h2>
-            <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Link
-                href="/"
-                className="card-orange-sheen rounded-2xl border border-[#E5E7EB] p-4 transition-all hover:-translate-y-0.5 hover:border-[#FDBA74]"
-              >
-                <p className="text-sm font-bold text-[#111827]">
-                  toolimg.online Homepage
-                </p>
-                <p className="mt-1 text-xs text-[#6B7280]">
-                  Return to the main toolimg.online hub to browse all free browser-based image &amp; OCR utilities.
-                </p>
-              </Link>
-              <Link
-                href="/tools/hindi-handwriting-to-text"
-                className="card-orange-sheen rounded-2xl border border-[#E5E7EB] p-4 transition-all hover:-translate-y-0.5 hover:border-[#FDBA74]"
-              >
-                <p className="text-sm font-bold text-[#111827]">
-                  Hindi Handwriting to Text
-                </p>
-                <p className="mt-1 text-xs text-[#6B7280]">
-                  Convert Hindi handwritten notes (Devanagari script) to editable Unicode text or translate writing to text.
-                </p>
-              </Link>
-            </div>
-          </div>
-        ) : tool.mode === 'hindi-handwriting-to-text' ? (
-          <div className="mt-12">
-            <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
-              Related OCR &amp; Hub Pages
-            </h2>
-            <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Link
-                href="/"
-                className="card-orange-sheen rounded-2xl border border-[#E5E7EB] p-4 transition-all hover:-translate-y-0.5 hover:border-[#FDBA74]"
-              >
-                <p className="text-sm font-bold text-[#111827]">
-                  toolimg.online Homepage
-                </p>
-                <p className="mt-1 text-xs text-[#6B7280]">
-                  Return to the main toolimg.online hub to explore all free online image &amp; OCR tools.
-                </p>
-              </Link>
-              <Link
-                href="/ocr/handwriting-to-text"
-                className="card-orange-sheen rounded-2xl border border-[#E5E7EB] p-4 transition-all hover:-translate-y-0.5 hover:border-[#FDBA74]"
-              >
-                <p className="text-sm font-bold text-[#111827]">
-                  Handwriting to Text Converter Online Free
-                </p>
-                <p className="mt-1 text-xs text-[#6B7280]">
-                  Extract English and multilingual handwritten notes into digital text with our AI handwriting OCR scanner.
-                </p>
-              </Link>
-            </div>
-          </div>
-        ) : (
-          <div className="mt-12">
-            <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
-              More OCR, Code &amp; Creator Tools
-            </h2>
-            <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {CREATOR_TOOLS.filter((ct) => ct.slug !== tool.slug).map((ct) => (
-                <Link
-                  key={ct.slug}
-                  href={ct.href}
-                  className="card-orange-sheen rounded-2xl border border-[#E5E7EB] p-4 transition-all hover:-translate-y-0.5 hover:border-[#FDBA74]"
-                >
-                  <p className="text-sm font-bold text-[#111827]">
-                    {ct.title}
+        {tool.mode !== 'handwriting-to-text' &&
+          tool.mode !== 'hindi-handwriting-to-text' && (
+            <>
+              {/* 4-Step Workflow Strip */}
+              <div className="mt-12">
+                <div className="text-center">
+                  <h2 className="font-[family-name:var(--font-display)] text-xl font-extrabold text-[#111827] sm:text-2xl">
+                    How {tool.title} Works in{' '}
+                    <span className="text-orange-gradient">4 Simple Steps</span>
+                  </h2>
+                  <p className="mt-1.5 text-xs text-[#6B7280] sm:text-sm">
+                    Clean, production-ready output in seconds
                   </p>
-                  <p className="mt-1 text-xs text-[#6B7280]">{ct.description}</p>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
+                </div>
+                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {[
+                    {
+                      step: 'STEP 01',
+                      title: 'Provide Your Input',
+                      copy:
+                        tool.mode === 'html-to-image'
+                          ? 'Edit or paste your HTML markup and CSS styles into the live workspace.'
+                          : 'Upload, paste (Ctrl+V), or test a built-in sample image in one click.',
+                    },
+                    {
+                      step: 'STEP 02',
+                      title: 'Choose Output Format',
+                      copy: 'Select your target framework, prompt structure, or export dimensions.',
+                    },
+                    {
+                      step: 'STEP 03',
+                      title: 'Instant Conversion',
+                      copy: 'Generate clean code, structured text, or crisp Retina exports immediately.',
+                    },
+                    {
+                      step: 'STEP 04',
+                      title: 'Copy or Download',
+                      copy: 'Preview live output, copy to clipboard, or save files directly to disk.',
+                    },
+                  ].map((item) => (
+                    <div
+                      key={item.step}
+                      className="card-orange-sheen rounded-2xl border border-[#E5E7EB] p-5 shadow-[0_1px_3px_rgba(17,24,39,0.04)]"
+                    >
+                      <span className="font-mono text-[11px] font-semibold text-[#EA580C]">
+                        {item.step}
+                      </span>
+                      <h3 className="mt-2 font-[family-name:var(--font-display)] text-sm font-bold text-[#111827]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#6B7280]">
+                        {item.copy}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-12">
+                <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
+                  More OCR, Code &amp; Creator Tools
+                </h2>
+                <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  {CREATOR_TOOLS.filter((ct) => ct.slug !== tool.slug).map(
+                    (ct) => (
+                      <Link
+                        key={ct.slug}
+                        href={ct.href}
+                        className="card-orange-sheen rounded-2xl border border-[#E5E7EB] p-4 transition-all hover:-translate-y-0.5 hover:border-[#FDBA74]"
+                      >
+                        <p className="text-sm font-bold text-[#111827]">
+                          {ct.title}
+                        </p>
+                        <p className="mt-1 text-xs text-[#6B7280]">
+                          {ct.description}
+                        </p>
+                      </Link>
+                    )
+                  )}
+                </div>
+              </div>
+            </>
+          )}
       </div>
     </div>
   );

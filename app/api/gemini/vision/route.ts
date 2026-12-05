@@ -41,6 +41,8 @@ export type VisionToolType =
 interface VisionOptions {
   codeStack?: 'html-tailwind' | 'react-tailwind' | 'html-css';
   promptStyle?: 'midjourney' | 'stable-diffusion' | 'video' | 'json';
+  scanSource?: 'notes' | 'whiteboard' | 'forms';
+  hindiOutputMode?: 'unicode' | 'translate' | 'hinglish';
   includeEnglishTranslation?: boolean;
 }
 
@@ -91,24 +93,39 @@ function buildInstruction(
   options?: VisionOptions
 ): { systemInstruction: string; userPrompt: string; expectJson: boolean } {
   switch (tool) {
-    case 'handwriting-to-text':
+    case 'handwriting-to-text': {
+      const scanSource = options?.scanSource ?? 'notes';
+      const sourceInstruction =
+        scanSource === 'whiteboard'
+          ? 'This image is a whiteboard, chalkboard, or lecture slide. Preserve headings, bullet hierarchies, numbered points, and diagram labels cleanly.'
+          : scanSource === 'forms'
+          ? 'This image is a handwritten receipt, invoice, checklist, or form. Preserve field labels, dates, numbers, and tabular row alignment accurately.'
+          : 'This image contains handwritten notebook pages, letters, or cursive/print notes. Preserve paragraph breaks, punctuation, and natural reading order.';
       return {
         systemInstruction:
-          'You are a high-precision OCR transcription engine. Extract all handwritten or printed text accurately while preserving paragraph structure, line breaks, lists, and punctuation. Do not add commentary or markdown code fences unless the text itself is code. If any word is illegible, mark it as [unclear].',
-        userPrompt:
-          'Transcribe all handwritten text in this image cleanly and accurately. Output only the extracted text.',
+          'You are a high-precision OCR transcription engine. Extract all handwritten or printed text accurately without commentary or markdown fences unless the content itself is code. If any word is illegible, mark it as [unclear].',
+        userPrompt: `${sourceInstruction} Output only the extracted text.`,
         expectJson: false,
       };
+    }
 
-    case 'hindi-handwriting-to-text':
+    case 'hindi-handwriting-to-text': {
+      const mode =
+        options?.hindiOutputMode ??
+        (options?.includeEnglishTranslation ? 'translate' : 'unicode');
+      const userPrompt =
+        mode === 'translate'
+          ? 'Transcribe all Hindi handwritten text from this image in clean Unicode Devanagari. Then add a "---" divider and provide an accurate English translation below it.'
+          : mode === 'hinglish'
+          ? 'Transcribe all Hindi handwritten text from this image in clean Unicode Devanagari. Then add a "---" divider and provide a clear Romanized Hinglish transliteration below it.'
+          : 'Transcribe all Hindi handwritten text from this image in clean Unicode Devanagari script. Output only the extracted Hindi text without extra commentary.';
       return {
         systemInstruction:
           'You are an expert Devanagari (Hindi) OCR transcription engine. Accurately transcribe handwritten Hindi text in clean Unicode Devanagari script, preserving matras, anusvara, chandrabindu, conjuncts, and purna viram (।). Keep line breaks and structure intact.',
-        userPrompt: options?.includeEnglishTranslation
-          ? 'Transcribe all Hindi handwritten text from this image in clean Unicode Devanagari. Then add a "---" divider and provide an accurate English translation below it.'
-          : 'Transcribe all Hindi handwritten text from this image in clean Unicode Devanagari script. Output only the extracted Hindi text without extra commentary.',
+        userPrompt,
         expectJson: false,
       };
+    }
 
     case 'image-to-code': {
       const stack = options?.codeStack ?? 'html-tailwind';

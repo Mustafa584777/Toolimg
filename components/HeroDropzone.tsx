@@ -176,8 +176,8 @@ export function HeroDropzone() {
     }
 
     actions.push({
-      label: 'Handwriting to Text',
-      href: '/ocr/handwriting-to-text',
+      label: 'Handwriting OCR',
+      href: '/ocr',
     });
     actions.push({
       label: 'Image to Code',

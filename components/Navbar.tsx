@@ -75,7 +75,7 @@ export function Navbar() {
           {/* Zone 2: Clean Centered Navigation Links */}
           <nav
             aria-label="Primary Silo Navigation"
-            className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium text-[#4B5563]"
+            className="hidden md:flex items-center gap-3 lg:gap-5 text-xs lg:text-sm font-medium text-[#4B5563]"
           >
             <Link
               href="/"
@@ -103,14 +103,27 @@ export function Navbar() {
               );
             })}
             <Link
-              href="/tools/image-to-code"
+              href="/ocr"
               className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] rounded-sm ${
-                pathname.startsWith('/tools/') || pathname.startsWith('/ocr/')
+                pathname === '/ocr' ||
+                pathname.startsWith('/ocr/') ||
+                pathname === '/tools/hindi-handwriting-to-text'
                   ? 'font-semibold text-[#EA580C] underline decoration-[#F97316] decoration-2 underline-offset-8'
                   : ''
               }`}
             >
-              AI &amp; OCR Tools
+              OCR
+            </Link>
+            <Link
+              href="/tools/image-to-code"
+              className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] rounded-sm ${
+                pathname.startsWith('/tools/') &&
+                pathname !== '/tools/hindi-handwriting-to-text'
+                  ? 'font-semibold text-[#EA580C] underline decoration-[#F97316] decoration-2 underline-offset-8'
+                  : ''
+              }`}
+            >
+              AI Tools
             </Link>
           </nav>
 
@@ -249,15 +262,29 @@ export function Navbar() {
                   );
                 })}
                 <Link
-                  href="/tools/image-to-code"
+                  href="/ocr"
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex min-h-[42px] items-center rounded-xl px-3.5 text-sm transition-colors ${
-                    pathname.startsWith('/tools/') || pathname.startsWith('/ocr/')
+                    pathname === '/ocr' ||
+                    pathname.startsWith('/ocr/') ||
+                    pathname === '/tools/hindi-handwriting-to-text'
                       ? 'bg-[#FFF7ED] font-semibold text-[#C2410C]'
                       : 'font-medium text-[#374151] hover:bg-[#FFF7ED]/60 hover:text-[#EA580C]'
                   }`}
                 >
-                  AI &amp; OCR Tools
+                  OCR
+                </Link>
+                <Link
+                  href="/tools/image-to-code"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex min-h-[42px] items-center rounded-xl px-3.5 text-sm transition-colors ${
+                    pathname.startsWith('/tools/') &&
+                    pathname !== '/tools/hindi-handwriting-to-text'
+                      ? 'bg-[#FFF7ED] font-semibold text-[#C2410C]'
+                      : 'font-medium text-[#374151] hover:bg-[#FFF7ED]/60 hover:text-[#EA580C]'
+                  }`}
+                >
+                  AI Tools
                 </Link>
               </nav>
             </div>

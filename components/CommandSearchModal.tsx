@@ -5,6 +5,7 @@ import { ArrowRight, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CORE_TOOLS,
+  CREATOR_TOOLS,
   PROGRAMMATIC_SHORTCUTS,
   SILO_PILLARS,
 } from '@/lib/tools-data';
@@ -42,6 +43,19 @@ function CommandSearchDialog({ onClose }: { onClose: () => void }) {
       iconName: t.iconName,
     }));
 
+    const ocrToolEntries: SearchEntry[] = CREATOR_TOOLS.filter(
+      (ct) =>
+        ct.slug === 'handwriting-to-text' ||
+        ct.slug === 'hindi-handwriting-to-text'
+    ).map((ct) => ({
+      id: ct.slug,
+      title: ct.h1Title ?? ct.title,
+      subtitle: ct.description,
+      href: ct.href,
+      group: 'OCR Tools',
+      iconName: ct.slug === 'hindi-handwriting-to-text' ? 'Languages' : 'PenLine',
+    }));
+
     const shortcutEntries: SearchEntry[] = PROGRAMMATIC_SHORTCUTS.map((s) => ({
       id: s.slug,
       title: s.title,
@@ -58,7 +72,7 @@ function CommandSearchDialog({ onClose }: { onClose: () => void }) {
       group: 'Categories',
     }));
 
-    return [...toolEntries, ...shortcutEntries, ...pillarEntries];
+    return [...toolEntries, ...ocrToolEntries, ...shortcutEntries, ...pillarEntries];
   }, []);
 
   const filtered = useMemo(() => {

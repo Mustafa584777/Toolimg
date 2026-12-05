@@ -90,7 +90,19 @@ export function Footer() {
               OCR, Code &amp; Prompts
             </h3>
             <ul className="mt-3 space-y-2">
-              {CREATOR_TOOLS.map((tool) => (
+              <li>
+                <Link
+                  href="/ocr"
+                  className="transition-colors hover:text-[#EA580C]"
+                >
+                  AI Handwriting OCR Tools
+                </Link>
+              </li>
+              {CREATOR_TOOLS.filter(
+                (tool) =>
+                  tool.slug !== 'handwriting-to-text' &&
+                  tool.slug !== 'hindi-handwriting-to-text'
+              ).map((tool) => (
                 <li key={tool.slug}>
                   <Link
                     href={tool.href}
