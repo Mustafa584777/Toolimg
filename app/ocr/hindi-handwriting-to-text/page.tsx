@@ -319,13 +319,14 @@ export default function HindiHandwritingToTextOcrPage() {
             </div>
           </section>
 
-          {/* Footer Category Box: ONLY /ocr and /ocr/handwriting-to-text */}
+          {/* Footer Category Box: /ocr, /ocr/handwriting-to-text, and /tools/image-to-code */}
           <section className="rounded-2xl border border-[#FED7AA] bg-[#FFF7ED]/60 p-6">
             <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
               Continue Within the OCR Category
             </h2>
             <p className="mt-1 text-sm text-[#6B7280]">
-              Switch to our English cursive scanner or browse the complete OCR category archive.
+              Switch to our English cursive scanner, convert UI screenshots to markup, or browse
+              the complete OCR category archive.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Link
@@ -333,6 +334,13 @@ export default function HindiHandwritingToTextOcrPage() {
                 className="btn-orange-gradient inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
               >
                 <span>handwriting to text converter online free</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/tools/image-to-code"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-white px-4 py-2.5 text-xs font-semibold text-[#111827] hover:border-[#FDBA74] hover:text-[#EA580C]"
+              >
+                <span>Image to Code AI Converter</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link

@@ -325,8 +325,8 @@ export default function GermanHandwritingToTextPage() {
               Weitere OCR-Werkzeuge entdecken
             </h2>
             <p className="mt-1 text-sm text-[#6B7280]">
-              Kehren Sie zum zentralen OCR-Archiv zurück oder wechseln Sie zu
-              unserem spezialisierten Tool für Devanagari-Handschrift.
+              Kehren Sie zum zentralen OCR-Archiv zurück, wechseln Sie zur
+              Devanagari-Handschrift oder wandeln Sie UI-Screenshots in Code um.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Link
@@ -334,6 +334,13 @@ export default function GermanHandwritingToTextPage() {
                 className="btn-orange-gradient inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
               >
                 <span>hindi handwriting to text</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/tools/image-to-code"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-white px-4 py-2.5 text-xs font-semibold text-[#111827] hover:border-[#FDBA74] hover:text-[#EA580C]"
+              >
+                <span>Image to Code AI Converter</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link

@@ -309,14 +309,14 @@ export default function HandwritingToTextOcrPage() {
             </div>
           </section>
 
-          {/* Footer Category Box: ONLY /ocr and /ocr/hindi-handwriting-to-text */}
+          {/* Footer Category Box: /ocr, /ocr/hindi-handwriting-to-text, and /tools/image-to-code */}
           <section className="rounded-2xl border border-[#FED7AA] bg-[#FFF7ED]/60 p-6">
             <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
               Explore Our OCR Category
             </h2>
             <p className="mt-1 text-sm text-[#6B7280]">
-              Return to the OCR archive hub or switch to our specialized Devanagari handwritten
-              recognition tool.
+              Return to the OCR archive hub, switch to Devanagari handwritten recognition, or
+              convert UI screenshots into frontend markup.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Link
@@ -324,6 +324,13 @@ export default function HandwritingToTextOcrPage() {
                 className="btn-orange-gradient inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
               >
                 <span>hindi handwriting to text</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/tools/image-to-code"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-white px-4 py-2.5 text-xs font-semibold text-[#111827] hover:border-[#FDBA74] hover:text-[#EA580C]"
+              >
+                <span>Image to Code AI Converter</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
