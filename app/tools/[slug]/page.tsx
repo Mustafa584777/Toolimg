@@ -14,7 +14,8 @@ export function generateStaticParams() {
   return CREATOR_TOOLS.filter(
     (t) =>
       t.slug !== 'handwriting-to-text' &&
-      t.slug !== 'hindi-handwriting-to-text'
+      t.slug !== 'hindi-handwriting-to-text' &&
+      t.slug !== 'image-to-code'
   )
     .slice(0, 24)
     .map((t) => ({ slug: t.slug }));

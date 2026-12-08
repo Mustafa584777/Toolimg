@@ -42,6 +42,7 @@ interface VisionOptions {
   codeStack?: 'html-tailwind' | 'react-tailwind' | 'html-css';
   promptStyle?: 'midjourney' | 'stable-diffusion' | 'video' | 'json';
   scanSource?: 'notes' | 'whiteboard' | 'forms';
+  ocrLanguage?: 'en' | 'de';
   hindiOutputMode?: 'unicode' | 'translate' | 'hinglish';
   includeEnglishTranslation?: boolean;
 }
@@ -95,16 +96,20 @@ function buildInstruction(
   switch (tool) {
     case 'handwriting-to-text': {
       const scanSource = options?.scanSource ?? 'notes';
+      const isGerman = options?.ocrLanguage === 'de';
       const sourceInstruction =
         scanSource === 'whiteboard'
           ? 'This image is a whiteboard, chalkboard, or lecture slide. Preserve headings, bullet hierarchies, numbered points, and diagram labels cleanly.'
           : scanSource === 'forms'
           ? 'This image is a handwritten receipt, invoice, checklist, or form. Preserve field labels, dates, numbers, and tabular row alignment accurately.'
           : 'This image contains handwritten notebook pages, letters, or cursive/print notes. Preserve paragraph breaks, punctuation, and natural reading order.';
+      const langHint = isGerman
+        ? ' Pay special attention to German orthography, umlauts (ä, ö, ü, Ä, Ö, Ü), and eszett (ß).'
+        : '';
       return {
         systemInstruction:
           'You are a high-precision OCR transcription engine. Extract all handwritten or printed text accurately without commentary or markdown fences unless the content itself is code. If any word is illegible, mark it as [unclear].',
-        userPrompt: `${sourceInstruction} Output only the extracted text.`,
+        userPrompt: `${sourceInstruction}${langHint} Output only the extracted text.`,
         expectJson: false,
       };
     }

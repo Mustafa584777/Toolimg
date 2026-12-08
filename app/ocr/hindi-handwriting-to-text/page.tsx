@@ -319,10 +319,10 @@ export default function HindiHandwritingToTextOcrPage() {
             </div>
           </section>
 
-          {/* Strict Silo Footer Box: ONLY /ocr and /ocr/handwriting-to-text */}
+          {/* Footer Category Box: ONLY /ocr and /ocr/handwriting-to-text */}
           <section className="rounded-2xl border border-[#FED7AA] bg-[#FFF7ED]/60 p-6">
             <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
-              Continue Within the OCR Silo
+              Continue Within the OCR Category
             </h2>
             <p className="mt-1 text-sm text-[#6B7280]">
               Switch to our English cursive scanner or browse the complete OCR category archive.

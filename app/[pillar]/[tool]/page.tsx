@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { CORE_TOOLS, resolveToolByPath } from '@/lib/tools-data';
 import { ToolWorkspace } from '@/components/ToolWorkspace';
 
-interface SiloToolPageProps {
+interface CategoryToolPageProps {
   params: Promise<{ pillar: string; tool: string }>;
 }
 
@@ -23,7 +23,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: SiloToolPageProps): Promise<Metadata> {
+}: CategoryToolPageProps): Promise<Metadata> {
   const { pillar, tool } = await params;
   const resolved = resolveToolByPath(pillar, tool);
   if (!resolved || !resolved.tool) {
@@ -44,7 +44,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function SiloToolPage({ params }: SiloToolPageProps) {
+export default async function CategoryToolPage({ params }: CategoryToolPageProps) {
   const { pillar, tool } = await params;
   const resolved = resolveToolByPath(pillar, tool);
 

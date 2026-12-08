@@ -677,6 +677,53 @@ export async function createSampleHandwritingFile(): Promise<File> {
   return new File([blob], 'sample-handwritten-notes.png', { type: 'image/png' });
 }
 
+export async function createSampleGermanHandwritingFile(): Promise<File> {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 800;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas unavailable');
+
+  ctx.fillStyle = '#FFFDF7';
+  ctx.fillRect(0, 0, 1200, 800);
+
+  ctx.strokeStyle = '#DCE6F2';
+  ctx.lineWidth = 2;
+  for (let y = 120; y < 740; y += 70) {
+    ctx.beginPath();
+    ctx.moveTo(70, y);
+    ctx.lineTo(1130, y);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = '#F3B6B6';
+  ctx.beginPath();
+  ctx.moveTo(150, 40);
+  ctx.lineTo(150, 760);
+  ctx.stroke();
+
+  ctx.fillStyle = '#1E293B';
+  ctx.font = 'italic 34px Georgia, serif';
+  const lines = [
+    'Projekt-Checkliste — Besprechung',
+    '1. Handschriftliche Notizen sauber scannen',
+    '2. Größen für Prüfungsportal unter 50 KB halten',
+    '3. EXIF- und GPS-Daten vor dem Upload löschen',
+    'Hinweis: Umlaute ä, ö, ü und ß genau prüfen!',
+  ];
+  lines.forEach((line, idx) => {
+    ctx.save();
+    ctx.translate(185, 172 + idx * 105);
+    ctx.rotate(-0.008);
+    ctx.fillText(line, 0, 0);
+    ctx.restore();
+  });
+
+  const blob = await canvasToBlob(canvas, 'image/png');
+  return new File([blob], 'beispiel-handschrift-notizen.png', {
+    type: 'image/png',
+  });
+}
+
 export async function createSampleHindiHandwritingFile(): Promise<File> {
   const canvas = document.createElement('canvas');
   canvas.width = 1200;

@@ -1,4 +1,4 @@
-export type SiloCategory =
+export type ToolCategory =
   | 'compress'
   | 'convert'
   | 'social-resize'
@@ -6,8 +6,8 @@ export type SiloCategory =
   | 'ocr'
   | 'ai-tools';
 
-export interface SiloPillar {
-  id: SiloCategory;
+export interface CategoryHub {
+  id: ToolCategory;
   name: string;
   tabLabel: string;
   href: string;
@@ -42,7 +42,7 @@ export interface HubTool {
   title: string;
   benefit: string;
   href: string;
-  category: SiloCategory;
+  category: ToolCategory;
   iconName:
     | 'Gauge'
     | 'RefreshCw'
@@ -79,7 +79,7 @@ export interface ShortcutRoute {
   href: string;
   title: string;
   description: string;
-  category: SiloCategory;
+  category: ToolCategory;
   parentToolId: string;
   mode: ToolMode;
   preset?: HubTool['defaultPreset'];
@@ -106,7 +106,7 @@ export interface CreatorToolRoute {
   badge: string;
 }
 
-export const SILO_PILLARS: SiloPillar[] = [
+export const CATEGORY_HUBS: CategoryHub[] = [
   {
     id: 'compress',
     name: 'Compress',
@@ -171,12 +171,14 @@ export const CREATOR_TOOLS: CreatorToolRoute[] = [
   {
     slug: 'image-to-code',
     href: '/tools/image-to-code',
-    title: 'Image to Code Generator',
-    metaTitle: 'Image to HTML & Tailwind CSS Code | toolimg.online',
+    title: 'Image to Code AI Converter',
+    h1Title: 'Image to Code AI Converter',
+    metaTitle:
+      'Image to Code AI Converter | Screenshot to HTML & Tailwind CSS',
     description:
-      'Turn any UI screenshot, card design, or wireframe photo into clean HTML, React JSX, and Tailwind CSS code.',
+      'Use our free image to code ai converter to turn any UI screenshot, Figma mockup, or wireframe photo into clean HTML, React JSX, and Tailwind CSS code.',
     mode: 'image-to-code',
-    badge: 'UI to Code',
+    badge: 'OCR & UI to Code',
   },
   {
     slug: 'html-to-image',
@@ -380,10 +382,11 @@ export const CORE_TOOLS: HubTool[] = [
   },
   {
     id: 'image-to-code',
-    title: 'Image to Code Generator',
-    benefit: 'Convert UI screenshots and mockups into responsive HTML and Tailwind CSS.',
+    title: 'Image to Code AI Converter',
+    benefit:
+      'Turn UI screenshots and wireframes into clean HTML, React JSX, and Tailwind CSS with our image to code ai converter.',
     href: '/tools/image-to-code',
-    category: 'ai-tools',
+    category: 'ocr',
     iconName: 'Code2',
     mode: 'image-to-code',
     tags: [
@@ -488,7 +491,7 @@ export const PROGRAMMATIC_SHORTCUTS: ShortcutRoute[] = [
   },
 ];
 
-export const SILO_SHORTCUT_GROUPS: {
+export const SHORTCUT_GROUPS: {
   title: string;
   href: string;
   links: { label: string; href: string }[];
@@ -529,7 +532,7 @@ export const SILO_SHORTCUT_GROUPS: {
     href: '/privacy-dev',
     links: [
       { label: 'AI Handwriting OCR Archive', href: '/ocr' },
-      { label: 'Image to Code Generator', href: '/tools/image-to-code' },
+      { label: 'Image to Code AI Converter', href: '/tools/image-to-code' },
       { label: 'Gemini Image to Prompt', href: '/tools/gemini-image-to-prompt' },
       { label: 'EXIF & GPS Metadata Remover', href: '/privacy-dev/remove-exif-data' },
       { label: 'Base64 to Image Decoder', href: '/base64-to-image' },
@@ -589,12 +592,12 @@ export function resolveToolByPath(
   toolSlug?: string
 ): {
   kind: 'pillar' | 'tool' | 'shortcut';
-  pillar?: SiloPillar;
+  pillar?: CategoryHub;
   tool?: HubTool;
   shortcut?: ShortcutRoute;
 } | null {
   if (!toolSlug) {
-    const pillar = SILO_PILLARS.find((p) => p.id === pillarOrSlug);
+    const pillar = CATEGORY_HUBS.find((p) => p.id === pillarOrSlug);
     if (pillar) return { kind: 'pillar', pillar };
 
     const shortcut = PROGRAMMATIC_SHORTCUTS.find((s) => s.slug === pillarOrSlug);

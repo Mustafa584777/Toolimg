@@ -4,13 +4,13 @@ import Link from 'next/link';
 import { Clock, Pin, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import {
+  CATEGORY_HUBS,
   CORE_TOOLS,
-  SILO_PILLARS,
-  type SiloCategory,
+  type ToolCategory,
 } from '@/lib/tools-data';
 import { ToolIcon } from '@/components/ToolIcon';
 
-type FilterTab = 'all' | SiloCategory;
+type FilterTab = 'all' | ToolCategory;
 
 const PIN_STORAGE_KEY = 'toolimg-pinned-tools';
 const EMPTY_PINNED: string[] = [];
@@ -124,7 +124,7 @@ export function ToolDirectory() {
   const tabs: { id: FilterTab; label: string; count: number }[] = useMemo(
     () => [
       { id: 'all', label: `All Tools (${CORE_TOOLS.length})`, count: CORE_TOOLS.length },
-      ...SILO_PILLARS.map((p) => ({
+      ...CATEGORY_HUBS.map((p) => ({
         id: p.id as FilterTab,
         label: p.tabLabel,
         count: CORE_TOOLS.filter((t) => t.category === p.id).length,

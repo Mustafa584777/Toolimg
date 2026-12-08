@@ -28,10 +28,10 @@ import {
   type InspectedImage,
 } from '@/lib/image-processor';
 import {
+  CATEGORY_HUBS,
   CORE_TOOLS,
-  SILO_PILLARS,
   type HubTool,
-  type SiloCategory,
+  type ToolCategory,
   type ToolMode,
 } from '@/lib/tools-data';
 import { useImageSession } from '@/components/ImageSessionProvider';
@@ -39,7 +39,7 @@ import { useImageSession } from '@/components/ImageSessionProvider';
 interface ToolWorkspaceProps {
   title: string;
   description: string;
-  category: SiloCategory;
+  category: ToolCategory;
   mode: ToolMode;
   preset?: HubTool['defaultPreset'];
 }
@@ -119,7 +119,7 @@ export function ToolWorkspace({
   );
   const colorCanvasRef = useRef<HTMLCanvasElement>(null);
 
-  const pillar = SILO_PILLARS.find((p) => p.id === category);
+  const pillar = CATEGORY_HUBS.find((p) => p.id === category);
   const relatedTools = CORE_TOOLS.filter((t) => t.category === category);
 
   const resetOutputs = useCallback(() => {
@@ -1153,7 +1153,7 @@ export function ToolWorkspace({
           </div>
         </div>
 
-        {/* Related Tools in Silo */}
+        {/* Related Tools in Category */}
         <div className="mt-12">
           <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
             More {pillar?.tabLabel} Tools

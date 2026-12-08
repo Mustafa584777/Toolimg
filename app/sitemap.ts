@@ -1,9 +1,9 @@
 import type { MetadataRoute } from 'next';
 import {
+  CATEGORY_HUBS,
   CORE_TOOLS,
   CREATOR_TOOLS,
   PROGRAMMATIC_SHORTCUTS,
-  SILO_PILLARS,
 } from '@/lib/tools-data';
 import { LEGAL_PAGES } from '@/lib/legal-pages';
 
@@ -35,8 +35,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 1. Homepage
   addEntry('/', 'daily', 1.0);
 
-  // 2. Silo Pillar Hubs
-  for (const pillar of SILO_PILLARS) {
+  // 2. Category Hubs
+  for (const pillar of CATEGORY_HUBS) {
     addEntry(pillar.href, 'weekly', 0.9);
   }
   addEntry('/ocr', 'weekly', 0.9);
@@ -48,6 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const tool of CREATOR_TOOLS) {
     addEntry(tool.href, 'weekly', 0.85);
   }
+  addEntry('/de/ocr/handschrift-in-text-umwandeln-kostenlos', 'weekly', 0.85);
 
   // 4. Programmatic Spec Shortcuts
   for (const shortcut of PROGRAMMATIC_SHORTCUTS) {

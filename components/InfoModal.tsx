@@ -24,7 +24,7 @@ const MODAL_CONTENT = {
     title: 'About toolimg.online',
     paragraphs: [
       'toolimg.online was built to eliminate slow upload queues, daily file limits, and privacy risks on traditional cloud image converters.',
-      'By combining modern browser Canvas pipelines, binary-search KB compression, and clean siloed workflows, you get instant precision for strict 20KB/50KB portals, social media specs, passport layouts, and developer utilities.',
+      'By combining modern browser Canvas pipelines, binary-search KB compression, and clean focused workflows, you get instant precision for strict 20KB/50KB portals, social media specs, passport layouts, and developer utilities.',
     ],
   },
   contact: {

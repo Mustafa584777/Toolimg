@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { MessageSquare, ShieldCheck } from 'lucide-react';
-import { CORE_TOOLS, CREATOR_TOOLS, SILO_PILLARS } from '@/lib/tools-data';
+import { CATEGORY_HUBS, CORE_TOOLS, CREATOR_TOOLS } from '@/lib/tools-data';
 
 const IMPORTANT_PAGES = [
   { label: 'About Us', href: '/about' },
@@ -55,13 +55,13 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Silo Pillars + Core Tools Column */}
+          {/* Categories + Core Tools Column */}
           <div>
             <h3 className="font-[family-name:var(--font-display)] text-xs font-semibold uppercase tracking-wider text-[#111827]">
-              Core Image Silos
+              Core Image Categories
             </h3>
             <ul className="mt-3 space-y-2">
-              {SILO_PILLARS.map((pillar) => (
+              {CATEGORY_HUBS.map((pillar) => (
                 <li key={pillar.id}>
                   <Link
                     href={pillar.href}

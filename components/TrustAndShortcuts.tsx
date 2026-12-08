@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Check, Minus } from 'lucide-react';
 import {
   COMPARISON_FEATURES,
-  SILO_SHORTCUT_GROUPS,
+  SHORTCUT_GROUPS,
 } from '@/lib/tools-data';
 
 const COMPARISON_ROWS = [
@@ -147,7 +147,7 @@ export function TrustAndShortcuts() {
         </div>
       </section>
 
-      {/* Popular Quick-Access Shortcuts (Silo Internal Links Grid) */}
+      {/* Popular Quick-Access Shortcuts (Category Internal Links Grid) */}
       <section className="border-b border-[#F3F4F6] bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
@@ -157,12 +157,12 @@ export function TrustAndShortcuts() {
             </h2>
             <p className="mt-2 text-sm text-[#6B7280]">
               Direct links to exact-KB presets, passport specs, and developer
-              decoders organized by silo.
+              decoders organized by category.
             </p>
           </div>
 
           <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-            {SILO_SHORTCUT_GROUPS.map((group) => (
+            {SHORTCUT_GROUPS.map((group) => (
               <div
                 key={group.href}
                 className="card-orange-sheen flex h-full flex-col rounded-2xl p-3.5 shadow-[0_10px_28px_-6px_rgba(17,24,39,0.10),0_4px_12px_-4px_rgba(234,88,12,0.08)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(17,24,39,0.15),0_8px_20px_-6px_rgba(234,88,12,0.18)] sm:p-5"

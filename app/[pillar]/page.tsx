@@ -3,9 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import {
+  CATEGORY_HUBS,
   CORE_TOOLS,
   PROGRAMMATIC_SHORTCUTS,
-  SILO_PILLARS,
   resolveToolByPath,
 } from '@/lib/tools-data';
 import { ToolIcon } from '@/components/ToolIcon';
@@ -20,7 +20,7 @@ export const revalidate = 86400;
 
 export function generateStaticParams() {
   return [
-    ...SILO_PILLARS.map((p) => ({ pillar: p.id })),
+    ...CATEGORY_HUBS.map((p) => ({ pillar: p.id })),
     ...PROGRAMMATIC_SHORTCUTS.map((s) => ({ pillar: s.slug })),
   ].slice(0, 24);
 }
@@ -89,10 +89,10 @@ export default async function PillarOrShortcutPage({
     );
   }
 
-  const silo = resolved.pillar!;
-  const toolsInPillar = CORE_TOOLS.filter((t) => t.category === silo.id);
+  const hub = resolved.pillar!;
+  const toolsInPillar = CORE_TOOLS.filter((t) => t.category === hub.id);
   const shortcutsInPillar = PROGRAMMATIC_SHORTCUTS.filter(
-    (s) => s.category === silo.id
+    (s) => s.category === hub.id
   );
 
   return (
@@ -109,10 +109,10 @@ export default async function PillarOrShortcutPage({
         <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h1 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
-              {silo.headline}
+              {hub.headline}
             </h1>
             <p className="mt-2 max-w-2xl text-base text-[#6B7280]">
-              {silo.description}
+              {hub.description}
             </p>
           </div>
           <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#ECFDF5] px-3 py-1 text-xs font-medium text-[#059669]">

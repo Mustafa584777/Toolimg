@@ -4,10 +4,10 @@ import { useRouter } from 'next/navigation';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  CATEGORY_HUBS,
   CORE_TOOLS,
   CREATOR_TOOLS,
   PROGRAMMATIC_SHORTCUTS,
-  SILO_PILLARS,
 } from '@/lib/tools-data';
 import { useImageSession } from '@/components/ImageSessionProvider';
 import { ToolIcon } from '@/components/ToolIcon';
@@ -64,7 +64,7 @@ function CommandSearchDialog({ onClose }: { onClose: () => void }) {
       group: 'Quick Specs',
     }));
 
-    const pillarEntries: SearchEntry[] = SILO_PILLARS.map((p) => ({
+    const pillarEntries: SearchEntry[] = CATEGORY_HUBS.map((p) => ({
       id: p.id,
       title: `${p.name} Hub`,
       subtitle: p.description,

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  createSampleGermanHandwritingFile,
   createSampleHandwritingFile,
   createSampleHindiHandwritingFile,
   createSampleImageFile,
@@ -28,6 +29,7 @@ import {
 } from '@/lib/image-processor';
 import { CREATOR_TOOLS, type CreatorToolRoute } from '@/lib/tools-data';
 import { useImageSession } from '@/components/ImageSessionProvider';
+import { OcrLanguageSwitcher } from '@/components/OcrLanguageSwitcher';
 
 const STARTER_HTML = `<div class="card">
   <span class="pill">Client-Side Export</span>
@@ -96,7 +98,14 @@ function renderSplitHeadline(title: string) {
   );
 }
 
-export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
+export function CreatorToolWorkspace({
+  tool,
+  locale = 'en',
+}: {
+  tool: CreatorToolRoute;
+  locale?: 'en' | 'de';
+}) {
+  const isDe = locale === 'de' && tool.mode === 'handwriting-to-text';
   const { pendingFile, setPendingFile } = useImageSession();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -137,19 +146,26 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
     ext: string;
   } | null>(null);
 
-  const loadFile = useCallback(async (file: File) => {
-    setErrorMsg(null);
-    setTextOutput('');
-    try {
-      const inspected = await inspectImageFile(file);
-      setSourceImage((prev) => {
-        if (prev?.previewUrl) URL.revokeObjectURL(prev.previewUrl);
-        return inspected;
-      });
-    } catch {
-      setErrorMsg('Could not load this image file.');
-    }
-  }, []);
+  const loadFile = useCallback(
+    async (file: File) => {
+      setErrorMsg(null);
+      setTextOutput('');
+      try {
+        const inspected = await inspectImageFile(file);
+        setSourceImage((prev) => {
+          if (prev?.previewUrl) URL.revokeObjectURL(prev.previewUrl);
+          return inspected;
+        });
+      } catch {
+        setErrorMsg(
+          isDe
+            ? 'Diese Bilddatei konnte nicht geladen werden.'
+            : 'Could not load this image file.'
+        );
+      }
+    },
+    [isDe]
+  );
 
   useEffect(() => {
     if (!pendingFile || tool.mode === 'html-to-image') return;
@@ -201,7 +217,9 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
     setErrorMsg(null);
     let sample: File;
     if (tool.mode === 'handwriting-to-text') {
-      sample = await createSampleHandwritingFile();
+      sample = isDe
+        ? await createSampleGermanHandwritingFile()
+        : await createSampleHandwritingFile();
     } else if (tool.mode === 'hindi-handwriting-to-text') {
       sample = await createSampleHindiHandwritingFile();
     } else if (tool.mode === 'image-to-code') {
@@ -250,6 +268,7 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
           promptStyle,
           scanSource,
           hindiOutputMode,
+          ocrLanguage: isDe ? 'de' : 'en',
         })
       );
 
@@ -284,7 +303,11 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
       setTextOutput(cleaned);
     } catch {
       setTextOutput('');
-      setErrorMsg('This tool is in high demand. Please try later.');
+      setErrorMsg(
+        isDe
+          ? 'Dieses Tool ist derzeit stark ausgelastet. Bitte versuchen Sie es später erneut.'
+          : 'This tool is in high demand. Please try later.'
+      );
     } finally {
       clearTimeout(timeoutId);
       setIsProcessing(false);
@@ -340,7 +363,17 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
           >
             {tool.mode === 'handwriting-to-text' ||
             tool.mode === 'hindi-handwriting-to-text' ? (
-              <span className="font-medium text-[#111827]">OCR Archive</span>
+              <span className="font-medium text-[#111827]">
+                {isDe ? 'OCR-Archiv' : 'OCR Archive'}
+              </span>
+            ) : tool.mode === 'image-to-code' ? (
+              <Link
+                href="/ocr"
+                className="inline-flex items-center gap-1 font-medium text-[#111827] hover:text-[#EA580C]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>OCR Archive</span>
+              </Link>
             ) : (
               <Link
                 href="/"
@@ -358,6 +391,10 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{tool.badge}</span>
           </span>
+
+          {tool.mode === 'handwriting-to-text' && (
+            <OcrLanguageSwitcher currentLocale={locale} />
+          )}
         </div>
 
         <div className="mx-auto mt-5 max-w-3xl text-center">
@@ -373,12 +410,21 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
         {tool.mode === 'handwriting-to-text' && (
           <div className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
-              Scan Preset:
+              {isDe ? 'Scan-Modus:' : 'Scan Preset:'}
             </span>
             {[
-              { id: 'notes' as const, label: 'Notebook & Cursive' },
-              { id: 'whiteboard' as const, label: 'Whiteboard & Lecture' },
-              { id: 'forms' as const, label: 'Forms & Receipts' },
+              {
+                id: 'notes' as const,
+                label: isDe ? 'Notizbuch & Schreibschrift' : 'Notebook & Cursive',
+              },
+              {
+                id: 'whiteboard' as const,
+                label: isDe ? 'Whiteboard & Vorlesung' : 'Whiteboard & Lecture',
+              },
+              {
+                id: 'forms' as const,
+                label: isDe ? 'Formulare & Belege' : 'Forms & Receipts',
+              },
             ].map((opt) => {
               const active = scanSource === opt.id;
               return (
@@ -729,7 +775,7 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
                       className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-[#F9FAFB] px-4 py-2 text-xs font-semibold text-[#111827] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
                     >
                       <ImagePlus className="h-4 w-4 text-[#EA580C]" aria-hidden="true" />
-                      <span>Change Image</span>
+                      <span>{isDe ? 'Bild ändern' : 'Change Image'}</span>
                     </button>
                   </div>
                 </div>
@@ -739,10 +785,14 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
                     <UploadCloud className="h-8 w-8" aria-hidden="true" />
                   </div>
                   <p className="mt-3 text-sm font-semibold text-[#111827]">
-                    Drag &amp; drop, paste or select an image
+                    {isDe
+                      ? 'Handschriftliches Bild hierher ziehen, einfügen oder auswählen'
+                      : 'Drag & drop, paste or select an image'}
                   </p>
                   <p className="mt-1 text-xs text-[#6B7280]">
-                    Supports PNG, JPG, and WebP screenshots or photos
+                    {isDe
+                      ? 'Unterstützt PNG-, JPG- und WebP-Fotos oder Scans'
+                      : 'Supports PNG, JPG, and WebP screenshots or photos'}
                   </p>
 
                   <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
@@ -752,7 +802,7 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
                       className="btn-orange-gradient inline-flex min-h-[40px] items-center gap-2 rounded-xl px-5 py-2 text-xs font-semibold"
                     >
                       <ImagePlus className="h-4 w-4" aria-hidden="true" />
-                      <span>Upload</span>
+                      <span>{isDe ? 'Hochladen' : 'Upload'}</span>
                     </button>
                     <button
                       type="button"
@@ -760,11 +810,13 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
                       className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#F9FAFB] px-4 py-2 text-xs font-semibold text-[#111827] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
                     >
                       <Sparkles className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
-                      <span>Try Sample</span>
+                      <span>{isDe ? 'Beispiel testen' : 'Try Sample'}</span>
                     </button>
                   </div>
                   <p className="mt-3 text-[11px] text-[#9CA3AF]">
-                    or drag &amp; drop, paste (Ctrl + V) your file here
+                    {isDe
+                      ? 'oder per Drag & Drop bzw. Strg + V einfügen'
+                      : 'or drag & drop, paste (Ctrl + V) your file here'}
                   </p>
                 </>
               )}
@@ -787,12 +839,18 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
 
               {tool.mode === 'handwriting-to-text' && (
                 <p className="text-xs text-[#6B7280]">
-                  Active scanner preset:{' '}
+                  {isDe ? 'Aktiver Scan-Modus:' : 'Active scanner preset:'}{' '}
                   <span className="font-semibold text-[#111827]">
                     {scanSource === 'whiteboard'
-                      ? 'Whiteboard & Lecture'
+                      ? isDe
+                        ? 'Whiteboard & Vorlesung'
+                        : 'Whiteboard & Lecture'
                       : scanSource === 'forms'
-                      ? 'Forms & Receipts'
+                      ? isDe
+                        ? 'Formulare & Belege'
+                        : 'Forms & Receipts'
+                      : isDe
+                      ? 'Notizbuch & Schreibschrift'
                       : 'Notebook & Cursive'}
                   </span>
                 </p>
@@ -809,13 +867,17 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
                 ) : null}
                 <span>
                   {isProcessing
-                    ? 'Analyzing image...'
+                    ? isDe
+                      ? 'Bild wird analysiert...'
+                      : 'Analyzing image...'
                     : tool.mode === 'image-to-code'
                     ? 'Generate Code'
                     : tool.mode === 'gemini-image-to-prompt'
                     ? 'Generate Prompt'
                     : tool.mode === 'hindi-handwriting-to-text'
                     ? 'Extract Hindi Text'
+                    : isDe
+                    ? 'Handschrift scannen'
                     : 'Scan Handwriting'}
                 </span>
               </button>
@@ -832,13 +894,14 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-xs font-bold text-[#111827]">
-                      Extracted Output
+                      {isDe ? 'Erkannter Text' : 'Extracted Output'}
                     </span>
                     {(tool.mode === 'handwriting-to-text' ||
                       tool.mode === 'hindi-handwriting-to-text') && (
                       <span className="rounded-lg bg-[#FFF7ED] px-2 py-0.5 font-mono text-[11px] font-medium text-[#C2410C] tabular-nums">
-                        {textOutput.trim().split(/\s+/).filter(Boolean).length} words &middot;{' '}
-                        {textOutput.split(/\r?\n/).length} lines
+                        {textOutput.trim().split(/\s+/).filter(Boolean).length}{' '}
+                        {isDe ? 'Wörter' : 'words'} &middot;{' '}
+                        {textOutput.split(/\r?\n/).length} {isDe ? 'Zeilen' : 'lines'}
                       </span>
                     )}
                     {tool.mode === 'image-to-code' &&
@@ -887,7 +950,9 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
                         }
                         className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#FDBA74] hover:bg-[#FFF7ED]"
                       >
-                        <span>Merge Line Wraps</span>
+                        <span>
+                          {isDe ? 'Zeilenumbrüche zusammenführen' : 'Merge Line Wraps'}
+                        </span>
                       </button>
                     )}
 
@@ -899,12 +964,12 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
                       {copied ? (
                         <>
                           <Check className="h-3.5 w-3.5 text-[#059669]" />
-                          <span>Copied</span>
+                          <span>{isDe ? 'Kopiert' : 'Copied'}</span>
                         </>
                       ) : (
                         <>
                           <Copy className="h-3.5 w-3.5" />
-                          <span>Copy Output</span>
+                          <span>{isDe ? 'Text kopieren' : 'Copy Output'}</span>
                         </>
                       )}
                     </button>
@@ -935,7 +1000,11 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
                       className="inline-flex items-center gap-1.5 rounded-xl bg-[#059669] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#047857]"
                     >
                       <Download className="h-3.5 w-3.5" />
-                      <span>Download .{tool.mode === 'image-to-code' ? 'HTML' : 'TXT'}</span>
+                      <span>
+                        {isDe
+                          ? '.TXT herunterladen'
+                          : `Download .${tool.mode === 'image-to-code' ? 'HTML' : 'TXT'}`}
+                      </span>
                     </a>
                   </div>
                 </div>
@@ -967,7 +1036,8 @@ export function CreatorToolWorkspace({ tool }: { tool: CreatorToolRoute }) {
         )}
 
         {tool.mode !== 'handwriting-to-text' &&
-          tool.mode !== 'hindi-handwriting-to-text' && (
+          tool.mode !== 'hindi-handwriting-to-text' &&
+          tool.mode !== 'image-to-code' && (
             <>
               {/* 4-Step Workflow Strip */}
               <div className="mt-12">

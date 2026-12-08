@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, Search, Sun, X } from 'lucide-react';
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { SILO_PILLARS } from '@/lib/tools-data';
+import { CATEGORY_HUBS } from '@/lib/tools-data';
 import { useImageSession } from '@/components/ImageSessionProvider';
 
 let themeListeners: Array<() => void> = [];
@@ -74,7 +74,7 @@ export function Navbar() {
 
           {/* Zone 2: Clean Centered Navigation Links */}
           <nav
-            aria-label="Primary Silo Navigation"
+            aria-label="Primary Navigation"
             className="hidden md:flex items-center gap-3 lg:gap-5 text-xs lg:text-sm font-medium text-[#4B5563]"
           >
             <Link
@@ -85,7 +85,7 @@ export function Navbar() {
             >
               Home
             </Link>
-            {SILO_PILLARS.map((pillar) => {
+            {CATEGORY_HUBS.map((pillar) => {
               const isActive =
                 pathname === pillar.href || pathname.startsWith(`${pillar.href}/`);
               return (
@@ -105,7 +105,10 @@ export function Navbar() {
             <Link
               href="/ocr"
               className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] rounded-sm ${
-                pathname === '/ocr' || pathname.startsWith('/ocr/')
+                pathname === '/ocr' ||
+                pathname.startsWith('/ocr/') ||
+                pathname.startsWith('/de/ocr/') ||
+                pathname === '/tools/image-to-code'
                   ? 'font-semibold text-[#EA580C] underline decoration-[#F97316] decoration-2 underline-offset-8'
                   : ''
               }`}
@@ -113,9 +116,10 @@ export function Navbar() {
               OCR
             </Link>
             <Link
-              href="/tools/image-to-code"
+              href="/tools/gemini-image-to-prompt"
               className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] rounded-sm ${
-                pathname.startsWith('/tools/')
+                pathname.startsWith('/tools/') &&
+                pathname !== '/tools/image-to-code'
                   ? 'font-semibold text-[#EA580C] underline decoration-[#F97316] decoration-2 underline-offset-8'
                   : ''
               }`}
@@ -227,7 +231,7 @@ export function Navbar() {
               </div>
 
               {/* Sidebar Nav Links (borderless vertical list) */}
-              <nav aria-label="Mobile Silo Navigation" className="space-y-1 px-3 py-4">
+              <nav aria-label="Mobile Navigation" className="space-y-1 px-3 py-4">
                 <Link
                   href="/"
                   onClick={() => setMobileMenuOpen(false)}
@@ -239,7 +243,7 @@ export function Navbar() {
                 >
                   Home
                 </Link>
-                {SILO_PILLARS.map((pillar) => {
+                {CATEGORY_HUBS.map((pillar) => {
                   const isActive =
                     pathname === pillar.href ||
                     pathname.startsWith(`${pillar.href}/`);
@@ -262,7 +266,10 @@ export function Navbar() {
                   href="/ocr"
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex min-h-[42px] items-center rounded-xl px-3.5 text-sm transition-colors ${
-                    pathname === '/ocr' || pathname.startsWith('/ocr/')
+                    pathname === '/ocr' ||
+                    pathname.startsWith('/ocr/') ||
+                    pathname.startsWith('/de/ocr/') ||
+                    pathname === '/tools/image-to-code'
                       ? 'bg-[#FFF7ED] font-semibold text-[#C2410C]'
                       : 'font-medium text-[#374151] hover:bg-[#FFF7ED]/60 hover:text-[#EA580C]'
                   }`}
@@ -270,10 +277,11 @@ export function Navbar() {
                   OCR
                 </Link>
                 <Link
-                  href="/tools/image-to-code"
+                  href="/tools/gemini-image-to-prompt"
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex min-h-[42px] items-center rounded-xl px-3.5 text-sm transition-colors ${
-                    pathname.startsWith('/tools/')
+                    pathname.startsWith('/tools/') &&
+                    pathname !== '/tools/image-to-code'
                       ? 'bg-[#FFF7ED] font-semibold text-[#C2410C]'
                       : 'font-medium text-[#374151] hover:bg-[#FFF7ED]/60 hover:text-[#EA580C]'
                   }`}

@@ -8,6 +8,8 @@ import { CreatorToolWorkspace } from '@/components/CreatorToolWorkspace';
 export const revalidate = 86400;
 
 const CANONICAL_URL = 'https://toolimg.online/ocr/handwriting-to-text';
+const GERMAN_ALTERNATE_URL =
+  'https://toolimg.online/de/ocr/handschrift-in-text-umwandeln-kostenlos';
 
 const ENGLISH_OCR_FAQS = [
   {
@@ -89,6 +91,11 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: CANONICAL_URL,
+    languages: {
+      en: CANONICAL_URL,
+      de: GERMAN_ALTERNATE_URL,
+      'x-default': CANONICAL_URL,
+    },
   },
   openGraph: {
     type: 'website',
@@ -141,7 +148,7 @@ export default function HandwritingToTextOcrPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ocrStructuredData) }}
       />
 
-      <CreatorToolWorkspace tool={tool} />
+      <CreatorToolWorkspace tool={tool} locale="en" />
 
       <article className="border-t border-[#F3F4F6] bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-5xl space-y-14 px-4 sm:px-6">
@@ -302,10 +309,10 @@ export default function HandwritingToTextOcrPage() {
             </div>
           </section>
 
-          {/* Strict Silo Footer Box: ONLY /ocr and /ocr/hindi-handwriting-to-text */}
+          {/* Footer Category Box: ONLY /ocr and /ocr/hindi-handwriting-to-text */}
           <section className="rounded-2xl border border-[#FED7AA] bg-[#FFF7ED]/60 p-6">
             <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
-              Explore Our OCR Category Silo
+              Explore Our OCR Category
             </h2>
             <p className="mt-1 text-sm text-[#6B7280]">
               Return to the OCR archive hub or switch to our specialized Devanagari handwritten
