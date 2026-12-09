@@ -9,15 +9,16 @@ import {
   Languages,
   PenLine,
   ShieldCheck,
+  Wand2,
 } from 'lucide-react';
 
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title:
-    'AI OCR & Image to Code Tools Archive — Handwriting & UI OCR | toolimg.online',
+    'AI OCR, Image to Code & Image to Prompt Archive | toolimg.online',
   description:
-    'Browse the toolimg.online OCR archive to convert English and Hindi handwritten notes into editable text or turn UI screenshots into clean HTML and Tailwind code with our image to code ai converter.',
+    'Browse the toolimg.online OCR archive to convert English and Hindi handwritten notes into editable text, turn UI screenshots into HTML & Tailwind with our image to code ai converter, or extract detailed AI prompts from any photo.',
   robots: {
     index: true,
     follow: true,
@@ -27,9 +28,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     url: 'https://toolimg.online/ocr',
-    title: 'AI OCR & Image to Code Tools Archive | toolimg.online',
+    title: 'AI OCR & Visual Extraction Archive | toolimg.online',
     description:
-      'Choose between our English Handwriting OCR, Hindi Devanagari OCR, and Image to Code AI Converter tools.',
+      'Choose between English Handwriting OCR, Hindi Devanagari OCR, Image to Code AI Converter, and Image to Prompt Generator.',
   },
 };
 
@@ -52,19 +53,20 @@ export default function OcrCategoryPage() {
               <span className="text-orange-gradient">Visual Extraction Archive</span>
             </h1>
             <p className="mt-2 max-w-2xl text-base text-[#6B7280]">
-              Dedicated optical character recognition utilities for handwritten
-              notebooks, Devanagari Hindi scripts, and screenshot-to-HTML UI
-              reconstruction—free online with zero sign-ups.
+              Dedicated optical character recognition and visual analysis
+              utilities for handwritten notebooks, Devanagari Hindi scripts,
+              screenshot-to-HTML UI code, and image-to-prompt extraction—free
+              online with zero sign-ups.
             </p>
           </div>
           <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#ECFDF5] px-3 py-1 text-xs font-medium text-[#059669]">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>3 Specialized OCR Engines</span>
+            <span>4 Specialized OCR Engines</span>
           </span>
         </div>
 
         {/* All OCR Category Tools */}
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
           <article className="card-orange-sheen group flex flex-col justify-between rounded-2xl border border-[#E5E7EB] p-6 shadow-[0_1px_3px_rgba(17,24,39,0.04)] transition-all hover:-translate-y-0.5 hover:border-[#FDBA74] hover:shadow-[0_12px_28px_-10px_rgba(234,88,12,0.14)]">
             <div>
               <div className="flex items-start justify-between">
@@ -210,6 +212,59 @@ export default function OcrCategoryPage() {
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#EA580C] hover:text-[#C2410C]"
               >
                 <span>Open image to code ai converter</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </article>
+
+          <article className="card-orange-sheen group flex flex-col justify-between rounded-2xl border border-[#E5E7EB] p-6 shadow-[0_1px_3px_rgba(17,24,39,0.04)] transition-all hover:-translate-y-0.5 hover:border-[#FDBA74] hover:shadow-[0_12px_28px_-10px_rgba(234,88,12,0.14)]">
+            <div>
+              <div className="flex items-start justify-between">
+                <Link
+                  href="/tools/gemini-image-to-prompt"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#FED7AA] bg-[#FFF7ED] text-[#EA580C]"
+                >
+                  <Wand2 className="h-5 w-5" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/tools/gemini-image-to-prompt"
+                  aria-label="Open Image to Prompt Generator"
+                  className="p-1.5 text-[#9CA3AF] group-hover:text-[#EA580C]"
+                >
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+              <h2 className="mt-4 font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
+                <Link
+                  href="/tools/gemini-image-to-prompt"
+                  className="hover:text-[#EA580C]"
+                >
+                  Image to Prompt Generator
+                </Link>
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">
+                Reverse-engineer any photo, illustration, or poster into detailed
+                Midjourney, Flux, Stable Diffusion, AI video, or structured JSON
+                prompts with embedded visual text recognition.
+              </p>
+              <ul className="mt-4 space-y-1.5 text-xs text-[#4B5563]">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#059669]" aria-hidden="true" />
+                  <span>Midjourney / Flux, Stable Diffusion, Video &amp; JSON modes</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#059669]" aria-hidden="true" />
+                  <span>Inline prompt editor, 1-click copy &amp; .TXT export</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="mt-5 border-t border-[#F3F4F6] pt-4">
+              <Link
+                href="/tools/gemini-image-to-prompt"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#EA580C] hover:text-[#C2410C]"
+              >
+                <span>Open image to prompt generator</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>

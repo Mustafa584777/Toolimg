@@ -108,7 +108,8 @@ export function Navbar() {
                 pathname === '/ocr' ||
                 pathname.startsWith('/ocr/') ||
                 pathname.startsWith('/de/ocr/') ||
-                pathname === '/tools/image-to-code'
+                pathname === '/tools/image-to-code' ||
+                pathname === '/tools/gemini-image-to-prompt'
                   ? 'font-semibold text-[#EA580C] underline decoration-[#F97316] decoration-2 underline-offset-8'
                   : ''
               }`}
@@ -116,10 +117,11 @@ export function Navbar() {
               OCR
             </Link>
             <Link
-              href="/tools/gemini-image-to-prompt"
+              href="/tools/html-to-image"
               className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] rounded-sm ${
                 pathname.startsWith('/tools/') &&
-                pathname !== '/tools/image-to-code'
+                pathname !== '/tools/image-to-code' &&
+                pathname !== '/tools/gemini-image-to-prompt'
                   ? 'font-semibold text-[#EA580C] underline decoration-[#F97316] decoration-2 underline-offset-8'
                   : ''
               }`}
@@ -269,7 +271,8 @@ export function Navbar() {
                     pathname === '/ocr' ||
                     pathname.startsWith('/ocr/') ||
                     pathname.startsWith('/de/ocr/') ||
-                    pathname === '/tools/image-to-code'
+                    pathname === '/tools/image-to-code' ||
+                    pathname === '/tools/gemini-image-to-prompt'
                       ? 'bg-[#FFF7ED] font-semibold text-[#C2410C]'
                       : 'font-medium text-[#374151] hover:bg-[#FFF7ED]/60 hover:text-[#EA580C]'
                   }`}
@@ -277,11 +280,12 @@ export function Navbar() {
                   OCR
                 </Link>
                 <Link
-                  href="/tools/gemini-image-to-prompt"
+                  href="/tools/html-to-image"
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex min-h-[42px] items-center rounded-xl px-3.5 text-sm transition-colors ${
                     pathname.startsWith('/tools/') &&
-                    pathname !== '/tools/image-to-code'
+                    pathname !== '/tools/image-to-code' &&
+                    pathname !== '/tools/gemini-image-to-prompt'
                       ? 'bg-[#FFF7ED] font-semibold text-[#C2410C]'
                       : 'font-medium text-[#374151] hover:bg-[#FFF7ED]/60 hover:text-[#EA580C]'
                   }`}

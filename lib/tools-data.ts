@@ -193,12 +193,14 @@ export const CREATOR_TOOLS: CreatorToolRoute[] = [
   {
     slug: 'gemini-image-to-prompt',
     href: '/tools/gemini-image-to-prompt',
-    title: 'Gemini Image to Prompt',
-    metaTitle: 'Image to AI Prompt Generator | toolimg.online',
+    title: 'Image to Prompt Generator',
+    h1Title: 'Image to Prompt Generator',
+    metaTitle:
+      'Image to Prompt Generator | Free AI Photo to Prompt Converter',
     description:
-      'Reverse-engineer any image into detailed Midjourney, Stable Diffusion, video, or structured JSON prompts.',
+      'Use our free image to prompt generator to turn any photo, artwork, or screenshot into detailed Midjourney, Flux, Stable Diffusion, AI video, or structured JSON prompts.',
     mode: 'gemini-image-to-prompt',
-    badge: 'Prompt Engineer',
+    badge: 'OCR & Image to Prompt',
   },
 ];
 
@@ -409,10 +411,11 @@ export const CORE_TOOLS: HubTool[] = [
   },
   {
     id: 'gemini-image-to-prompt',
-    title: 'Gemini Image to Prompt',
-    benefit: 'Generate detailed Midjourney, Flux, or Stable Diffusion prompts from any photo.',
+    title: 'Image to Prompt Generator',
+    benefit:
+      'Reverse-engineer any photo or illustration into Midjourney, Flux, Stable Diffusion, AI video, or JSON prompts.',
     href: '/tools/gemini-image-to-prompt',
-    category: 'ai-tools',
+    category: 'ocr',
     iconName: 'Wand2',
     mode: 'gemini-image-to-prompt',
     tags: [
@@ -533,7 +536,7 @@ export const SHORTCUT_GROUPS: {
     links: [
       { label: 'AI Handwriting OCR Archive', href: '/ocr' },
       { label: 'Image to Code AI Converter', href: '/tools/image-to-code' },
-      { label: 'Gemini Image to Prompt', href: '/tools/gemini-image-to-prompt' },
+      { label: 'Image to Prompt Generator', href: '/tools/gemini-image-to-prompt' },
       { label: 'EXIF & GPS Metadata Remover', href: '/privacy-dev/remove-exif-data' },
       { label: 'Base64 to Image Decoder', href: '/base64-to-image' },
     ],

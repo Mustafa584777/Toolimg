@@ -15,7 +15,8 @@ export function generateStaticParams() {
     (t) =>
       t.slug !== 'handwriting-to-text' &&
       t.slug !== 'hindi-handwriting-to-text' &&
-      t.slug !== 'image-to-code'
+      t.slug !== 'image-to-code' &&
+      t.slug !== 'gemini-image-to-prompt'
   )
     .slice(0, 24)
     .map((t) => ({ slug: t.slug }));

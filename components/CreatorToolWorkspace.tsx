@@ -366,7 +366,8 @@ export function CreatorToolWorkspace({
               <span className="font-medium text-[#111827]">
                 {isDe ? 'OCR-Archiv' : 'OCR Archive'}
               </span>
-            ) : tool.mode === 'image-to-code' ? (
+            ) : tool.mode === 'image-to-code' ||
+              tool.mode === 'gemini-image-to-prompt' ? (
               <Link
                 href="/ocr"
                 className="inline-flex items-center gap-1 font-medium text-[#111827] hover:text-[#EA580C]"
@@ -1037,7 +1038,8 @@ export function CreatorToolWorkspace({
 
         {tool.mode !== 'handwriting-to-text' &&
           tool.mode !== 'hindi-handwriting-to-text' &&
-          tool.mode !== 'image-to-code' && (
+          tool.mode !== 'image-to-code' &&
+          tool.mode !== 'gemini-image-to-prompt' && (
             <>
               {/* 4-Step Workflow Strip */}
               <div className="mt-12">
