@@ -251,7 +251,13 @@ export function HeroDropzone() {
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#6B7280] sm:text-lg">
-            Compress to exact KB, convert HEIC/SVG, run{' '}
+            <Link
+              href="/compress"
+              className="font-semibold text-[#EA580C] underline decoration-[#FDBA74] underline-offset-4 transition-colors hover:text-[#C2410C] hover:decoration-[#EA580C]"
+            >
+              Compress to exact KB
+            </Link>
+            , convert HEIC/SVG, run{' '}
             <Link
               href="/ocr"
               className="font-semibold text-[#EA580C] underline decoration-[#FDBA74] underline-offset-4 transition-colors hover:text-[#C2410C] hover:decoration-[#EA580C]"

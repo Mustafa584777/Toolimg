@@ -12,7 +12,10 @@ export const revalidate = 86400;
 
 export function generateStaticParams() {
   return CORE_TOOLS.filter(
-    (t) => t.category !== 'ai-tools' && t.category !== 'ocr'
+    (t) =>
+      t.category !== 'ai-tools' &&
+      t.category !== 'ocr' &&
+      t.category !== 'compress'
   )
     .slice(0, 24)
     .map((t) => {

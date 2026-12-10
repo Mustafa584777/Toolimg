@@ -71,16 +71,20 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-              {CORE_TOOLS.slice(0, 2).map((tool) => (
-                <li key={tool.id}>
-                  <Link
-                    href={tool.href}
-                    className="transition-colors hover:text-[#EA580C]"
-                  >
-                    {tool.title}
-                  </Link>
-                </li>
-              ))}
+              {CORE_TOOLS.filter(
+                (t) => !CATEGORY_HUBS.some((h) => h.href === t.href)
+              )
+                .slice(0, 2)
+                .map((tool) => (
+                  <li key={tool.id}>
+                    <Link
+                      href={tool.href}
+                      className="transition-colors hover:text-[#EA580C]"
+                    >
+                      {tool.title}
+                    </Link>
+                  </li>
+                ))}
             </ul>
           </div>
 

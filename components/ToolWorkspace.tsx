@@ -431,19 +431,31 @@ export function ToolWorkspace({
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 text-xs text-[#6B7280]"
           >
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1 font-medium text-[#111827] hover:text-[#EA580C]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>All Tools</span>
-            </Link>
-            {pillar && (
+            {mode === 'compress-kb' ? (
+              <Link
+                href="/compress"
+                className="inline-flex items-center gap-1 font-medium text-[#111827] hover:text-[#EA580C]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Compress Archive</span>
+              </Link>
+            ) : (
               <>
-                <span aria-hidden="true">/</span>
-                <Link href={pillar.href} className="hover:text-[#EA580C]">
-                  {pillar.tabLabel}
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-1 font-medium text-[#111827] hover:text-[#EA580C]"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>All Tools</span>
                 </Link>
+                {pillar && (
+                  <>
+                    <span aria-hidden="true">/</span>
+                    <Link href={pillar.href} className="hover:text-[#EA580C]">
+                      {pillar.tabLabel}
+                    </Link>
+                  </>
+                )}
               </>
             )}
             <span aria-hidden="true">/</span>
@@ -1101,76 +1113,80 @@ export function ToolWorkspace({
           )}
         </div>
 
-        {/* 4-Step Workflow Strip */}
-        <div className="mt-12">
-          <div className="text-center">
-            <h2 className="font-[family-name:var(--font-display)] text-xl font-extrabold text-[#111827] sm:text-2xl">
-              How {title} Works in{' '}
-              <span className="text-orange-gradient">4 Simple Steps</span>
-            </h2>
-            <p className="mt-1.5 text-xs text-[#6B7280] sm:text-sm">
-              Zero server queues &mdash; instant browser execution
-            </p>
-          </div>
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                step: 'STEP 01',
-                title: 'Select or Drop Image',
-                copy: 'Choose, paste (Ctrl+V), or drag any JPG, PNG, WebP, SVG, or HEIC file.',
-              },
-              {
-                step: 'STEP 02',
-                title: 'Pick Preset or Format',
-                copy: 'Select your exact KB target, social dimension, or output format above.',
-              },
-              {
-                step: 'STEP 03',
-                title: 'Local Canvas Processing',
-                copy: 'Your browser renders and optimizes every pixel privately in memory.',
-              },
-              {
-                step: 'STEP 04',
-                title: 'Preview & Download',
-                copy: 'Inspect dimensions and file size, then download your clean output.',
-              },
-            ].map((item) => (
-              <div
-                key={item.step}
-                className="card-orange-sheen rounded-2xl border border-[#E5E7EB] p-5 shadow-[0_1px_3px_rgba(17,24,39,0.04)]"
-              >
-                <span className="font-mono text-[11px] font-semibold text-[#EA580C]">
-                  {item.step}
-                </span>
-                <h3 className="mt-2 font-[family-name:var(--font-display)] text-sm font-bold text-[#111827]">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#6B7280]">
-                  {item.copy}
+        {mode !== 'compress-kb' && (
+          <>
+            {/* 4-Step Workflow Strip */}
+            <div className="mt-12">
+              <div className="text-center">
+                <h2 className="font-[family-name:var(--font-display)] text-xl font-extrabold text-[#111827] sm:text-2xl">
+                  How {title} Works in{' '}
+                  <span className="text-orange-gradient">4 Simple Steps</span>
+                </h2>
+                <p className="mt-1.5 text-xs text-[#6B7280] sm:text-sm">
+                  Zero server queues &mdash; instant browser execution
                 </p>
               </div>
-            ))}
-          </div>
-        </div>
+              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  {
+                    step: 'STEP 01',
+                    title: 'Select or Drop Image',
+                    copy: 'Choose, paste (Ctrl+V), or drag any JPG, PNG, WebP, SVG, or HEIC file.',
+                  },
+                  {
+                    step: 'STEP 02',
+                    title: 'Pick Preset or Format',
+                    copy: 'Select your exact KB target, social dimension, or output format above.',
+                  },
+                  {
+                    step: 'STEP 03',
+                    title: 'Local Canvas Processing',
+                    copy: 'Your browser renders and optimizes every pixel privately in memory.',
+                  },
+                  {
+                    step: 'STEP 04',
+                    title: 'Preview & Download',
+                    copy: 'Inspect dimensions and file size, then download your clean output.',
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.step}
+                    className="card-orange-sheen rounded-2xl border border-[#E5E7EB] p-5 shadow-[0_1px_3px_rgba(17,24,39,0.04)]"
+                  >
+                    <span className="font-mono text-[11px] font-semibold text-[#EA580C]">
+                      {item.step}
+                    </span>
+                    <h3 className="mt-2 font-[family-name:var(--font-display)] text-sm font-bold text-[#111827]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#6B7280]">
+                      {item.copy}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
 
-        {/* Related Tools in Category */}
-        <div className="mt-12">
-          <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
-            More {pillar?.tabLabel} Tools
-          </h2>
-          <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {relatedTools.map((rt) => (
-              <Link
-                key={rt.id}
-                href={rt.href}
-                className="card-orange-sheen rounded-2xl border border-[#E5E7EB] p-4 transition-all hover:-translate-y-0.5 hover:border-[#FDBA74]"
-              >
-                <p className="text-sm font-bold text-[#111827]">{rt.title}</p>
-                <p className="mt-1 text-xs text-[#6B7280]">{rt.benefit}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
+            {/* Related Tools in Category */}
+            <div className="mt-12">
+              <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#111827]">
+                More {pillar?.tabLabel} Tools
+              </h2>
+              <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {relatedTools.map((rt) => (
+                  <Link
+                    key={rt.id}
+                    href={rt.href}
+                    className="card-orange-sheen rounded-2xl border border-[#E5E7EB] p-4 transition-all hover:-translate-y-0.5 hover:border-[#FDBA74]"
+                  >
+                    <p className="text-sm font-bold text-[#111827]">{rt.title}</p>
+                    <p className="mt-1 text-xs text-[#6B7280]">{rt.benefit}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

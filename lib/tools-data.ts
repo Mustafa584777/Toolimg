@@ -112,9 +112,9 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     name: 'Compress',
     tabLabel: 'Compress & Size',
     href: '/compress',
-    headline: 'Precision Image Compression to Exact KB',
+    headline: 'Compress Image to Exact KB Archive',
     description:
-      'Shrink JPG, PNG, and WebP files to strict portal thresholds like 20KB, 50KB, or 100KB locally in your browser.',
+      'Browse all client-side KB compressors to shrink JPG, PNG, and WebP photos under exact 20KB, 50KB, 100KB, or 200KB limits locally in your browser.',
   },
   {
     id: 'convert',
@@ -208,8 +208,9 @@ export const CORE_TOOLS: HubTool[] = [
   {
     id: 'compress-exact-kb',
     title: 'Compress Image to Exact KB',
-    benefit: 'Hit strict 20KB, 50KB, or 100KB form limits with binary-search precision.',
-    href: '/compress/compress-image-to-50kb',
+    benefit:
+      'Hit strict 20KB, 50KB, 100KB, or 200KB portal limits with binary-search precision.',
+    href: '/compress',
     category: 'compress',
     iconName: 'Gauge',
     mode: 'compress-kb',
@@ -218,6 +219,7 @@ export const CORE_TOOLS: HubTool[] = [
       { label: '20KB', href: '/compress-image-to-20kb' },
       { label: '50KB', href: '/compress/compress-image-to-50kb' },
       { label: '100KB', href: '/compress-image-to-100kb' },
+      { label: '200KB', href: '/compress-image-to-200kb' },
     ],
   },
   {
@@ -438,6 +440,17 @@ export const PROGRAMMATIC_SHORTCUTS: ShortcutRoute[] = [
     preset: { targetKb: 20, outputFormat: 'image/jpeg' },
   },
   {
+    slug: 'compress-image-to-50kb',
+    href: '/compress/compress-image-to-50kb',
+    title: 'Compress Image to 50KB',
+    description:
+      'Compress JPG, PNG, and WebP photos under 50KB for strict passport portals, visa forms, and exam applications.',
+    category: 'compress',
+    parentToolId: 'compress-exact-kb',
+    mode: 'compress-kb',
+    preset: { targetKb: 50, outputFormat: 'image/jpeg' },
+  },
+  {
     slug: 'compress-image-to-100kb',
     href: '/compress-image-to-100kb',
     title: 'Compress Image to 100KB',
@@ -447,6 +460,17 @@ export const PROGRAMMATIC_SHORTCUTS: ShortcutRoute[] = [
     parentToolId: 'compress-exact-kb',
     mode: 'compress-kb',
     preset: { targetKb: 100, outputFormat: 'image/jpeg' },
+  },
+  {
+    slug: 'compress-image-to-200kb',
+    href: '/compress-image-to-200kb',
+    title: 'Compress Image to 200KB',
+    description:
+      'Optimize high-resolution photos, e-commerce product shots, and hero banners strictly under 200KB locally.',
+    category: 'compress',
+    parentToolId: 'compress-exact-kb',
+    mode: 'compress-kb',
+    preset: { targetKb: 200, outputFormat: 'image/jpeg' },
   },
   {
     slug: 'heic-to-png',
@@ -503,9 +527,11 @@ export const SHORTCUT_GROUPS: {
     title: 'Compress & Size',
     href: '/compress',
     links: [
+      { label: 'Compress Tools Archive', href: '/compress' },
       { label: 'Compress Image to 20KB', href: '/compress-image-to-20kb' },
       { label: 'Compress Image to 50KB', href: '/compress/compress-image-to-50kb' },
       { label: 'Compress Image to 100KB', href: '/compress-image-to-100kb' },
+      { label: 'Compress Image to 200KB', href: '/compress-image-to-200kb' },
     ],
   },
   {
