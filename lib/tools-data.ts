@@ -121,9 +121,9 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     name: 'Convert',
     tabLabel: 'Format Converters',
     href: '/convert',
-    headline: 'Lossless & High-Res Format Converters',
+    headline: 'Image Format Converters Archive',
     description:
-      'Convert iPhone HEIC photos, upscale SVG vector graphics to 4K PNG, and switch between JPG, PNG, and WebP.',
+      'Browse all client-side image converters to turn PNG into JPG, decode Apple HEIC photos to JPG or lossless PNG, and rasterize SVG vectors up to 4K locally.',
   },
   {
     id: 'social-resize',
@@ -535,14 +535,14 @@ export const SHORTCUT_GROUPS: {
     ],
   },
   {
-    title: 'Format & HTML',
+    title: 'Format Converters',
     href: '/convert',
     links: [
+      { label: 'Convert Tools Archive', href: '/convert' },
       { label: 'PNG to JPG Converter', href: '/convert/png-to-jpg' },
       { label: 'HEIC to JPG Converter', href: '/convert/heic-to-jpg' },
       { label: 'HEIC to PNG Converter', href: '/heic-to-png' },
-      { label: 'SVG to 4K PNG Converter', href: '/convert/svg-to-png' },
-      { label: 'HTML to Image Converter', href: '/tools/html-to-image' },
+      { label: 'SVG to PNG Converter', href: '/convert/svg-to-png' },
     ],
   },
   {

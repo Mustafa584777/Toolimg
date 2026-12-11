@@ -20,11 +20,13 @@ export const revalidate = 86400;
 
 export function generateStaticParams() {
   return [
-    ...CATEGORY_HUBS.filter((p) => p.id !== 'compress').map((p) => ({
+    ...CATEGORY_HUBS.filter(
+      (p) => p.id !== 'compress' && p.id !== 'convert'
+    ).map((p) => ({
       pillar: p.id,
     })),
     ...PROGRAMMATIC_SHORTCUTS.filter(
-      (s) => s.category !== 'compress'
+      (s) => s.category !== 'compress' && s.category !== 'convert'
     ).map((s) => ({ pillar: s.slug })),
   ].slice(0, 24);
 }

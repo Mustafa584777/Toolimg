@@ -439,6 +439,14 @@ export function ToolWorkspace({
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Compress Archive</span>
               </Link>
+            ) : mode === 'convert-format' || mode === 'svg-to-png' ? (
+              <Link
+                href="/convert"
+                className="inline-flex items-center gap-1 font-medium text-[#111827] hover:text-[#EA580C]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Convert Archive</span>
+              </Link>
             ) : (
               <>
                 <Link
@@ -1113,7 +1121,9 @@ export function ToolWorkspace({
           )}
         </div>
 
-        {mode !== 'compress-kb' && (
+        {mode !== 'compress-kb' &&
+          mode !== 'convert-format' &&
+          mode !== 'svg-to-png' && (
           <>
             {/* 4-Step Workflow Strip */}
             <div className="mt-12">
