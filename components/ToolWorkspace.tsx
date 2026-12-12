@@ -447,6 +447,17 @@ export function ToolWorkspace({
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Convert Archive</span>
               </Link>
+            ) : mode === 'instagram-split' ||
+              mode === 'discord-resize' ||
+              mode === 'passport-photo' ||
+              mode === 'circle-crop' ? (
+              <Link
+                href="/social-resize"
+                className="inline-flex items-center gap-1 font-medium text-[#111827] hover:text-[#EA580C]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Social &amp; Resize Archive</span>
+              </Link>
             ) : (
               <>
                 <Link
@@ -1123,7 +1134,11 @@ export function ToolWorkspace({
 
         {mode !== 'compress-kb' &&
           mode !== 'convert-format' &&
-          mode !== 'svg-to-png' && (
+          mode !== 'svg-to-png' &&
+          mode !== 'instagram-split' &&
+          mode !== 'discord-resize' &&
+          mode !== 'passport-photo' &&
+          mode !== 'circle-crop' && (
           <>
             {/* 4-Step Workflow Strip */}
             <div className="mt-12">

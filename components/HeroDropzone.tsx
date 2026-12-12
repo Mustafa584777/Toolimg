@@ -271,8 +271,14 @@ export function HeroDropzone() {
             >
               OCR
             </Link>
-            , strip EXIF metadata, and resize for social media. No server
-            uploads, no file limits, 100% free forever.
+            , strip EXIF metadata, and{' '}
+            <Link
+              href="/social-resize"
+              className="font-semibold text-[#EA580C] underline decoration-[#FDBA74] underline-offset-4 transition-colors hover:text-[#C2410C] hover:decoration-[#EA580C]"
+            >
+              resize for social media
+            </Link>
+            . No server uploads, no file limits, 100% free forever.
           </p>
 
         </div>

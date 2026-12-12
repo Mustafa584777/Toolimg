@@ -16,7 +16,8 @@ export function generateStaticParams() {
       t.category !== 'ai-tools' &&
       t.category !== 'ocr' &&
       t.category !== 'compress' &&
-      t.category !== 'convert'
+      t.category !== 'convert' &&
+      t.category !== 'social-resize'
   )
     .slice(0, 24)
     .map((t) => {

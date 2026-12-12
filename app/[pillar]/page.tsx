@@ -21,12 +21,18 @@ export const revalidate = 86400;
 export function generateStaticParams() {
   return [
     ...CATEGORY_HUBS.filter(
-      (p) => p.id !== 'compress' && p.id !== 'convert'
+      (p) =>
+        p.id !== 'compress' &&
+        p.id !== 'convert' &&
+        p.id !== 'social-resize'
     ).map((p) => ({
       pillar: p.id,
     })),
     ...PROGRAMMATIC_SHORTCUTS.filter(
-      (s) => s.category !== 'compress' && s.category !== 'convert'
+      (s) =>
+        s.category !== 'compress' &&
+        s.category !== 'convert' &&
+        s.category !== 'social-resize'
     ).map((s) => ({ pillar: s.slug })),
   ].slice(0, 24);
 }

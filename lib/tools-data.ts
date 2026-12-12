@@ -130,9 +130,9 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     name: 'Social & Resize',
     tabLabel: 'Social & Passport',
     href: '/social-resize',
-    headline: 'Exact Specs for Social, Discord & Passports',
+    headline: 'Social Media, Discord & Passport Resizer Archive',
     description:
-      'Split Instagram grids, size Discord emojis under 256KB, circle-crop avatars, and generate compliant passport photos.',
+      'Browse all client-side social & dimension tools to split Instagram 3x3 grids and carousels, size Discord 128x128 emojis under 256KB, circle-crop round avatars, and create US 2x2" or UK 35x45mm passport photos.',
   },
   {
     id: 'privacy-dev',
@@ -549,10 +549,12 @@ export const SHORTCUT_GROUPS: {
     title: 'Social & Passport',
     href: '/social-resize',
     links: [
+      { label: 'Social & Resize Archive', href: '/social-resize' },
+      { label: 'Instagram Carousel Splitter', href: '/social-resize/instagram-carousel-splitter' },
       { label: 'Split Image into 3x3 Grid', href: '/split-image-into-3x3-grid' },
       { label: 'Discord Emoji 128x128', href: '/social-resize/discord-emoji-resizer-128x128' },
-      { label: 'UK Passport Photo 35x45mm', href: '/uk-passport-photo-35x45mm' },
       { label: 'US Passport Photo 2x2"', href: '/social-resize/us-passport-photo-2x2' },
+      { label: 'UK Passport Photo 35x45mm', href: '/uk-passport-photo-35x45mm' },
       { label: 'Circle Crop Transparent PNG', href: '/social-resize/circle-crop-image' },
     ],
   },
