@@ -458,6 +458,16 @@ export function ToolWorkspace({
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Social &amp; Resize Archive</span>
               </Link>
+            ) : mode === 'exif-remove' ||
+              mode === 'base64' ||
+              mode === 'color-picker' ? (
+              <Link
+                href="/privacy-dev"
+                className="inline-flex items-center gap-1 font-medium text-[#111827] hover:text-[#EA580C]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Privacy &amp; Dev Archive</span>
+              </Link>
             ) : (
               <>
                 <Link
@@ -1138,7 +1148,10 @@ export function ToolWorkspace({
           mode !== 'instagram-split' &&
           mode !== 'discord-resize' &&
           mode !== 'passport-photo' &&
-          mode !== 'circle-crop' && (
+          mode !== 'circle-crop' &&
+          mode !== 'exif-remove' &&
+          mode !== 'base64' &&
+          mode !== 'color-picker' && (
           <>
             {/* 4-Step Workflow Strip */}
             <div className="mt-12">

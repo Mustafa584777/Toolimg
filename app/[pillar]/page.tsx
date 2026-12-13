@@ -24,7 +24,8 @@ export function generateStaticParams() {
       (p) =>
         p.id !== 'compress' &&
         p.id !== 'convert' &&
-        p.id !== 'social-resize'
+        p.id !== 'social-resize' &&
+        p.id !== 'privacy-dev'
     ).map((p) => ({
       pillar: p.id,
     })),
@@ -32,7 +33,8 @@ export function generateStaticParams() {
       (s) =>
         s.category !== 'compress' &&
         s.category !== 'convert' &&
-        s.category !== 'social-resize'
+        s.category !== 'social-resize' &&
+        s.category !== 'privacy-dev'
     ).map((s) => ({ pillar: s.slug })),
   ].slice(0, 24);
 }

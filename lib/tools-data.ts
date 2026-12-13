@@ -139,9 +139,9 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     name: 'Privacy & Dev',
     tabLabel: 'Privacy & Dev',
     href: '/privacy-dev',
-    headline: 'EXIF Scrubbing, Base64 & Color Extraction',
+    headline: 'Privacy, EXIF Scrubbing & Dev Tools Archive',
     description:
-      'Strip GPS coordinates and camera EXIF headers, encode/decode Data URIs, and sample HEX/RGB palettes offline.',
+      'Browse all client-side privacy and developer utilities to strip GPS & camera EXIF metadata, encode images to Base64 Data URIs, decode Base64 strings back to PNG/JPG, and sample pixel HEX/RGB palettes offline.',
   },
 ];
 
@@ -562,11 +562,14 @@ export const SHORTCUT_GROUPS: {
     title: 'OCR, Code & Privacy',
     href: '/privacy-dev',
     links: [
+      { label: 'Privacy & Dev Archive', href: '/privacy-dev' },
+      { label: 'EXIF & GPS Metadata Remover', href: '/privacy-dev/remove-exif-data' },
+      { label: 'Image to Base64 Encoder', href: '/privacy-dev/image-to-base64' },
+      { label: 'Base64 to Image Decoder', href: '/base64-to-image' },
+      { label: 'Image Color Picker & Palette', href: '/privacy-dev/pick-color-from-image' },
       { label: 'AI Handwriting OCR Archive', href: '/ocr' },
       { label: 'Image to Code AI Converter', href: '/tools/image-to-code' },
       { label: 'Image to Prompt Generator', href: '/tools/gemini-image-to-prompt' },
-      { label: 'EXIF & GPS Metadata Remover', href: '/privacy-dev/remove-exif-data' },
-      { label: 'Base64 to Image Decoder', href: '/base64-to-image' },
     ],
   },
 ];

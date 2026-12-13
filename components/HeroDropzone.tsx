@@ -271,7 +271,14 @@ export function HeroDropzone() {
             >
               OCR
             </Link>
-            , strip EXIF metadata, and{' '}
+            ,{' '}
+            <Link
+              href="/privacy-dev"
+              className="font-semibold text-[#EA580C] underline decoration-[#FDBA74] underline-offset-4 transition-colors hover:text-[#C2410C] hover:decoration-[#EA580C]"
+            >
+              strip EXIF metadata
+            </Link>
+            , and{' '}
             <Link
               href="/social-resize"
               className="font-semibold text-[#EA580C] underline decoration-[#FDBA74] underline-offset-4 transition-colors hover:text-[#C2410C] hover:decoration-[#EA580C]"

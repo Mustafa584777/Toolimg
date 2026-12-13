@@ -17,7 +17,8 @@ export function generateStaticParams() {
       t.category !== 'ocr' &&
       t.category !== 'compress' &&
       t.category !== 'convert' &&
-      t.category !== 'social-resize'
+      t.category !== 'social-resize' &&
+      t.category !== 'privacy-dev'
   )
     .slice(0, 24)
     .map((t) => {
