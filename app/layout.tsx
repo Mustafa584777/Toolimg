@@ -13,6 +13,7 @@ import { ImageSessionProvider } from '@/components/ImageSessionProvider';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { DeferredOverlays } from '@/components/DeferredOverlays';
+import { WhatIsToolImgSection } from '@/components/WhatIsToolImgSection';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -161,7 +162,10 @@ export default function RootLayout({
         />
         <ImageSessionProvider>
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1">
+            {children}
+            <WhatIsToolImgSection />
+          </main>
           <Footer />
           <DeferredOverlays />
         </ImageSessionProvider>

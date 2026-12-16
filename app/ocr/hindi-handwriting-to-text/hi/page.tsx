@@ -246,14 +246,14 @@ export default function HindiHandwritingToTextHindiVersionPage() {
                   output bina kisi font error ke.
                 </p>
               </div>
-              <div className="overflow-hidden rounded-2xl border border-[#F3F4F6] bg-white p-3 lg:col-span-5">
+              <div className="lg:col-span-5">
                 <Image
                   src="/assets/images/illus_devanagari_script_1797396536007.jpg"
                   alt="Pen nib aur magnifying glass scanning ink curves ki clean illustration"
                   width={800}
                   height={600}
                   referrerPolicy="no-referrer"
-                  className="h-auto w-full rounded-xl bg-white object-contain"
+                  className="h-auto w-full object-contain mix-blend-multiply dark:rounded-2xl dark:mix-blend-normal"
                 />
               </div>
             </div>
@@ -295,14 +295,14 @@ export default function HindiHandwritingToTextHindiVersionPage() {
             </div>
 
             <div className="mt-6 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-              <div className="overflow-hidden rounded-2xl border border-[#F3F4F6] bg-white p-3 lg:col-span-5">
+              <div className="lg:col-span-5">
                 <Image
                   src="/assets/images/illus_student_workflow_1797396536863.jpg"
                   alt="Students smartphone aur laptop se handwritten notebook scan karte hue illustration"
                   width={960}
                   height={540}
                   referrerPolicy="no-referrer"
-                  className="h-auto w-full rounded-xl bg-white object-contain"
+                  className="h-auto w-full object-contain mix-blend-multiply dark:rounded-2xl dark:mix-blend-normal"
                 />
               </div>
 
@@ -459,14 +459,14 @@ export default function HindiHandwritingToTextHindiVersionPage() {
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-[#F3F4F6] bg-white p-3 lg:col-span-5">
+            <div className="lg:col-span-5">
               <Image
                 src="/assets/images/illus_export_share_1797396536750.jpg"
                 alt="Document pages, audio waves aur folder sharing ki clean white illustration"
                 width={800}
                 height={600}
                 referrerPolicy="no-referrer"
-                className="h-auto w-full rounded-xl bg-white object-contain"
+                className="h-auto w-full object-contain mix-blend-multiply dark:rounded-2xl dark:mix-blend-normal"
               />
             </div>
           </section>

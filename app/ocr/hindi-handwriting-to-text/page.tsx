@@ -207,14 +207,14 @@ export default function HindiHandwritingToTextOcrPage() {
                   output stays readable without broken symbols.
                 </p>
               </div>
-              <div className="overflow-hidden rounded-2xl border border-[#F3F4F6] bg-white p-3 lg:col-span-5">
+              <div className="lg:col-span-5">
                 <Image
                   src="/assets/images/illus_devanagari_script_1797396536007.jpg"
                   alt="Illustration of fountain pen nib and magnifying glass scanning ink strokes"
                   width={800}
                   height={600}
                   referrerPolicy="no-referrer"
-                  className="h-auto w-full rounded-xl bg-white object-contain"
+                  className="h-auto w-full object-contain mix-blend-multiply dark:rounded-2xl dark:mix-blend-normal"
                 />
               </div>
             </div>
@@ -256,14 +256,14 @@ export default function HindiHandwritingToTextOcrPage() {
             </div>
 
             <div className="mt-6 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-              <div className="overflow-hidden rounded-2xl border border-[#F3F4F6] bg-white p-3 lg:col-span-5">
+              <div className="lg:col-span-5">
                 <Image
                   src="/assets/images/illus_student_workflow_1797396536863.jpg"
                   alt="Editorial illustration of students capturing handwritten notebook pages and reviewing digital notes"
                   width={960}
                   height={540}
                   referrerPolicy="no-referrer"
-                  className="h-auto w-full rounded-xl bg-white object-contain"
+                  className="h-auto w-full object-contain mix-blend-multiply dark:rounded-2xl dark:mix-blend-normal"
                 />
               </div>
 
@@ -334,14 +334,14 @@ export default function HindiHandwritingToTextOcrPage() {
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-[#F3F4F6] bg-white p-3 lg:col-span-5">
+            <div className="lg:col-span-5">
               <Image
                 src="/assets/images/illus_export_share_1797396536750.jpg"
                 alt="Editorial vector illustration showing clean document sheets, audio waves, and export folders"
                 width={800}
                 height={600}
                 referrerPolicy="no-referrer"
-                className="h-auto w-full rounded-xl bg-white object-contain"
+                className="h-auto w-full object-contain mix-blend-multiply dark:rounded-2xl dark:mix-blend-normal"
               />
             </div>
           </section>

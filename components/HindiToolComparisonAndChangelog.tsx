@@ -280,7 +280,7 @@ export function HindiToolComparisonAndChangelog({
                 : 'Every recent upgrade shipped to eliminate friction and boost Devanagari OCR accuracy:'}
             </p>
           </div>
-          <div className="overflow-hidden rounded-2xl border border-[#F3F4F6] bg-white p-3 lg:col-span-5">
+          <div className="lg:col-span-5">
             <Image
               src="/assets/images/illus_ai_precision_1797396537966.jpg"
               alt={
@@ -291,7 +291,7 @@ export function HindiToolComparisonAndChangelog({
               width={800}
               height={600}
               referrerPolicy="no-referrer"
-              className="h-auto w-full rounded-xl bg-white object-contain"
+              className="h-auto w-full object-contain mix-blend-multiply dark:rounded-2xl dark:mix-blend-normal"
             />
           </div>
         </div>

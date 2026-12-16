@@ -6,7 +6,7 @@ export function HindiPolaroidShowcase({ isHi }: { isHi: boolean }) {
   return (
     <section
       aria-labelledby="advanced-ocr-showcase-heading"
-      className="relative overflow-hidden rounded-3xl border border-[#F3F4F6] bg-gradient-to-b from-[#FFF7ED]/80 via-[#FFFBF7] to-white px-5 py-10 sm:px-10 sm:py-12"
+      className="relative py-8 sm:py-10"
     >
       {/* Text above introducing the most advanced OCR tool on the planet */}
       <div className="mx-auto max-w-2xl text-center">

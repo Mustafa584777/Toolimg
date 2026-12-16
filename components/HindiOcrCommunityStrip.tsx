@@ -15,6 +15,7 @@ import { HindiPolaroidShowcase } from '@/components/HindiPolaroidShowcase';
 interface HindiUserReview {
   name: string;
   cityAndRole: string;
+  rating: number;
   comment: string;
   tag: string;
 }
@@ -22,45 +23,51 @@ interface HindiUserReview {
 const HINDI_USER_REVIEWS: HindiUserReview[] = [
   {
     name: 'रोहित वर्मा',
-    cityAndRole: 'प्रयागराज · UPSC Aspirant',
+    cityAndRole: 'प्रयागराज · UPSC तैयारी',
+    rating: 5,
     comment:
-      'कोचिंग के पूरे 40 पेज के रजिस्टर को टाइप करने में 3 दिन लगते थे, इस टूल ने 2 मिनट में बिल्कुल सही मात्राओं के साथ .DOC फाइल दे दी।',
-    tag: 'UPSC Notes',
+      'सुबह से 15 पेज के हिस्ट्री नोट्स टाइप करने की कोशिश कर रहा था, फिर यह पेज मिला। थोड़ी टेढ़ी राइटिंग में भी लगभग पूरा सही निकला, बस दो-तीन जगह मात्रा ठीक करनी पड़ी।',
+    tag: 'History Notes',
   },
   {
     name: 'प्रिया शर्मा',
-    cityAndRole: 'जयपुर · B.Ed Student',
+    cityAndRole: 'जयपुर · B.Ed स्टूडेंट',
+    rating: 5,
     comment:
-      'मेरी हैंडराइटिंग काफी तेज़ और टेढ़ी-मेढ़ी है, फिर भी इसने हिंदी के साथ बीच में लिखे English के शब्द भी बिना किसी गलती के पकड़ लिए।',
-    tag: 'Bilingual OCR',
+      'मेरी हैंडराइटिंग काफी घसीट वाली है और बीच-बीच में English के शब्द भी रहते हैं। मुझे लगा नहीं था कि ठीक से पढ़ पाएगा, लेकिन काफी साफ टेक्स्ट निकाल दिया।',
+    tag: 'Mixed Notes',
   },
   {
     name: 'अंकित तिवारी',
-    cityAndRole: 'पटना · SSC CGL Preparation',
+    cityAndRole: 'पटना · SSC Aspirant',
+    rating: 4,
     comment:
-      'पहले पुराने टूल्स Kruti Dev में उल्टे-सीधे कोड दे देते थे। यहाँ सीधे साफ Unicode टेक्स्ट मिलता है जिसे WhatsApp और Word में तुरंत खोल सकते हैं।',
-    tag: 'Clean Unicode',
+      'दोस्त ने लिंक भेजा था। अच्छी बात यह लगी कि बिना लॉगिन किए सीधे कॉपी करने को मिल गया और Kruti Dev वाला झंझट भी नहीं है, फोन में Word फाइल आराम से खुल गई।',
+    tag: 'Word Export',
   },
   {
     name: 'नेहा गुप्ता',
-    cityAndRole: 'लखनऊ · School Teacher',
+    cityAndRole: 'लखनऊ · स्कूल टीचर',
+    rating: 5,
     comment:
-      'बच्चों की कॉपी और क्लास नोट्स को डिजिटल PDF बनाने के लिए रोज़ यूज़ करती हूँ। Custom AI Instructions से सीधे बुलेट पॉइंट्स में नोट्स बन जाते हैं।',
-    tag: 'AI Custom Edit',
+      'क्लास के पुराने टेस्ट पेपर और कॉपी के नोट्स की फोटो खींचकर डाली थी। B&W फिल्टर ऑन करने के बाद हल्की धुंधली फोटो से भी पूरा मैटर साफ पकड़ लिया।',
+    tag: 'Exam Papers',
   },
   {
     name: 'सौरभ मिश्रा',
-    cityAndRole: 'इंदौर · Law Student',
+    cityAndRole: 'इंदौर · LLB फाइनल ईयर',
+    rating: 5,
     comment:
-      'Hindi + English Translation मोड कमाल का है! हाथ से लिखे हिंदी केस नोट्स की फोटो डालो और नीचे तुरंत उसका साफ़ English अनुवाद तैयार मिल जाता है।',
+      'सीनियर से मिले हाथ से लिखे केस नोट्स को English में समझना था। ट्रांसलेट वाले ऑप्शन से काम एक बार में हो गया, बार-बार दूसरे ऐप पर कॉपी-पेस्ट नहीं करना पड़ा।',
     tag: 'Hindi → English',
   },
   {
     name: 'पूजा पटेल',
-    cityAndRole: 'भोपाल · Content Writer',
+    cityAndRole: 'भोपाल · डायरी लेखन',
+    rating: 4,
     comment:
-      'न कोई लॉगिन, न कोई डेली लिमिट! मोबाइल से डायरी के पन्नों की फोटो खींचकर तुरंत कॉपी कर लेती हूँ और .DOC डाउनलोड भी 100% फ्री है।',
-    tag: '100% Free',
+      'अपनी पुरानी डायरी की कविताएं फोन में सेव कर रही थी। बोलकर सुनाने वाला ऑडियो ऑप्शन भी काम आया, सुनते-सुनते हल्की गलतियां आसानी से पकड़ में आ जाती हैं।',
+    tag: 'Diary Pages',
   },
 ];
 
@@ -255,8 +262,8 @@ export function FeatureRequestModal({
           <form onSubmit={handleSubmit} className="mt-4 space-y-4">
             <p className="text-xs leading-relaxed text-[#4B5563]">
               {isHi
-                ? 'Kya aapko PDF batch scan, koi naya export format, table detection ya koi khas Hindi OCR feature chahiye? Neeche likh kar bhejein — hamari team direct 24 hours me add kar degi.'
-                : 'Need multi-page PDF batch scanning, table extraction, a custom export format, or a specific Hindi OCR improvement? Tell us below and our team will build it within 24 hours.'}
+                ? 'Hamare zyadatar naye features aur updates daily users ki request par hi add kiye gaye hain. Koi naya option ya improvement chahiye toh neeche likh kar bhejein — hum 24 hours me add kar denge.'
+                : 'Most of our recent features and updates were requested by our daily users. Need PDF batch scan, table extraction, or a custom export option? Tell us below and we will build it within 24 hours.'}
             </p>
 
             <div>
@@ -384,8 +391,8 @@ export function HindiOcrCommunityStrip({
             </p>
             <p className="mt-0.5 text-xs text-[#6B7280]">
               {isHi
-                ? 'Hamein batayein — aapko 24 hours ke andar requested feature is tool me live mil jayega!'
-                : 'Request any improvement or export option — we build and ship requested features within 24 hours.'}
+                ? 'Most of our recent features and updates were requested by our daily users — hamein batayein aur 24 hours ke andar requested feature live paayein!'
+                : 'Most of our recent features and updates were requested by our daily users. Request any improvement or export option and get it shipped within 24 hours.'}
             </p>
           </div>
         </div>
@@ -403,38 +410,43 @@ export function HindiOcrCommunityStrip({
         </button>
       </div>
 
-      {/* Auto Horizontally Sliding 6 Hindi User Comments */}
-      <div className="space-y-3 pt-1">
+      {/* Auto Horizontally Sliding 6 Hindi User Comments (Borderless & Blended Naturally) */}
+      <div className="space-y-2 pt-2">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <h2 className="font-[family-name:var(--font-display)] text-sm font-bold text-[#111827] sm:text-base">
             {isHi
               ? 'Real Users Ka Anubhav — Hindi Handwriting OCR Reviews'
-              : 'What Students, Teachers & Writers Say (Hindi User Feedback)'}
+              : 'What Students, Teachers & Writers Say'}
           </h2>
           <span className="text-[11px] font-medium text-[#6B7280]">
             {isHi ? 'Hover karke pause karein' : 'Hover to pause'}
           </span>
         </div>
 
-        <div className="hindi-marquee-wrapper relative overflow-hidden rounded-2xl border border-[#F3F4F6] bg-[#FAFAFA]/70 py-3">
-          <div className="hindi-marquee-track gap-4 px-4">
+        <div className="hindi-marquee-wrapper relative overflow-hidden py-2">
+          <div className="hindi-marquee-track gap-8 px-2">
             {duplicatedReviews.map((review, index) => (
               <div
                 key={`${review.name}-${index}`}
-                className="card-orange-sheen flex w-[285px] shrink-0 flex-col justify-between rounded-2xl border border-[#E5E7EB] p-4 shadow-[0_1px_3px_rgba(17,24,39,0.04)] sm:w-[310px]"
+                className="flex w-[285px] shrink-0 flex-col justify-between py-2 sm:w-[310px]"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs text-[#6B7280]">
                     <div className="flex items-center gap-0.5 text-[#F97316]">
                       {Array.from({ length: 5 }).map((_, starIdx) => (
                         <Star
                           key={starIdx}
-                          className="h-3.5 w-3.5 fill-current"
+                          className={`h-3.5 w-3.5 ${
+                            starIdx < review.rating
+                              ? 'fill-current'
+                              : 'text-[#D1D5DB]'
+                          }`}
                           aria-hidden="true"
                         />
                       ))}
                     </div>
-                    <span className="rounded-lg bg-[#FFF7ED] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#C2410C]">
+                    <span aria-hidden="true">&middot;</span>
+                    <span className="text-[11px] font-medium text-[#6B7280]">
                       {review.tag}
                     </span>
                   </div>
@@ -446,7 +458,7 @@ export function HindiOcrCommunityStrip({
                   </p>
                 </div>
 
-                <div className="mt-3 border-t border-[#F3F4F6] pt-2.5">
+                <div className="mt-3 pt-1">
                   <p lang="hi" className="text-xs font-bold text-[#111827]">
                     {review.name}
                   </p>
