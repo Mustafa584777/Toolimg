@@ -10,9 +10,12 @@ import {
   Eye,
   ImagePlus,
   Loader2,
+  MessageSquarePlus,
+  RotateCcw,
   ShieldCheck,
   Sparkles,
   UploadCloud,
+  Wand2,
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -30,6 +33,10 @@ import {
 import { CREATOR_TOOLS, type CreatorToolRoute } from '@/lib/tools-data';
 import { useImageSession } from '@/components/ImageSessionProvider';
 import { OcrLanguageSwitcher } from '@/components/OcrLanguageSwitcher';
+import {
+  FeatureRequestModal,
+  HindiOcrCommunityStrip,
+} from '@/components/HindiOcrCommunityStrip';
 
 const STARTER_HTML = `<div class="card">
   <span class="pill">Client-Side Export</span>
@@ -115,6 +122,7 @@ export function CreatorToolWorkspace({
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [textOutput, setTextOutput] = useState<string>('');
+  const [previousTextOutput, setPreviousTextOutput] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
   // Specific options
@@ -122,6 +130,11 @@ export function CreatorToolWorkspace({
   const [hindiOutputMode, setHindiOutputMode] = useState<
     'unicode' | 'translate' | 'hinglish'
   >('unicode');
+  const [customInstruction, setCustomInstruction] = useState<string>('');
+  const [editInstruction, setEditInstruction] = useState<string>('');
+  const [isRefining, setIsRefining] = useState<boolean>(false);
+  const [refineError, setRefineError] = useState<string | null>(null);
+  const [featureModalOpen, setFeatureModalOpen] = useState<boolean>(false);
   const [codeStack, setCodeStack] = useState<
     'html-tailwind' | 'react-tailwind' | 'html-css'
   >('html-tailwind');
@@ -150,7 +163,9 @@ export function CreatorToolWorkspace({
   const loadFile = useCallback(
     async (file: File) => {
       setErrorMsg(null);
+      setRefineError(null);
       setTextOutput('');
+      setPreviousTextOutput(null);
       try {
         const inspected = await inspectImageFile(file);
         setSourceImage((prev) => {
@@ -272,6 +287,10 @@ export function CreatorToolWorkspace({
           scanSource,
           hindiOutputMode,
           ocrLanguage: isDe ? 'de' : 'en',
+          customInstruction:
+            tool.mode === 'hindi-handwriting-to-text'
+              ? customInstruction.trim()
+              : undefined,
         })
       );
 
@@ -304,6 +323,8 @@ export function CreatorToolWorkspace({
       }
 
       setTextOutput(cleaned);
+      setPreviousTextOutput(null);
+      setRefineError(null);
     } catch {
       setTextOutput('');
       setErrorMsg(
@@ -316,6 +337,50 @@ export function CreatorToolWorkspace({
     } finally {
       clearTimeout(timeoutId);
       setIsProcessing(false);
+    }
+  };
+
+  const runAiRefine = async (overrideInstruction?: string) => {
+    const instruction = (overrideInstruction ?? editInstruction).trim();
+    if (!textOutput.trim() || !instruction) return;
+
+    setIsRefining(true);
+    setRefineError(null);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 14_500);
+
+    try {
+      const response = await fetch('/api/gemini/refine', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          currentText: textOutput,
+          instruction,
+        }),
+      });
+      const data = (await response.json()) as {
+        result?: string;
+        error?: string;
+      };
+      if (!response.ok || !data.result) {
+        throw new Error(data.error || 'REFINE_FAILED');
+      }
+
+      setPreviousTextOutput(textOutput);
+      setTextOutput(data.result.trim());
+      if (!overrideInstruction) {
+        setEditInstruction('');
+      }
+    } catch {
+      setRefineError(
+        isHi
+          ? 'AI editing abhi busy hai. Kripya thodi der baad dobara koshish karein.'
+          : 'AI editing is currently busy. Please try again in a moment.'
+      );
+    } finally {
+      clearTimeout(timeoutId);
+      setIsRefining(false);
     }
   };
 
@@ -408,7 +473,24 @@ export function CreatorToolWorkspace({
             <OcrLanguageSwitcher currentLocale={locale} toolMode="handwriting-to-text" />
           )}
           {tool.mode === 'hindi-handwriting-to-text' && (
-            <OcrLanguageSwitcher currentLocale={locale} toolMode="hindi-handwriting-to-text" />
+            <>
+              <OcrLanguageSwitcher
+                currentLocale={locale}
+                toolMode="hindi-handwriting-to-text"
+              />
+              <button
+                type="button"
+                onClick={() => setFeatureModalOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-3 py-1 text-xs font-semibold text-[#C2410C] transition-colors hover:bg-[#FFEDD5]"
+              >
+                <MessageSquarePlus className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  {isHi
+                    ? 'Request Feature (24h)'
+                    : 'Request a Feature (24h)'}
+                </span>
+              </button>
+            </>
           )}
         </div>
 
@@ -843,11 +925,81 @@ export function CreatorToolWorkspace({
               )}
             </div>
 
+            {/* Pre-generation Custom AI Instructions for Hindi Handwriting OCR */}
+            {tool.mode === 'hindi-handwriting-to-text' && (
+              <div className="mt-4 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFA]/80 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label
+                    htmlFor="hindi-custom-instruction"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111827]"
+                  >
+                    <Wand2 className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+                    <span>
+                      {isHi
+                        ? 'Custom AI Instructions (Optional — Apni marzi se result generate karwayein)'
+                        : 'Custom AI Instructions (Optional — Customize how OCR generates output)'}
+                    </span>
+                  </label>
+                  {customInstruction && (
+                    <button
+                      type="button"
+                      onClick={() => setCustomInstruction('')}
+                      className="text-[11px] font-semibold text-[#6B7280] hover:text-[#EA580C]"
+                    >
+                      {isHi ? 'Clear karein' : 'Clear'}
+                    </button>
+                  )}
+                </div>
+
+                <input
+                  id="hindi-custom-instruction"
+                  type="text"
+                  value={customInstruction}
+                  onChange={(e) => setCustomInstruction(e.target.value)}
+                  placeholder={
+                    isHi
+                      ? 'Jaise: "Bullet points me format karo", "Matra & grammar theek karo", "Sirf important dates & headings nikalo"...'
+                      : 'e.g. "Format notes as clean bullet points", "Fix spelling & matra errors", "Extract headings & key formulas only"...'
+                  }
+                  className="mt-2 h-10 w-full rounded-xl border border-[#E5E7EB] bg-white px-3.5 text-xs text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#F97316] focus:outline-none sm:text-sm"
+                />
+
+                <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                  <span className="text-[11px] font-medium text-[#6B7280]">
+                    {isHi ? 'Quick presets:' : 'Quick presets:'}
+                  </span>
+                  {(isHi
+                    ? [
+                        'Bullet points me clean notes banao',
+                        'Matra aur spelling mistakes sudharo',
+                        'Short exam revision summary banao',
+                        'Sirf headings aur important facts nikalo',
+                      ]
+                    : [
+                        'Format as structured bullet points',
+                        'Fix Devanagari spelling & matra errors',
+                        'Summarize into key exam revision points',
+                        'Keep exact paragraph formatting & clean spacing',
+                      ]
+                  ).map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setCustomInstruction(preset)}
+                      className="rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-medium text-[#4B5563] transition-colors hover:border-[#FDBA74] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
+                    >
+                      {preset}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Tool-specific controls */}
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
               {tool.mode === 'hindi-handwriting-to-text' && (
                 <p className="text-xs text-[#6B7280]">
-                  Active mode:{' '}
+                  {isHi ? 'Chuna gaya mode:' : 'Active mode:'}{' '}
                   <span className="font-semibold text-[#111827]">
                     {hindiOutputMode === 'translate'
                       ? 'Hindi Unicode + English Translation'
@@ -1055,9 +1207,135 @@ export function CreatorToolWorkspace({
                     className="w-full rounded-xl border border-[#E5E7EB] bg-[#FAFAFA] p-4 font-mono text-xs leading-relaxed text-[#111827] focus:border-[#F97316] focus:bg-white focus:outline-none"
                   />
                 )}
+
+                {/* Post-Generation AI Editing Panel for Hindi Handwriting OCR */}
+                {tool.mode === 'hindi-handwriting-to-text' && (
+                  <div className="rounded-2xl border border-[#FED7AA] bg-[#FFF7ED]/50 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <label
+                        htmlFor="hindi-ai-edit-input"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111827]"
+                      >
+                        <Sparkles className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+                        <span>
+                          {isHi
+                            ? 'AI Se Result Edit Ya Customize Karein'
+                            : 'AI Editing & Custom Changes on Extracted Result'}
+                        </span>
+                      </label>
+                      {previousTextOutput && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setTextOutput(previousTextOutput);
+                            setPreviousTextOutput(null);
+                          }}
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#4B5563] hover:text-[#111827]"
+                        >
+                          <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                          <span>{isHi ? 'Pichla Text Wapas Laayein' : 'Undo Last AI Edit'}</span>
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="mt-2.5 flex flex-col gap-2 sm:flex-row">
+                      <input
+                        id="hindi-ai-edit-input"
+                        type="text"
+                        value={editInstruction}
+                        onChange={(e) => setEditInstruction(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' && editInstruction.trim() && !isRefining) {
+                            e.preventDefault();
+                            void runAiRefine();
+                          }
+                        }}
+                        placeholder={
+                          isHi
+                            ? 'Batao result me kya badalna hai... (e.g. "Isko point-wise notes me badal do" ya "Grammar sudharo")'
+                            : 'Tell AI what to change in this result... (e.g. "Convert into bullet points" or "Fix Hindi spelling")'
+                        }
+                        className="h-10 flex-1 rounded-xl border border-[#E5E7EB] bg-white px-3.5 text-xs text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#F97316] focus:outline-none sm:text-sm"
+                      />
+                      <button
+                        type="button"
+                        disabled={!editInstruction.trim() || isRefining}
+                        onClick={() => void runAiRefine()}
+                        className="btn-orange-gradient inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl px-4 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {isRefining ? (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <Wand2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                        <span>
+                          {isRefining
+                            ? isHi
+                              ? 'Badla ja raha hai...'
+                              : 'Applying Edit...'
+                            : isHi
+                            ? 'AI Se Badlein'
+                            : 'Apply AI Edit'}
+                        </span>
+                      </button>
+                    </div>
+
+                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                      <span className="text-[11px] font-medium text-[#6B7280]">
+                        {isHi ? 'One-click edits:' : 'Quick AI edits:'}
+                      </span>
+                      {(isHi
+                        ? [
+                            { label: 'Bullet points banao', cmd: 'Is poore text ko clean bullet points me format karo.' },
+                            { label: 'Spelling & matra theek karo', cmd: 'Is Hindi text ki sabhi spelling aur matra mistakes ko shuddh karo.' },
+                            { label: 'Short summary likho', cmd: 'Is text ka ek chota aur easy revision summary likho.' },
+                            { label: 'English me translate karo', cmd: 'Is Hindi text ko saaf aur natural English me translate karo.' },
+                          ]
+                        : [
+                            { label: 'Format as bullet points', cmd: 'Reformat this extracted text into clean structured bullet points.' },
+                            { label: 'Fix Hindi spelling & matras', cmd: 'Proofread and fix any Devanagari spelling, matra, or OCR spacing errors while keeping original meaning.' },
+                            { label: 'Make concise summary', cmd: 'Summarize these notes into crisp key revision points.' },
+                            { label: 'Translate to English', cmd: 'Translate this Hindi text accurately into clear English.' },
+                          ]
+                      ).map((chip) => (
+                        <button
+                          key={chip.label}
+                          type="button"
+                          disabled={isRefining}
+                          onClick={() => void runAiRefine(chip.cmd)}
+                          className="rounded-lg border border-[#FED7AA] bg-white px-2.5 py-1 text-[11px] font-medium text-[#C2410C] transition-colors hover:bg-[#FFF7ED] disabled:opacity-50"
+                        >
+                          {chip.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    {refineError && (
+                      <p className="mt-2 text-xs font-medium text-red-600" role="alert">
+                        {refineError}
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
             )}
           </div>
+        )}
+
+        {/* Sliding Hindi User Comments + 24h Feature Request Strip right below the tool */}
+        {tool.mode === 'hindi-handwriting-to-text' && (
+          <>
+            <HindiOcrCommunityStrip
+              isHi={isHi}
+              onOpenFeatureModal={() => setFeatureModalOpen(true)}
+            />
+            <FeatureRequestModal
+              isOpen={featureModalOpen}
+              onClose={() => setFeatureModalOpen(false)}
+              isHi={isHi}
+              pageUrl={tool.href}
+            />
+          </>
         )}
 
         {tool.mode !== 'handwriting-to-text' &&

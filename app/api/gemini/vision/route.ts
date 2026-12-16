@@ -45,6 +45,7 @@ interface VisionOptions {
   ocrLanguage?: 'en' | 'de';
   hindiOutputMode?: 'unicode' | 'translate' | 'hinglish';
   includeEnglishTranslation?: boolean;
+  customInstruction?: string;
 }
 
 interface VisionRequestBody {
@@ -93,6 +94,10 @@ function buildInstruction(
   tool: VisionToolType,
   options?: VisionOptions
 ): { systemInstruction: string; userPrompt: string; expectJson: boolean } {
+  const safeCustomInstruction = (options?.customInstruction ?? '')
+    .trim()
+    .slice(0, 500);
+
   switch (tool) {
     case 'handwriting-to-text': {
       const scanSource = options?.scanSource ?? 'notes';
@@ -118,15 +123,18 @@ function buildInstruction(
       const mode =
         options?.hindiOutputMode ??
         (options?.includeEnglishTranslation ? 'translate' : 'unicode');
-      const userPrompt =
+      const basePrompt =
         mode === 'translate'
           ? 'Transcribe all Hindi handwritten text from this image in clean Unicode Devanagari. Then add a "---" divider and provide an accurate English translation below it.'
           : mode === 'hinglish'
           ? 'Transcribe all Hindi handwritten text from this image in clean Unicode Devanagari. Then add a "---" divider and provide a clear Romanized Hinglish transliteration below it.'
           : 'Transcribe all Hindi handwritten text from this image in clean Unicode Devanagari script. Output only the extracted Hindi text without extra commentary.';
+      const userPrompt = safeCustomInstruction
+        ? `${basePrompt}\n\nAdditional user instruction to apply strictly to the output:\n${safeCustomInstruction}`
+        : basePrompt;
       return {
         systemInstruction:
-          'You are an expert Devanagari (Hindi) OCR transcription engine. Accurately transcribe handwritten Hindi text in clean Unicode Devanagari script, preserving matras, anusvara, chandrabindu, conjuncts, and purna viram (।). Keep line breaks and structure intact.',
+          'You are an expert Devanagari (Hindi) OCR transcription engine and editor. Accurately transcribe handwritten Hindi text in clean Unicode Devanagari script, preserving matras, anusvara, chandrabindu, conjuncts, and purna viram (।). Follow any custom user formatting or transformation instruction precisely without adding conversational chatter.',
         userPrompt,
         expectJson: false,
       };

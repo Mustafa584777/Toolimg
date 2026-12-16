@@ -158,3 +158,29 @@ html.dark .upcoming-grey-badge {
   background: linear-gradient(135deg, #EA580C 0%, #C2410C 100%);
   box-shadow: 0 6px 18px -2px rgba(234, 88, 12, 0.4);
 }
+
+@keyframes hindi-marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.hindi-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hindi-marquee-scroll 42s linear infinite;
+}
+
+.hindi-marquee-wrapper:hover .hindi-marquee-track,
+.hindi-marquee-wrapper:focus-within .hindi-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hindi-marquee-track {
+    animation: none;
+  }
+}
