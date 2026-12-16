@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { resolveCreatorToolBySlug } from '@/lib/tools-data';
 import { CreatorToolWorkspace } from '@/components/CreatorToolWorkspace';
+import { HindiToolComparisonAndChangelog } from '@/components/HindiToolComparisonAndChangelog';
 
 export const revalidate = 86400;
 
@@ -303,6 +304,9 @@ export default function HindiHandwritingToTextOcrPage() {
               </p>
             </div>
           </section>
+
+          {/* Competitor Comparison Table + Feature Changelog */}
+          <HindiToolComparisonAndChangelog locale="en" />
 
           {/* Section 4: FAQs */}
           <section>

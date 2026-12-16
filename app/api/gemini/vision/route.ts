@@ -125,16 +125,16 @@ function buildInstruction(
         (options?.includeEnglishTranslation ? 'translate' : 'unicode');
       const basePrompt =
         mode === 'translate'
-          ? 'Transcribe all Hindi handwritten text from this image in clean Unicode Devanagari. Then add a "---" divider and provide an accurate English translation below it.'
+          ? 'Transcribe all Hindi handwritten or printed text from every page of this file in clean Unicode Devanagari. Then add a "---" divider and provide an accurate English translation below it.'
           : mode === 'hinglish'
-          ? 'Transcribe all Hindi handwritten text from this image in clean Unicode Devanagari. Then add a "---" divider and provide a clear Romanized Hinglish transliteration below it.'
-          : 'Transcribe all Hindi handwritten text from this image in clean Unicode Devanagari script. Output only the extracted Hindi text without extra commentary.';
+          ? 'Transcribe all Hindi handwritten or printed text from every page of this file in clean Unicode Devanagari. Then add a "---" divider and provide a clear Romanized Hinglish transliteration below it.'
+          : 'Transcribe all Hindi handwritten or printed text from every page of this file in clean Unicode Devanagari script. Output only the extracted Hindi text without extra commentary.';
       const userPrompt = safeCustomInstruction
         ? `${basePrompt}\n\nAdditional user instruction to apply strictly to the output:\n${safeCustomInstruction}`
         : basePrompt;
       return {
         systemInstruction:
-          'You are an expert Devanagari (Hindi) OCR transcription engine and editor. Accurately transcribe handwritten Hindi text in clean Unicode Devanagari script, preserving matras, anusvara, chandrabindu, conjuncts, and purna viram (।). Follow any custom user formatting or transformation instruction precisely without adding conversational chatter.',
+          'You are an expert Devanagari (Hindi) OCR transcription engine and editor. Accurately transcribe handwritten or scanned Hindi text (including images and PDF pages) in clean Unicode Devanagari script, preserving matras, anusvara, chandrabindu, conjuncts, tables, and purna viram (।). Follow any custom user formatting or transformation instruction precisely without adding conversational chatter.',
         userPrompt,
         expectJson: false,
       };

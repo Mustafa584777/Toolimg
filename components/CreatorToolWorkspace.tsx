@@ -3,19 +3,32 @@
 import Link from 'next/link';
 import {
   ArrowLeft,
+  Camera,
   Check,
   Code2,
+  Columns2,
+  Contrast,
   Copy,
+  Crop,
   Download,
   Eye,
+  FileText,
   ImagePlus,
   Loader2,
   MessageSquarePlus,
+  Plus,
   RotateCcw,
+  RotateCw,
+  Share2,
   ShieldCheck,
   Sparkles,
   UploadCloud,
+  Volume2,
+  VolumeX,
   Wand2,
+  X,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -28,6 +41,7 @@ import {
   inspectImageFile,
   prepareVisionImagePayload,
   renderHtmlToImageBlob,
+  transformImageForOcr,
   type InspectedImage,
 } from '@/lib/image-processor';
 import { CREATOR_TOOLS, type CreatorToolRoute } from '@/lib/tools-data';
@@ -37,6 +51,44 @@ import {
   FeatureRequestModal,
   HindiOcrCommunityStrip,
 } from '@/components/HindiOcrCommunityStrip';
+import {
+  HindiScanHistoryBar,
+  type SavedHindiScanItem,
+} from '@/components/HindiScanHistoryBar';
+import { LiveCameraModal } from '@/components/LiveCameraModal';
+
+const HINDI_HISTORY_STORAGE_KEY = 'toolimg_hindi_ocr_history';
+const MAX_HINDI_BATCH_FILES = 5;
+
+interface HindiQueueEntry {
+  id: string;
+  originalFile: File;
+  current: InspectedImage;
+  rotateDeg: 0 | 90 | 180 | 270;
+  highContrast: boolean;
+  cropMarginPct: number;
+}
+
+function buildCsvPayload(rawText: string): string {
+  const lines = rawText
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  const csvRows = lines.map((line) => {
+    if (line.includes('|')) {
+      const cells = line
+        .replace(/^\|/, '')
+        .replace(/\|$/, '')
+        .split('|')
+        .map((c) => c.trim());
+      if (cells.every((c) => /^[-:]+$/.test(c))) return null;
+      return cells.map((c) => `"${c.replace(/"/g, '""')}"`).join(',');
+    }
+    if (line.includes(',')) return line;
+    return `"${line.replace(/"/g, '""')}"`;
+  });
+  return '\uFEFF' + csvRows.filter((r): r is string => r !== null).join('\n');
+}
 
 const STARTER_HTML = `<div class="card">
   <span class="pill">Client-Side Export</span>
@@ -114,10 +166,23 @@ export function CreatorToolWorkspace({
 }) {
   const isDe = locale === 'de' && tool.mode === 'handwriting-to-text';
   const isHi = locale === 'hi' && tool.mode === 'hindi-handwriting-to-text';
+  const isHindiTool = tool.mode === 'hindi-handwriting-to-text';
   const { pendingFile, setPendingFile } = useImageSession();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const addPageInputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
 
   const [sourceImage, setSourceImage] = useState<InspectedImage | null>(null);
+  const [hindiQueue, setHindiQueue] = useState<HindiQueueEntry[]>([]);
+  const [activeQueueIdx, setActiveQueueIdx] = useState<number>(0);
+  const [isTransformingImage, setIsTransformingImage] = useState<boolean>(false);
+  const [cameraModalOpen, setCameraModalOpen] = useState<boolean>(false);
+  const [scanProgress, setScanProgress] = useState<string | null>(null);
+  const [splitView, setSplitView] = useState<boolean>(true);
+  const [imageZoom, setImageZoom] = useState<boolean>(false);
+  const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
+  const [scanHistory, setScanHistory] = useState<SavedHindiScanItem[]>([]);
+
   const [isDragging, setIsDragging] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -160,8 +225,136 @@ export function CreatorToolWorkspace({
     ext: string;
   } | null>(null);
 
+  const persistHistory = useCallback((items: SavedHindiScanItem[]) => {
+    setScanHistory(items);
+    try {
+      window.localStorage.setItem(
+        HINDI_HISTORY_STORAGE_KEY,
+        JSON.stringify(items)
+      );
+    } catch {
+      // Ignore quota / privacy mode storage errors
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isHindiTool) return;
+    let active = true;
+    Promise.resolve().then(() => {
+      if (!active) return;
+      try {
+        const raw = window.localStorage.getItem(HINDI_HISTORY_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw) as SavedHindiScanItem[];
+        if (Array.isArray(parsed)) {
+          setScanHistory(parsed.slice(0, 10));
+        }
+      } catch {
+        // Ignore corrupt local history
+      }
+    });
+    return () => {
+      active = false;
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, [isHindiTool]);
+
+  const stopSpeech = useCallback(() => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    setIsSpeaking(false);
+  }, []);
+
+  const loadHindiFiles = useCallback(
+    async (files: File[], append = false) => {
+      const validFiles = files.filter(
+        (f) =>
+          f.type.startsWith('image/') ||
+          f.type === 'application/pdf' ||
+          /\.(png|jpe?g|webp|heic|heif|pdf)$/i.test(f.name)
+      );
+      if (validFiles.length === 0) {
+        setErrorMsg(
+          isHi
+            ? 'Kripya PNG, JPG, WebP photo ya PDF file select karein.'
+            : 'Please select a PNG, JPG, WebP image or PDF document.'
+        );
+        return;
+      }
+
+      setErrorMsg(null);
+      setRefineError(null);
+      stopSpeech();
+
+      if (!append) {
+        setTextOutput('');
+        setPreviousTextOutput(null);
+      }
+
+      try {
+        const existingCount = append ? hindiQueue.length : 0;
+        const availableSlots = Math.max(0, MAX_HINDI_BATCH_FILES - existingCount);
+        const filesToProcess = validFiles.slice(0, availableSlots);
+
+        if (filesToProcess.length === 0) {
+          setErrorMsg(
+            isHi
+              ? `Ek batch me maximum ${MAX_HINDI_BATCH_FILES} pages upload kar sakte hain.`
+              : `Maximum ${MAX_HINDI_BATCH_FILES} pages allowed per batch.`
+          );
+          return;
+        }
+
+        const newEntries: HindiQueueEntry[] = [];
+        for (let i = 0; i < filesToProcess.length; i++) {
+          const f = filesToProcess[i];
+          const inspected = await inspectImageFile(f);
+          newEntries.push({
+            id: `${Date.now()}-${i}-${Math.random().toString(36).slice(2, 7)}`,
+            originalFile: f,
+            current: inspected,
+            rotateDeg: 0,
+            highContrast: false,
+            cropMarginPct: 0,
+          });
+        }
+
+        if (append) {
+          const nextQueue = [...hindiQueue, ...newEntries];
+          setHindiQueue(nextQueue);
+          const nextIdx = hindiQueue.length;
+          setActiveQueueIdx(nextIdx);
+          setSourceImage(newEntries[0].current);
+        } else {
+          hindiQueue.forEach((entry) => {
+            if (entry.current.previewUrl) {
+              URL.revokeObjectURL(entry.current.previewUrl);
+            }
+          });
+          setHindiQueue(newEntries);
+          setActiveQueueIdx(0);
+          setSourceImage(newEntries[0].current);
+        }
+      } catch {
+        setErrorMsg(
+          isHi
+            ? 'Yeh file load nahi ho saki. Kripya doosri photo ya PDF try karein.'
+            : 'Could not load this file. Please try another photo or PDF.'
+        );
+      }
+    },
+    [hindiQueue, isHi, stopSpeech]
+  );
+
   const loadFile = useCallback(
     async (file: File) => {
+      if (isHindiTool) {
+        await loadHindiFiles([file], false);
+        return;
+      }
       setErrorMsg(null);
       setRefineError(null);
       setTextOutput('');
@@ -182,8 +375,75 @@ export function CreatorToolWorkspace({
         );
       }
     },
-    [isDe, isHi]
+    [isDe, isHi, isHindiTool, loadHindiFiles]
   );
+
+  const updateActiveHindiTransform = async (patch: {
+    rotateDeg?: 0 | 90 | 180 | 270;
+    highContrast?: boolean;
+    cropMarginPct?: number;
+  }) => {
+    const entry = hindiQueue[activeQueueIdx];
+    if (!entry || entry.current.formatLabel === 'PDF' || isTransformingImage) {
+      return;
+    }
+
+    const nextRotate = patch.rotateDeg ?? entry.rotateDeg;
+    const nextContrast = patch.highContrast ?? entry.highContrast;
+    const nextCrop = patch.cropMarginPct ?? entry.cropMarginPct;
+
+    setIsTransformingImage(true);
+    setErrorMsg(null);
+    try {
+      const transformedFile = await transformImageForOcr(entry.originalFile, {
+        rotateDeg: nextRotate,
+        highContrast: nextContrast,
+        cropMarginPct: nextCrop,
+      });
+      const inspected = await inspectImageFile(transformedFile);
+
+      if (entry.current.previewUrl) {
+        URL.revokeObjectURL(entry.current.previewUrl);
+      }
+
+      const updatedEntry: HindiQueueEntry = {
+        ...entry,
+        current: inspected,
+        rotateDeg: nextRotate,
+        highContrast: nextContrast,
+        cropMarginPct: nextCrop,
+      };
+      setHindiQueue((prev) =>
+        prev.map((item, idx) => (idx === activeQueueIdx ? updatedEntry : item))
+      );
+      setSourceImage(inspected);
+    } catch {
+      setErrorMsg(
+        isHi
+          ? 'Photo edit karne me dikkat aayi. Kripya dobara try karein.'
+          : 'Could not apply image enhancement.'
+      );
+    } finally {
+      setIsTransformingImage(false);
+    }
+  };
+
+  const removeHindiQueueItem = (idxToRemove: number) => {
+    const removed = hindiQueue[idxToRemove];
+    if (removed?.current.previewUrl) {
+      URL.revokeObjectURL(removed.current.previewUrl);
+    }
+    const next = hindiQueue.filter((_, idx) => idx !== idxToRemove);
+    setHindiQueue(next);
+    if (next.length === 0) {
+      setActiveQueueIdx(0);
+      setSourceImage(null);
+    } else {
+      const nextIdx = Math.min(activeQueueIdx, next.length - 1);
+      setActiveQueueIdx(nextIdx);
+      setSourceImage(next[nextIdx].current);
+    }
+  };
 
   useEffect(() => {
     if (!pendingFile || tool.mode === 'html-to-image') return;
@@ -219,16 +479,46 @@ export function CreatorToolWorkspace({
   }, [loadFile, tool.mode]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0];
-    if (f) void loadFile(f);
+    const fileList = Array.from(e.target.files ?? []);
+    if (fileList.length > 0) {
+      if (isHindiTool) {
+        void loadHindiFiles(fileList, false);
+      } else {
+        void loadFile(fileList[0]);
+      }
+    }
+    e.target.value = '';
+  };
+
+  const handleAddPageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const fileList = Array.from(e.target.files ?? []);
+    if (fileList.length > 0) {
+      void loadHindiFiles(fileList, true);
+    }
+    e.target.value = '';
+  };
+
+  const handleCameraFallbackChange = (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      void loadHindiFiles([file], hindiQueue.length > 0);
+    }
     e.target.value = '';
   };
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     setIsDragging(false);
-    const f = e.dataTransfer.files?.[0];
-    if (f) void loadFile(f);
+    const fileList = Array.from(e.dataTransfer.files ?? []);
+    if (fileList.length > 0) {
+      if (isHindiTool) {
+        void loadHindiFiles(fileList, false);
+      } else {
+        void loadFile(fileList[0]);
+      }
+    }
   };
 
   const handleTrySample = async () => {
@@ -259,72 +549,179 @@ export function CreatorToolWorkspace({
     }
   };
 
+  const handleToggleSpeech = () => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      return;
+    }
+    if (isSpeaking) {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+      return;
+    }
+    if (!textOutput.trim()) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(textOutput.slice(0, 4000));
+    utterance.lang = 'hi-IN';
+    utterance.rate = 0.96;
+    utterance.onend = () => setIsSpeaking(false);
+    utterance.onerror = () => setIsSpeaking(false);
+    setIsSpeaking(true);
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const handleSavePdf = () => {
+    if (!textOutput.trim()) return;
+    const escapedText = textOutput
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    const iframe = document.createElement('iframe');
+    iframe.style.position = 'fixed';
+    iframe.style.right = '0';
+    iframe.style.bottom = '0';
+    iframe.style.width = '0';
+    iframe.style.height = '0';
+    iframe.style.border = '0';
+    iframe.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(iframe);
+
+    const doc = iframe.contentWindow?.document;
+    if (!doc || !iframe.contentWindow) {
+      iframe.remove();
+      return;
+    }
+    doc.open();
+    doc.write(`<!doctype html><html lang="hi"><head><meta charset="utf-8" /><title>Hindi Notes - toolimg.online</title><style>
+      @page { margin: 18mm; }
+      body { font-family: "Noto Sans Devanagari", "Mangal", Arial, sans-serif; font-size: 13pt; line-height: 1.75; color: #111827; }
+      header { font-size: 9pt; color: #6B7280; border-bottom: 1px solid #E5E7EB; padding-bottom: 8px; margin-bottom: 16px; }
+      pre { font-family: inherit; white-space: pre-wrap; word-break: break-word; margin: 0; }
+    </style></head><body><header>Extracted via toolimg.online — Hindi Handwriting to Text Converter</header><pre>${escapedText}</pre></body></html>`);
+    doc.close();
+    setTimeout(() => {
+      try {
+        iframe.contentWindow?.focus();
+        iframe.contentWindow?.print();
+      } finally {
+        setTimeout(() => iframe.remove(), 1200);
+      }
+    }, 200);
+  };
+
   const runVisionTool = async () => {
-    if (!sourceImage || tool.mode === 'html-to-image') return;
+    if (tool.mode === 'html-to-image') return;
+    const itemsToScan = isHindiTool
+      ? hindiQueue.map((q) => q.current)
+      : sourceImage
+      ? [sourceImage]
+      : [];
+    if (itemsToScan.length === 0) return;
+
     setIsProcessing(true);
     setErrorMsg(null);
     setTextOutput('');
-
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 14_500);
+    setScanProgress(null);
+    stopSpeech();
 
     try {
-      const { blob, mimeType } = await prepareVisionImagePayload(
-        sourceImage.file
-      );
+      const pageOutputs: string[] = [];
 
-      const formData = new FormData();
-      formData.append('tool', tool.mode);
-      formData.append(
-        'image',
-        new File([blob], 'vision-input.jpg', { type: mimeType })
-      );
-      formData.append(
-        'options',
-        JSON.stringify({
-          codeStack,
-          promptStyle,
-          scanSource,
-          hindiOutputMode,
-          ocrLanguage: isDe ? 'de' : 'en',
-          customInstruction:
-            tool.mode === 'hindi-handwriting-to-text'
-              ? customInstruction.trim()
-              : undefined,
-        })
-      );
+      for (let i = 0; i < itemsToScan.length; i++) {
+        const item = itemsToScan[i];
+        if (itemsToScan.length > 1) {
+          setScanProgress(
+            isHi
+              ? `Page ${i + 1} / ${itemsToScan.length} scan ho raha hai...`
+              : `Scanning Page ${i + 1} of ${itemsToScan.length}...`
+          );
+        }
 
-      const response = await fetch('/api/gemini/vision', {
-        method: 'POST',
-        signal: controller.signal,
-        body: formData,
-      });
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 14_500);
+        try {
+          const { blob, mimeType } = await prepareVisionImagePayload(item.file);
 
-      const rawText = await response.text();
-      let payload: { result?: string; error?: string } = {};
-      try {
-        payload = JSON.parse(rawText) as { result?: string; error?: string };
-      } catch {
-        throw new Error('INVALID_RESPONSE');
+          const formData = new FormData();
+          formData.append('tool', tool.mode);
+          formData.append(
+            'image',
+            new File(
+              [blob],
+              mimeType === 'application/pdf' ? 'document.pdf' : 'vision-input.jpg',
+              { type: mimeType }
+            )
+          );
+          formData.append(
+            'options',
+            JSON.stringify({
+              codeStack,
+              promptStyle,
+              scanSource,
+              hindiOutputMode,
+              ocrLanguage: isDe ? 'de' : 'en',
+              customInstruction: isHindiTool
+                ? customInstruction.trim()
+                : undefined,
+            })
+          );
+
+          const response = await fetch('/api/gemini/vision', {
+            method: 'POST',
+            signal: controller.signal,
+            body: formData,
+          });
+
+          const rawText = await response.text();
+          let payload: { result?: string; error?: string } = {};
+          try {
+            payload = JSON.parse(rawText) as { result?: string; error?: string };
+          } catch {
+            throw new Error('INVALID_RESPONSE');
+          }
+
+          if (!response.ok || payload.error) {
+            throw new Error('HIGH_DEMAND');
+          }
+
+          const cleaned = (payload.result ?? '')
+            .trim()
+            .replace(/^```[a-zA-Z]*\s*\n?/, '')
+            .replace(/\n?```\s*$/, '')
+            .trim();
+
+          if (!cleaned) {
+            throw new Error('EMPTY_RESULT');
+          }
+
+          pageOutputs.push(
+            itemsToScan.length > 1
+              ? `--- Page ${i + 1}: ${item.name} ---\n\n${cleaned}`
+              : cleaned
+          );
+        } finally {
+          clearTimeout(timeoutId);
+        }
       }
 
-      if (!response.ok || payload.error) {
-        throw new Error('HIGH_DEMAND');
-      }
-
-      const cleaned = (payload.result ?? '')
-        .trim()
-        .replace(/^```[a-zA-Z]*\s*\n?/, '')
-        .replace(/\n?```\s*$/, '')
-        .trim();
-
-      if (!cleaned) {
-        throw new Error('EMPTY_RESULT');
-      }
-
-      setTextOutput(cleaned);
+      const finalOutput = pageOutputs.join('\n\n');
+      setTextOutput(finalOutput);
       setPreviousTextOutput(null);
       setRefineError(null);
+
+      if (isHindiTool && finalOutput.trim()) {
+        const label =
+          itemsToScan.length > 1
+            ? `${itemsToScan.length} Pages (${itemsToScan[0].name})`
+            : itemsToScan[0].name;
+        const newEntry: SavedHindiScanItem = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          fileName: label,
+          text: finalOutput,
+          wordCount: finalOutput.trim().split(/\s+/).filter(Boolean).length,
+          createdAt: Date.now(),
+        };
+        persistHistory([newEntry, ...scanHistory].slice(0, 10));
+      }
     } catch {
       setTextOutput('');
       setErrorMsg(
@@ -335,7 +732,7 @@ export function CreatorToolWorkspace({
           : 'This tool is in high demand. Please try later.'
       );
     } finally {
-      clearTimeout(timeoutId);
+      setScanProgress(null);
       setIsProcessing(false);
     }
   };
@@ -498,6 +895,25 @@ export function CreatorToolWorkspace({
           <h1 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
             {renderSplitHeadline(tool.h1Title ?? tool.title)}
           </h1>
+          {isHindiTool && (
+            <p className="mt-2.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-semibold tracking-tight text-[#059669] sm:text-sm">
+              <span>100% Free Forever</span>
+              <span aria-hidden="true" className="text-[#D1D5DB]">
+                &middot;
+              </span>
+              <span>No Login / Signup</span>
+              <span aria-hidden="true" className="text-[#D1D5DB]">
+                &middot;
+              </span>
+              <span>Unlimited Use</span>
+              <span aria-hidden="true" className="text-[#D1D5DB]">
+                &middot;
+              </span>
+              <span className="text-[#EA580C]">
+                AI Editing, Batch OCR, PDF &amp; Camera Scan
+              </span>
+            </p>
+          )}
           <p className="mx-auto mt-2.5 max-w-2xl text-sm leading-relaxed text-[#6B7280] sm:text-base">
             {tool.description}
           </p>
@@ -818,10 +1234,31 @@ export function CreatorToolWorkspace({
             <input
               ref={fileInputRef}
               type="file"
-              accept="image/*"
+              multiple={isHindiTool}
+              accept={isHindiTool ? 'image/*,.pdf,application/pdf,.heic,.heif' : 'image/*'}
               onChange={handleFileChange}
               className="sr-only"
             />
+            {isHindiTool && (
+              <>
+                <input
+                  ref={addPageInputRef}
+                  type="file"
+                  multiple
+                  accept="image/*,.pdf,application/pdf,.heic,.heif"
+                  onChange={handleAddPageChange}
+                  className="sr-only"
+                />
+                <input
+                  ref={cameraInputRef}
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  onChange={handleCameraFallbackChange}
+                  className="sr-only"
+                />
+              </>
+            )}
 
             <div
               onDragOver={(e) => {
@@ -836,7 +1273,215 @@ export function CreatorToolWorkspace({
                   : 'border-[#D1D5DB] bg-white hover:border-[#FDBA74]'
               }`}
             >
-              {sourceImage ? (
+              {isHindiTool && hindiQueue.length > 0 ? (
+                <div className="w-full space-y-4 text-left">
+                  {/* Active File Summary + Batch / Camera Buttons */}
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex min-w-0 items-center gap-3.5">
+                      {hindiQueue[activeQueueIdx]?.current.previewUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={hindiQueue[activeQueueIdx].current.previewUrl ?? ''}
+                          alt={hindiQueue[activeQueueIdx].current.name}
+                          referrerPolicy="no-referrer"
+                          className="h-14 w-14 shrink-0 rounded-xl border border-[#E5E7EB] bg-white object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#FED7AA] bg-[#FFF7ED] text-[#EA580C]">
+                          <FileText className="h-6 w-6" aria-hidden="true" />
+                        </div>
+                      )}
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-[#111827]">
+                          {hindiQueue[activeQueueIdx]?.originalFile.name}
+                          {hindiQueue.length > 1
+                            ? ` (${activeQueueIdx + 1}/${hindiQueue.length})`
+                            : ''}
+                        </p>
+                        <p className="font-mono text-xs text-[#6B7280] tabular-nums">
+                          {hindiQueue[activeQueueIdx]?.current.formatLabel} &middot;{' '}
+                          {formatBytes(hindiQueue[activeQueueIdx]?.current.sizeBytes ?? 0)}
+                          {hindiQueue[activeQueueIdx]?.current.width &&
+                          hindiQueue[activeQueueIdx]?.current.height
+                            ? ` · ${hindiQueue[activeQueueIdx].current.width} × ${hindiQueue[activeQueueIdx].current.height} px`
+                            : ''}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      {hindiQueue.length < MAX_HINDI_BATCH_FILES && (
+                        <button
+                          type="button"
+                          onClick={() => addPageInputRef.current?.click()}
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-3 py-1.5 text-xs font-semibold text-[#C2410C] hover:bg-[#FFEDD5]"
+                        >
+                          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>
+                            {isHi ? 'Page Jodein' : `Add Page (${hindiQueue.length}/${MAX_HINDI_BATCH_FILES})`}
+                          </span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setCameraModalOpen(true)}
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#FDBA74] hover:bg-[#FFF7ED]"
+                      >
+                        <Camera className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+                        <span>{isHi ? 'Camera Scan' : 'Camera'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#F9FAFB] px-3 py-1.5 text-xs font-semibold text-[#111827] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
+                      >
+                        <ImagePlus className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+                        <span>{isHi ? 'Replace' : 'Replace'}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Multi-Page Batch Switcher Strip */}
+                  {hindiQueue.length > 1 && (
+                    <div className="flex flex-wrap items-center gap-2 border-t border-[#F3F4F6] pt-3">
+                      <span className="text-[11px] font-semibold text-[#6B7280]">
+                        {isHi ? 'Batch Pages:' : 'Batch Queue:'}
+                      </span>
+                      {hindiQueue.map((entry, idx) => {
+                        const active = idx === activeQueueIdx;
+                        return (
+                          <div
+                            key={entry.id}
+                            className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-medium ${
+                              active
+                                ? 'border-[#F97316] bg-[#FFF7ED] text-[#C2410C]'
+                                : 'border-[#E5E7EB] bg-[#FAFAFA] text-[#4B5563]'
+                            }`}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setActiveQueueIdx(idx);
+                                setSourceImage(entry.current);
+                              }}
+                              className="max-w-[140px] truncate"
+                            >
+                              P{idx + 1}: {entry.originalFile.name}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => removeHindiQueueItem(idx)}
+                              aria-label={`Remove ${entry.originalFile.name}`}
+                              className="rounded p-0.5 text-[#9CA3AF] hover:text-red-600"
+                            >
+                              <X className="h-3 w-3" aria-hidden="true" />
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Pre-Scan Image Enhancer Toolkit for active non-PDF photo */}
+                  {hindiQueue[activeQueueIdx]?.current.formatLabel !== 'PDF' && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F3F4F6] bg-[#FAFAFA] px-3 py-2">
+                      <span className="text-[11px] font-semibold text-[#4B5563]">
+                        {isHi ? 'Pre-Scan Enhancer:' : 'Pre-Scan Photo Fix:'}
+                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          disabled={isTransformingImage}
+                          onClick={() => {
+                            const nextDeg = (((hindiQueue[activeQueueIdx].rotateDeg + 90) %
+                              360) as 0 | 90 | 180 | 270);
+                            void updateActiveHindiTransform({ rotateDeg: nextDeg });
+                          }}
+                          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                            hindiQueue[activeQueueIdx].rotateDeg !== 0
+                              ? 'border-[#F97316] bg-[#FFF7ED] text-[#C2410C]'
+                              : 'border-[#E5E7EB] bg-white text-[#374151] hover:border-[#FDBA74]'
+                          }`}
+                        >
+                          <RotateCw className="h-3 w-3" aria-hidden="true" />
+                          <span>
+                            {isHi ? 'Rotate 90°' : 'Rotate 90°'}
+                            {hindiQueue[activeQueueIdx].rotateDeg !== 0
+                              ? ` (${hindiQueue[activeQueueIdx].rotateDeg}°)`
+                              : ''}
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          disabled={isTransformingImage}
+                          onClick={() =>
+                            void updateActiveHindiTransform({
+                              highContrast: !hindiQueue[activeQueueIdx].highContrast,
+                            })
+                          }
+                          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                            hindiQueue[activeQueueIdx].highContrast
+                              ? 'border-[#F97316] bg-[#FFF7ED] text-[#C2410C]'
+                              : 'border-[#E5E7EB] bg-white text-[#374151] hover:border-[#FDBA74]'
+                          }`}
+                        >
+                          <Contrast className="h-3 w-3" aria-hidden="true" />
+                          <span>{isHi ? 'B&W Ink Contrast' : 'B&W Ink Filter'}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          disabled={isTransformingImage}
+                          onClick={() => {
+                            const curr = hindiQueue[activeQueueIdx].cropMarginPct;
+                            const next = curr === 0 ? 8 : curr === 8 ? 15 : 0;
+                            void updateActiveHindiTransform({ cropMarginPct: next });
+                          }}
+                          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                            hindiQueue[activeQueueIdx].cropMarginPct > 0
+                              ? 'border-[#F97316] bg-[#FFF7ED] text-[#C2410C]'
+                              : 'border-[#E5E7EB] bg-white text-[#374151] hover:border-[#FDBA74]'
+                          }`}
+                        >
+                          <Crop className="h-3 w-3" aria-hidden="true" />
+                          <span>
+                            {hindiQueue[activeQueueIdx].cropMarginPct > 0
+                              ? `Trimmed ${hindiQueue[activeQueueIdx].cropMarginPct}%`
+                              : isHi
+                              ? 'Crop Margins'
+                              : 'Trim Margins'}
+                          </span>
+                        </button>
+
+                        {(hindiQueue[activeQueueIdx].rotateDeg !== 0 ||
+                          hindiQueue[activeQueueIdx].highContrast ||
+                          hindiQueue[activeQueueIdx].cropMarginPct !== 0) && (
+                          <button
+                            type="button"
+                            disabled={isTransformingImage}
+                            onClick={() =>
+                              void updateActiveHindiTransform({
+                                rotateDeg: 0,
+                                highContrast: false,
+                                cropMarginPct: 0,
+                              })
+                            }
+                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-[#6B7280] hover:text-[#111827]"
+                          >
+                            <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                            <span>Reset</span>
+                          </button>
+                        )}
+
+                        {isTransformingImage && (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#EA580C]" />
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : sourceImage ? (
                 <div className="flex w-full flex-col gap-4 text-left sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex min-w-0 items-center gap-3.5">
                     {sourceImage.previewUrl ? (
@@ -885,14 +1530,18 @@ export function CreatorToolWorkspace({
                     {isDe
                       ? 'Handschriftliches Bild hierher ziehen, einfügen oder auswählen'
                       : isHi
-                      ? 'Apne handwritten notes ka photo yahan drop karein ya select karein'
+                      ? 'Apne handwritten notes ki photo, batch (5 pages) ya PDF yahan drop karein'
+                      : isHindiTool
+                      ? 'Drag & drop handwritten photos (up to 5 pages), PDF, or select from device'
                       : 'Drag & drop, paste or select an image'}
                   </p>
                   <p className="mt-1 text-xs text-[#6B7280]">
                     {isDe
                       ? 'Unterstützt PNG-, JPG- und WebP-Fotos oder Scans'
                       : isHi
-                      ? 'PNG, JPG aur WebP photos ya scans support karta hai'
+                      ? 'PNG, JPG, WebP, HEIC aur PDF documents support karta hai'
+                      : isHindiTool
+                      ? 'Supports PNG, JPG, WebP, HEIC, PDF documents, and Live Camera Capture'
                       : 'Supports PNG, JPG, and WebP screenshots or photos'}
                   </p>
 
@@ -903,8 +1552,28 @@ export function CreatorToolWorkspace({
                       className="btn-orange-gradient inline-flex min-h-[40px] items-center gap-2 rounded-xl px-5 py-2 text-xs font-semibold"
                     >
                       <ImagePlus className="h-4 w-4" aria-hidden="true" />
-                      <span>{isDe ? 'Hochladen' : isHi ? 'Photo Upload' : 'Upload'}</span>
+                      <span>
+                        {isDe
+                          ? 'Hochladen'
+                          : isHi
+                          ? 'Photos / PDF Upload'
+                          : isHindiTool
+                          ? 'Upload Photos / PDF'
+                          : 'Upload'}
+                      </span>
                     </button>
+
+                    {isHindiTool && (
+                      <button
+                        type="button"
+                        onClick={() => setCameraModalOpen(true)}
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-4 py-2 text-xs font-semibold text-[#C2410C] hover:bg-[#FFEDD5]"
+                      >
+                        <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{isHi ? 'Camera Scan' : 'Camera Scan'}</span>
+                      </button>
+                    )}
+
                     <button
                       type="button"
                       onClick={handleTrySample}
@@ -1031,7 +1700,11 @@ export function CreatorToolWorkspace({
 
               <button
                 type="button"
-                disabled={!sourceImage || isProcessing}
+                disabled={
+                  (isHindiTool ? hindiQueue.length === 0 : !sourceImage) ||
+                  isProcessing ||
+                  isTransformingImage
+                }
                 onClick={runVisionTool}
                 className="btn-orange-gradient ml-auto inline-flex min-h-[42px] items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold transition-all disabled:cursor-not-allowed disabled:opacity-50"
               >
@@ -1040,7 +1713,9 @@ export function CreatorToolWorkspace({
                 ) : null}
                 <span>
                   {isProcessing
-                    ? isDe
+                    ? scanProgress
+                      ? scanProgress
+                      : isDe
                       ? 'Bild wird analysiert...'
                       : isHi
                       ? 'Devanagari text nikala ja raha hai...'
@@ -1050,9 +1725,13 @@ export function CreatorToolWorkspace({
                     : tool.mode === 'gemini-image-to-prompt'
                     ? 'Generate Prompt'
                     : isHi
-                    ? 'Hindi Text Nikalein'
-                    : tool.mode === 'hindi-handwriting-to-text'
-                    ? 'Extract Hindi Text'
+                    ? hindiQueue.length > 1
+                      ? `${hindiQueue.length} Pages Scan Karein`
+                      : 'Hindi Text Nikalein'
+                    : isHindiTool
+                    ? hindiQueue.length > 1
+                      ? `Extract ${hindiQueue.length} Pages`
+                      : 'Extract Hindi Text'
                     : isDe
                     ? 'Handschrift scannen'
                     : 'Scan Handwriting'}
@@ -1133,6 +1812,50 @@ export function CreatorToolWorkspace({
                       </button>
                     )}
 
+                    {isHindiTool && (
+                      <>
+                        {hindiQueue.some((q) => Boolean(q.current.previewUrl)) && (
+                          <button
+                            type="button"
+                            onClick={() => setSplitView((v) => !v)}
+                            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                              splitView
+                                ? 'border-[#F97316] bg-[#FFF7ED] text-[#C2410C]'
+                                : 'border-[#E5E7EB] bg-white text-[#111827]'
+                            }`}
+                          >
+                            <Columns2 className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{splitView ? 'Split View' : 'Editor Only'}</span>
+                          </button>
+                        )}
+
+                        <button
+                          type="button"
+                          onClick={handleToggleSpeech}
+                          className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                            isSpeaking
+                              ? 'border-[#EA580C] bg-[#FFF7ED] text-[#C2410C]'
+                              : 'border-[#E5E7EB] bg-white text-[#111827] hover:border-[#FDBA74] hover:bg-[#FFF7ED]'
+                          }`}
+                        >
+                          {isSpeaking ? (
+                            <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                          ) : (
+                            <Volume2 className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+                          )}
+                          <span>
+                            {isSpeaking
+                              ? isHi
+                                ? 'Rokein'
+                                : 'Stop Audio'
+                              : isHi
+                              ? 'Sunein (Audio)'
+                              : 'Listen'}
+                          </span>
+                        </button>
+                      </>
+                    )}
+
                     <button
                       type="button"
                       onClick={handleCopy}
@@ -1146,25 +1869,70 @@ export function CreatorToolWorkspace({
                       ) : (
                         <>
                           <Copy className="h-3.5 w-3.5" />
-                          <span>{isDe ? 'Text kopieren' : isHi ? 'Text Copy Karein' : 'Copy Output'}</span>
+                          <span>{isDe ? 'Text kopieren' : isHi ? 'Text Copy Karein' : 'Copy'}</span>
                         </>
                       )}
                     </button>
 
-                    {tool.mode === 'hindi-handwriting-to-text' && (
-                      <a
-                        href={`data:application/msword;charset=utf-8,${encodeURIComponent(
-                          `<!DOCTYPE html><html><head><meta charset="utf-8" /><style>body{font-family:"Noto Sans Devanagari","Mangal",Arial,sans-serif;font-size:14pt;line-height:1.7;white-space:pre-wrap;}</style></head><body>${textOutput
-                            .replace(/&/g, '&amp;')
-                            .replace(/</g, '&lt;')
-                            .replace(/>/g, '&gt;')}</body></html>`
-                        )}`}
-                        download="hindi-handwriting-to-text.doc"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-3 py-1.5 text-xs font-semibold text-[#C2410C] hover:bg-[#FFEDD5]"
-                      >
-                        <Download className="h-3.5 w-3.5" />
-                        <span>Download .DOC (Word)</span>
-                      </a>
+                    {isHindiTool && (
+                      <>
+                        <a
+                          href={`https://wa.me/?text=${encodeURIComponent(
+                            textOutput.slice(0, 1800)
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-1.5 text-xs font-semibold text-[#047857] hover:bg-[#D1FAE5]"
+                        >
+                          <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>WhatsApp</span>
+                        </a>
+
+                        <button
+                          type="button"
+                          onClick={handleSavePdf}
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#FDBA74] hover:bg-[#FFF7ED]"
+                        >
+                          <FileText className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+                          <span>Save .PDF</span>
+                        </button>
+
+                        <a
+                          href={`data:application/msword;charset=utf-8,${encodeURIComponent(
+                            `<!DOCTYPE html><html><head><meta charset="utf-8" /><style>body{font-family:"Noto Sans Devanagari","Mangal",Arial,sans-serif;font-size:14pt;line-height:1.7;white-space:pre-wrap;}</style></head><body>${textOutput
+                              .replace(/&/g, '&amp;')
+                              .replace(/</g, '&lt;')
+                              .replace(/>/g, '&gt;')}</body></html>`
+                          )}`}
+                          download="hindi-handwriting-to-text.doc"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-3 py-1.5 text-xs font-semibold text-[#C2410C] hover:bg-[#FFEDD5]"
+                        >
+                          <Download className="h-3.5 w-3.5" />
+                          <span>.DOC (Word)</span>
+                        </a>
+
+                        <a
+                          href={`data:text/markdown;charset=utf-8,${encodeURIComponent(
+                            textOutput
+                          )}`}
+                          download="hindi-handwriting-notes.md"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#FDBA74] hover:bg-[#FFF7ED]"
+                        >
+                          <Download className="h-3.5 w-3.5" />
+                          <span>.MD</span>
+                        </a>
+
+                        <a
+                          href={`data:text/csv;charset=utf-8,${encodeURIComponent(
+                            buildCsvPayload(textOutput)
+                          )}`}
+                          download="hindi-handwriting-table.csv"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#FDBA74] hover:bg-[#FFF7ED]"
+                        >
+                          <Download className="h-3.5 w-3.5" />
+                          <span>.CSV</span>
+                        </a>
+                      </>
                     )}
 
                     <a
@@ -1180,6 +1948,8 @@ export function CreatorToolWorkspace({
                       <span>
                         {isDe
                           ? '.TXT herunterladen'
+                          : isHindiTool
+                          ? '.TXT'
                           : `Download .${tool.mode === 'image-to-code' ? 'HTML' : 'TXT'}`}
                       </span>
                     </a>
@@ -1199,6 +1969,52 @@ export function CreatorToolWorkspace({
                     }
                     className="h-96 w-full rounded-xl border border-[#E5E7EB] bg-white"
                   />
+                ) : isHindiTool &&
+                  splitView &&
+                  hindiQueue[activeQueueIdx]?.current.previewUrl ? (
+                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                    <div className="flex flex-col rounded-xl border border-[#E5E7EB] bg-[#FAFAFA] p-3">
+                      <div className="mb-2 flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-[#6B7280]">
+                          {isHi
+                            ? 'Original Handwriting Photo (Proofread)'
+                            : 'Original Handwriting Photo'}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setImageZoom((z) => !z)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2 py-1 text-[11px] font-semibold text-[#111827] hover:border-[#FDBA74]"
+                        >
+                          {imageZoom ? (
+                            <ZoomOut className="h-3 w-3 text-[#EA580C]" aria-hidden="true" />
+                          ) : (
+                            <ZoomIn className="h-3 w-3 text-[#EA580C]" aria-hidden="true" />
+                          )}
+                          <span>{imageZoom ? '1x Fit' : '1.5x Zoom'}</span>
+                        </button>
+                      </div>
+                      <div className="max-h-[340px] flex-1 overflow-auto rounded-lg border border-[#E5E7EB] bg-white p-2">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={hindiQueue[activeQueueIdx].current.previewUrl ?? ''}
+                          alt="Original handwritten notes for proofreading"
+                          referrerPolicy="no-referrer"
+                          className={`mx-auto transition-transform duration-150 ${
+                            imageZoom
+                              ? 'w-[150%] max-w-none'
+                              : 'max-h-[310px] w-full object-contain'
+                          }`}
+                        />
+                      </div>
+                    </div>
+
+                    <textarea
+                      rows={15}
+                      value={textOutput}
+                      onChange={(e) => setTextOutput(e.target.value)}
+                      className="w-full rounded-xl border border-[#E5E7EB] bg-[#FAFAFA] p-4 font-mono text-xs leading-relaxed text-[#111827] focus:border-[#F97316] focus:bg-white focus:outline-none sm:text-sm"
+                    />
+                  </div>
                 ) : (
                   <textarea
                     rows={12}
@@ -1209,7 +2025,7 @@ export function CreatorToolWorkspace({
                 )}
 
                 {/* Post-Generation AI Editing Panel for Hindi Handwriting OCR */}
-                {tool.mode === 'hindi-handwriting-to-text' && (
+                {isHindiTool && (
                   <div className="rounded-2xl border border-[#FED7AA] bg-[#FFF7ED]/50 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <label
@@ -1290,12 +2106,14 @@ export function CreatorToolWorkspace({
                             { label: 'Spelling & matra theek karo', cmd: 'Is Hindi text ki sabhi spelling aur matra mistakes ko shuddh karo.' },
                             { label: 'Short summary likho', cmd: 'Is text ka ek chota aur easy revision summary likho.' },
                             { label: 'English me translate karo', cmd: 'Is Hindi text ko saaf aur natural English me translate karo.' },
+                            { label: 'Table → Excel CSV', cmd: 'Is text ke table ya list data ko clean comma-separated Excel CSV format me convert karo.' },
                           ]
                         : [
                             { label: 'Format as bullet points', cmd: 'Reformat this extracted text into clean structured bullet points.' },
                             { label: 'Fix Hindi spelling & matras', cmd: 'Proofread and fix any Devanagari spelling, matra, or OCR spacing errors while keeping original meaning.' },
                             { label: 'Make concise summary', cmd: 'Summarize these notes into crisp key revision points.' },
                             { label: 'Translate to English', cmd: 'Translate this Hindi text accurately into clear English.' },
+                            { label: 'Table → Excel CSV', cmd: 'Convert any table or register list in this text into clean comma-separated CSV rows ready for Excel.' },
                           ]
                       ).map((chip) => (
                         <button
@@ -1319,11 +2137,39 @@ export function CreatorToolWorkspace({
                 )}
               </div>
             )}
+
+            {/* Local Scan History Bar for Hindi Handwriting OCR */}
+            {isHindiTool && (
+              <HindiScanHistoryBar
+                items={scanHistory}
+                isHi={isHi}
+                onLoadItem={(item) => {
+                  stopSpeech();
+                  setTextOutput(item.text);
+                  setPreviousTextOutput(null);
+                }}
+                onCombineAll={() => {
+                  stopSpeech();
+                  const combined = scanHistory
+                    .map(
+                      (it, idx) =>
+                        `--- ${it.fileName} (#${idx + 1}) ---\n${it.text}`
+                    )
+                    .join('\n\n');
+                  setTextOutput(combined);
+                  setPreviousTextOutput(null);
+                }}
+                onDeleteItem={(id) =>
+                  persistHistory(scanHistory.filter((item) => item.id !== id))
+                }
+                onClearAll={() => persistHistory([])}
+              />
+            )}
           </div>
         )}
 
         {/* Sliding Hindi User Comments + 24h Feature Request Strip right below the tool */}
-        {tool.mode === 'hindi-handwriting-to-text' && (
+        {isHindiTool && (
           <>
             <HindiOcrCommunityStrip
               isHi={isHi}
@@ -1334,6 +2180,15 @@ export function CreatorToolWorkspace({
               onClose={() => setFeatureModalOpen(false)}
               isHi={isHi}
               pageUrl={tool.href}
+            />
+            <LiveCameraModal
+              isOpen={cameraModalOpen}
+              isHi={isHi}
+              onClose={() => setCameraModalOpen(false)}
+              onCaptureFile={(file) =>
+                void loadHindiFiles([file], hindiQueue.length > 0)
+              }
+              onFallbackNativeCamera={() => cameraInputRef.current?.click()}
             />
           </>
         )}

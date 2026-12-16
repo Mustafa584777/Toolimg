@@ -27,6 +27,9 @@ export function detectFormatLabel(file: File): {
   const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
   const type = file.type.toLowerCase();
 
+  if (ext === 'pdf' || type === 'application/pdf') {
+    return { label: 'PDF', isHeic: false, isSvg: false };
+  }
   if (ext === 'heic' || ext === 'heif' || type.includes('heic') || type.includes('heif')) {
     return { label: 'HEIC', isHeic: true, isSvg: false };
   }
@@ -84,6 +87,22 @@ export function loadImageElement(src: string): Promise<HTMLImageElement> {
 
 export async function inspectImageFile(file: File): Promise<InspectedImage> {
   const { label, isHeic, isSvg } = detectFormatLabel(file);
+  if (label === 'PDF') {
+    return {
+      file,
+      name: file.name,
+      sizeBytes: file.size,
+      formatLabel: 'PDF',
+      mimeType: 'application/pdf',
+      width: null,
+      height: null,
+      previewUrl: null,
+      isHeic: false,
+      isSvg: false,
+      hasExifMarkers: false,
+    };
+  }
+
   const hasExifMarkers = await detectExifMarkers(file);
   const objectUrl = URL.createObjectURL(file);
 
@@ -512,6 +531,13 @@ export function fileToDataUrl(file: File): Promise<string> {
 export async function prepareVisionImagePayload(
   file: File
 ): Promise<{ blob: Blob; mimeType: string }> {
+  if (
+    file.type === 'application/pdf' ||
+    file.name.toLowerCase().endsWith('.pdf')
+  ) {
+    return { blob: file, mimeType: 'application/pdf' };
+  }
+
   const MAX_EDGE = 1440;
   const MAX_RAW_BYTES = 450 * 1024;
   const isSupportedWebMime =
@@ -564,6 +590,64 @@ export async function prepareVisionImagePayload(
     return { blob, mimeType: 'image/jpeg' };
   } catch {
     return { blob: file, mimeType: file.type || 'image/jpeg' };
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+
+export async function transformImageForOcr(
+  file: File,
+  options: {
+    rotateDeg: 0 | 90 | 180 | 270;
+    highContrast: boolean;
+    cropMarginPct: number;
+  }
+): Promise<File> {
+  const { rotateDeg, highContrast, cropMarginPct } = options;
+  if (rotateDeg === 0 && !highContrast && cropMarginPct === 0) {
+    return file;
+  }
+
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const img = await loadImageElement(objectUrl);
+    const srcW = img.naturalWidth || img.width;
+    const srcH = img.naturalHeight || img.height;
+
+    const marginFrac = Math.min(0.25, Math.max(0, cropMarginPct / 100));
+    const sx = Math.round(srcW * marginFrac);
+    const sy = Math.round(srcH * marginFrac);
+    const sw = Math.max(16, Math.round(srcW * (1 - marginFrac * 2)));
+    const sh = Math.max(16, Math.round(srcH * (1 - marginFrac * 2)));
+
+    const isQuarterTurn = rotateDeg === 90 || rotateDeg === 270;
+    const outW = isQuarterTurn ? sh : sw;
+    const outH = isQuarterTurn ? sw : sh;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = outW;
+    canvas.height = outH;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return file;
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, outW, outH);
+
+    ctx.save();
+    if (highContrast) {
+      ctx.filter = 'grayscale(100%) contrast(165%) brightness(106%)';
+    }
+    ctx.translate(outW / 2, outH / 2);
+    ctx.rotate((rotateDeg * Math.PI) / 180);
+    ctx.drawImage(img, sx, sy, sw, sh, -sw / 2, -sh / 2, sw, sh);
+    ctx.restore();
+
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, 'image/jpeg', 0.9)
+    );
+    if (!blob) return file;
+    const baseName = file.name.replace(/\.[^.]+$/, '') || 'page';
+    return new File([blob], `${baseName}-enhanced.jpg`, { type: 'image/jpeg' });
   } finally {
     URL.revokeObjectURL(objectUrl);
   }

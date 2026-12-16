@@ -1,0 +1,324 @@
+import { Check, History, Minus, Sparkles, Trophy } from 'lucide-react';
+
+interface CompetitorRow {
+  feature: string;
+  toolimg: string;
+  fastOcrAndToolghar: string;
+  globalPaidTools: string;
+}
+
+const COMPARISON_ROWS_EN: CompetitorRow[] = [
+  {
+    feature: '100% Free Unlimited Use (No Login / Credits)',
+    toolimg: 'Unlimited Forever · Zero Signup',
+    fastOcrAndToolghar: 'Daily Limits / Account Needed for PDF',
+    globalPaidTools: '2–5 Free Trials Then Paid Plans',
+  },
+  {
+    feature: 'Multi-Page Batch Upload & PDF Scanning',
+    toolimg: 'Up to 5 Images Batch + Direct PDF OCR',
+    fastOcrAndToolghar: 'Single Page or Paid PDF Tier',
+    globalPaidTools: 'Paid Tier for Batch / Multi-Page',
+  },
+  {
+    feature: 'Pre-Scan Rotate 90°, Crop & B&W Ink Filter',
+    toolimg: 'Built-in Canvas Enhancer Before OCR',
+    fastOcrAndToolghar: 'Missing on Most Free Pages',
+    globalPaidTools: 'Basic Crop Only',
+  },
+  {
+    feature: 'Live Camera Scan (Mobile + Desktop)',
+    toolimg: '1-Click Live Camera & Rear Cam',
+    fastOcrAndToolghar: 'File Upload Only on Most',
+    globalPaidTools: 'Separate Mobile App Required',
+  },
+  {
+    feature: 'Side-by-Side Split Proofreading View',
+    toolimg: 'Zoomable Original Photo + Live Editor',
+    fastOcrAndToolghar: 'Scroll Up/Down Manually',
+    globalPaidTools: 'Included Only in Paid Plans',
+  },
+  {
+    feature: 'Custom AI Instructions & Post-Scan AI Editing',
+    toolimg: 'Pre-Scan Prompts + Post-Scan AI Edit & Undo',
+    fastOcrAndToolghar: 'Raw Plain Text Only',
+    globalPaidTools: 'No Interactive AI Refinement',
+  },
+  {
+    feature: 'Devanagari + English Translation & Hinglish',
+    toolimg: '3 Modes (Unicode, Translate, Hinglish)',
+    fastOcrAndToolghar: 'Hindi Unicode Only',
+    globalPaidTools: 'Extra Paid Translation Step',
+  },
+  {
+    feature: 'Exports, Voice Read-Aloud & Scan History',
+    toolimg: '.DOC, .PDF, .MD, .CSV, .TXT, WhatsApp & Voice',
+    fastOcrAndToolghar: '.TXT or Copy Only',
+    globalPaidTools: 'Watermarked or Paid Exports',
+  },
+];
+
+const COMPARISON_ROWS_HI: CompetitorRow[] = [
+  {
+    feature: '100% Free Unlimited Use (No Login / Signup)',
+    toolimg: 'Unlimited Forever · Zero Login',
+    fastOcrAndToolghar: 'Daily Credit Limit / PDF Me Login',
+    globalPaidTools: 'Sirf 2–5 Free Scans, Fir Paid Plan',
+  },
+  {
+    feature: 'Multi-Page Batch (5 Pages) & PDF Scan',
+    toolimg: '5 Photos Saath + Direct PDF Support',
+    fastOcrAndToolghar: 'Aksar 1 Page Ya Paid PDF Tier',
+    globalPaidTools: 'Batch Upload Sirf Paid Plan Me',
+  },
+  {
+    feature: 'Pre-Scan Rotate 90°, Crop & B&W Ink Filter',
+    toolimg: 'Built-in Photo Enhancer Scan Se Pehle',
+    fastOcrAndToolghar: 'Nahi Milta',
+    globalPaidTools: 'Basic Crop Only',
+  },
+  {
+    feature: 'Live Camera Scan (Phone + Laptop)',
+    toolimg: '1-Click Camera Photo Scan Built-in',
+    fastOcrAndToolghar: 'Sirf Gallery Upload',
+    globalPaidTools: 'Alag App Install Karna Padta Hai',
+  },
+  {
+    feature: 'Side-by-Side Split Proofreading View',
+    toolimg: 'Zoomable Photo + Live Text Editor Saath',
+    fastOcrAndToolghar: 'Upar-Neeche Scroll Karna Padta Hai',
+    globalPaidTools: 'Paid Subscription Me Milta Hai',
+  },
+  {
+    feature: 'Custom AI Instructions & AI Editing',
+    toolimg: 'Custom Prompts + Post-Scan AI Edit & Undo',
+    fastOcrAndToolghar: 'Sirf Plain OCR Output',
+    globalPaidTools: 'AI Rewriting Support Nahi',
+  },
+  {
+    feature: 'Hindi Unicode + English Translation + Hinglish',
+    toolimg: 'Teeno Modes Ek Click Me Available',
+    fastOcrAndToolghar: 'Sirf Hindi Output',
+    globalPaidTools: 'Translation Alag Tool Me',
+  },
+  {
+    feature: 'Exports, Hindi Audio Listen & History',
+    toolimg: '.DOC, .PDF, .MD, .CSV, .TXT, WhatsApp & Audio',
+    fastOcrAndToolghar: 'Sirf Copy Ya .TXT Download',
+    globalPaidTools: 'Watermark Ya Paid Export',
+  },
+];
+
+const CHANGELOG_ITEMS_EN = [
+  {
+    version: 'v2.4 — Latest Release',
+    date: 'December 2026',
+    title: 'Pro Multi-Page Workspace, Pre-Scan Enhancer & Split Proofreading',
+    highlights: [
+      'Added Multi-Page Batch Upload (up to 5 photos) + Direct PDF Document OCR.',
+      'Added Built-in Pre-Scan Image Toolkit: Rotate 90°, Auto-Crop Margins & B&W High-Contrast Ink Filter.',
+      'Added Live Camera Capture (works with desktop webcams and rear smartphone cameras).',
+      'Added Side-by-Side Split View with 1.5x Zoom to proofread original handwriting next to Unicode text.',
+      'Added Hindi Voice Read-Aloud (Text-to-Speech), Save .PDF, Markdown .MD, Table .CSV, WhatsApp 1-Click Share & Local Scan History Merge.',
+    ],
+  },
+  {
+    version: 'v2.3',
+    date: 'December 2026',
+    title: 'Custom AI Instructions, Interactive AI Editing & 24h Feature Requests',
+    highlights: [
+      'Launched Custom AI Instructions before extraction (bullet notes, spelling cleanup, exam summary).',
+      'Added Post-Extraction AI Editor with 1-click Undo to reformat, proofread, or translate results.',
+      'Added Community Review Showcase & 24-Hour Feature Request Form.',
+    ],
+  },
+  {
+    version: 'v2.2',
+    date: 'December 2026',
+    title: 'Dedicated Conversational Hindi Edition (/hi) & Clean Word .DOC Export',
+    highlights: [
+      'Launched native Hindi edition at /ocr/hindi-handwriting-to-text/hi with bidirectional hreflang SEO.',
+      'Added Unicode .DOC Word export compatible with Noto Sans Devanagari and Mangal without Kruti Dev breakage.',
+    ],
+  },
+];
+
+const CHANGELOG_ITEMS_HI = [
+  {
+    version: 'v2.4 — Latest Update',
+    date: 'December 2026',
+    title: 'Multi-Page Batch, PDF OCR, Photo Enhancer & Side-by-Side Proofreading',
+    highlights: [
+      'Multi-Page Batch Upload (ek saath 5 photos) aur Direct PDF Scan feature add kiya gaya.',
+      'Scan se pehle Rotate 90°, Border Crop aur B&W High-Contrast Ink Filter joda gaya taaki tirchhi ya dark photos bhi 99% clean read hon.',
+      'Live Camera Scan button joda gaya (phone aur laptop dono ke camera se direct notebook scan karein).',
+      'Side-by-Side Split View (1.5x Zoom ke saath) jisse original handwriting aur Hindi text aamne-saamne check kar sakte hain.',
+      'Hindi Voice Listen (Audio Read-Aloud), .PDF Save, .MD, .CSV Table Export, WhatsApp 1-Click Share aur Local Scan History Combine feature live kiya gaya.',
+    ],
+  },
+  {
+    version: 'v2.3',
+    date: 'December 2026',
+    title: 'Custom AI Instructions, AI Editing & 24-Hour Feature Request',
+    highlights: [
+      'Scan karne se pehle Custom AI Instructions dene ka option add kiya gaya.',
+      'Output aane ke baad AI Editing bar aur Undo button diya gaya taaki text ko bullet points, summary ya clean spelling me badal sakein.',
+      'Hindi User Reviews marquee aur 24-Hours Feature Request button add kiya gaya.',
+    ],
+  },
+  {
+    version: 'v2.2',
+    date: 'December 2026',
+    title: 'Conversational Hindi Page (/hi) & Universal Word .DOC Export',
+    highlights: [
+      'Alag se Hindi users ke liye conversational Hindi version (/hi) launch kiya gaya.',
+      'Bina Kruti Dev font issue ke UTF-8 Unicode Word (.DOC) download feature joda gaya.',
+    ],
+  },
+];
+
+export function HindiToolComparisonAndChangelog({
+  locale,
+}: {
+  locale: 'en' | 'hi';
+}) {
+  const isHi = locale === 'hi';
+  const rows = isHi ? COMPARISON_ROWS_HI : COMPARISON_ROWS_EN;
+  const changelog = isHi ? CHANGELOG_ITEMS_HI : CHANGELOG_ITEMS_EN;
+
+  return (
+    <>
+      {/* Dedicated Competitor Comparison Table */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-[family-name:var(--font-display)] text-xl font-extrabold text-[#111827] sm:text-2xl">
+              {isHi
+                ? 'Hum Competitors Se Behtar Kyun Hain? (Feature Comparison)'
+                : 'Why Our Hindi Handwriting Tool Beats Every Competitor'}
+            </h2>
+            <p className="mt-1 text-sm text-[#6B7280]">
+              {isHi
+                ? 'FastOCR, Toolghar, MathToWord, HindiCheck, Pen to Print aur HandwritingOCR jaise tools ke muqable toolimg.online par aapko kya extra milta hai:'
+                : 'Side-by-side comparison against FastOCR, Toolghar, MathToWord, HindiCheck, Pen to Print, CardScanner, and HandwritingOCR:'}
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#059669]">
+            <Trophy className="h-4 w-4" aria-hidden="true" />
+            <span>{isHi ? '#1 All-in-One Free OCR' : '#1 Free All-in-One Workspace'}</span>
+          </span>
+        </div>
+
+        <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_1px_3px_rgba(17,24,39,0.04)]">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] border-collapse text-left text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-[#E5E7EB] bg-[#F9FAFB] text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">
+                  <th className="px-4 py-3.5">
+                    {isHi ? 'Feature / Capability' : 'Feature / Capability'}
+                  </th>
+                  <th className="bg-[#FFF7ED] px-4 py-3.5 text-[#C2410C]">
+                    toolimg.online (Ours)
+                  </th>
+                  <th className="px-4 py-3.5">
+                    FastOCR / Toolghar / HindiCheck
+                  </th>
+                  <th className="px-4 py-3.5">
+                    Pen to Print / CardScanner / Paid OCR
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#F3F4F6]">
+                {rows.map((row) => (
+                  <tr key={row.feature} className="hover:bg-[#FFF7ED]/25">
+                    <td className="px-4 py-3.5 font-semibold text-[#111827]">
+                      {row.feature}
+                    </td>
+                    <td className="bg-[#FFF7ED]/40 px-4 py-3.5 font-semibold text-[#059669]">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>{row.toolimg}</span>
+                      </span>
+                    </td>
+                    <td className="px-4 py-3.5 text-[#6B7280]">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Minus className="h-3.5 w-3.5 shrink-0 text-[#9CA3AF]" aria-hidden="true" />
+                        <span>{row.fastOcrAndToolghar}</span>
+                      </span>
+                    </td>
+                    <td className="px-4 py-3.5 text-[#6B7280]">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Minus className="h-3.5 w-3.5 shrink-0 text-[#9CA3AF]" aria-hidden="true" />
+                        <span>{row.globalPaidTools}</span>
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Dedicated Feature Changelog Section */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-[family-name:var(--font-display)] text-xl font-extrabold text-[#111827] sm:text-2xl">
+              {isHi
+                ? 'Tool Changelog — Naye Features & Updates'
+                : 'Changelog — All New Features & Updates'}
+            </h2>
+            <p className="mt-1 text-sm text-[#6B7280]">
+              {isHi
+                ? 'User requests aur feedback ke hisaab se hum lagatar naye features jodte rehte hain:'
+                : 'Every recent upgrade shipped to eliminate friction and boost Devanagari OCR accuracy:'}
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#EA580C]">
+            <History className="h-4 w-4" aria-hidden="true" />
+            <span>{isHi ? 'Latest: v2.4 Live' : 'Latest: v2.4 Live'}</span>
+          </span>
+        </div>
+
+        <div className="space-y-4">
+          {changelog.map((release, idx) => (
+            <div
+              key={release.version}
+              className={`rounded-2xl border p-5 ${
+                idx === 0
+                  ? 'card-orange-sheen border-[#FED7AA]'
+                  : 'border-[#E5E7EB] bg-[#FAFAFA]'
+              }`}
+            >
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="inline-flex items-center gap-1 font-mono font-bold text-[#EA580C]">
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{release.version}</span>
+                </span>
+                <span aria-hidden="true" className="text-[#9CA3AF]">
+                  &middot;
+                </span>
+                <span className="font-medium text-[#6B7280]">{release.date}</span>
+              </div>
+              <h3 className="mt-2 font-[family-name:var(--font-display)] text-base font-bold text-[#111827]">
+                {release.title}
+              </h3>
+              <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
+                {release.highlights.map((bullet) => (
+                  <li key={bullet} className="flex items-start gap-2">
+                    <Check
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#059669]"
+                      aria-hidden="true"
+                    />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}

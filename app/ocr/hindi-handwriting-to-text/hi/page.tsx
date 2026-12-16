@@ -8,11 +8,11 @@ import {
   Crop,
   FileCheck2,
   Languages,
-  Sparkles,
   Type,
 } from 'lucide-react';
 import type { CreatorToolRoute } from '@/lib/tools-data';
 import { CreatorToolWorkspace } from '@/components/CreatorToolWorkspace';
+import { HindiToolComparisonAndChangelog } from '@/components/HindiToolComparisonAndChangelog';
 
 export const revalidate = 86400;
 
@@ -429,6 +429,9 @@ export default function HindiHandwritingToTextHindiVersionPage() {
               </p>
             </div>
           </section>
+
+          {/* Competitor Comparison Table & Tool Changelog */}
+          <HindiToolComparisonAndChangelog locale="hi" />
 
           {/* Section 6: Conversational FAQs */}
           <section>
