@@ -12,9 +12,11 @@ import {
   Crop,
   Download,
   Eye,
+  EyeOff,
   FileText,
   ImagePlus,
   Loader2,
+  Maximize2,
   MessageSquarePlus,
   Plus,
   RotateCcw,
@@ -171,24 +173,36 @@ export function CreatorToolWorkspace({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const addPageInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
+  const audioElRef = useRef<HTMLAudioElement | null>(null);
+  const ttsCacheRef = useRef<Map<string, string>>(new Map());
 
   const [sourceImage, setSourceImage] = useState<InspectedImage | null>(null);
   const [hindiQueue, setHindiQueue] = useState<HindiQueueEntry[]>([]);
   const [activeQueueIdx, setActiveQueueIdx] = useState<number>(0);
   const [isTransformingImage, setIsTransformingImage] = useState<boolean>(false);
+  const [showPreScanPreview, setShowPreScanPreview] = useState<boolean>(true);
+  const [preScanLightboxOpen, setPreScanLightboxOpen] = useState<boolean>(false);
+  const [preScanEffectNotice, setPreScanEffectNotice] = useState<string | null>(null);
   const [cameraModalOpen, setCameraModalOpen] = useState<boolean>(false);
   const [scanProgress, setScanProgress] = useState<string | null>(null);
   const [splitView, setSplitView] = useState<boolean>(true);
   const [imageZoom, setImageZoom] = useState<boolean>(false);
-  const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
+  const [ttsLoadingTarget, setTtsLoadingTarget] = useState<'original' | 'ai' | null>(null);
+  const [ttsPlayingTarget, setTtsPlayingTarget] = useState<'original' | 'ai' | null>(null);
+  const [ttsError, setTtsError] = useState<string | null>(null);
   const [scanHistory, setScanHistory] = useState<SavedHindiScanItem[]>([]);
 
   const [isDragging, setIsDragging] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [textOutput, setTextOutput] = useState<string>('');
-  const [previousTextOutput, setPreviousTextOutput] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+
+  // Separate state for AI-edited output so the original extracted text remains intact
+  const [aiEditedText, setAiEditedText] = useState<string | null>(null);
+  const [previousAiEditedText, setPreviousAiEditedText] = useState<string | null>(null);
+  const [aiEditLabel, setAiEditLabel] = useState<string | null>(null);
+  const [aiCopied, setAiCopied] = useState(false);
 
   // Specific options
   const [scanSource, setScanSource] = useState<'notes' | 'whiteboard' | 'forms'>('notes');
@@ -238,7 +252,17 @@ export function CreatorToolWorkspace({
   }, []);
 
   useEffect(() => {
-    if (!isHindiTool) return;
+    const cacheMap = ttsCacheRef.current;
+    if (!isHindiTool) {
+      return () => {
+        if (audioElRef.current) {
+          audioElRef.current.pause();
+          audioElRef.current = null;
+        }
+        cacheMap.forEach((url) => URL.revokeObjectURL(url));
+        cacheMap.clear();
+      };
+    }
     let active = true;
     Promise.resolve().then(() => {
       if (!active) return;
@@ -255,17 +279,32 @@ export function CreatorToolWorkspace({
     });
     return () => {
       active = false;
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
+      if (audioElRef.current) {
+        audioElRef.current.pause();
+        audioElRef.current = null;
       }
+      cacheMap.forEach((url) => URL.revokeObjectURL(url));
+      cacheMap.clear();
     };
   }, [isHindiTool]);
 
+  useEffect(() => {
+    if (!preScanLightboxOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPreScanLightboxOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [preScanLightboxOpen]);
+
   const stopSpeech = useCallback(() => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
+    if (audioElRef.current) {
+      audioElRef.current.pause();
+      audioElRef.current.currentTime = 0;
+      audioElRef.current = null;
     }
-    setIsSpeaking(false);
+    setTtsLoadingTarget(null);
+    setTtsPlayingTarget(null);
   }, []);
 
   const loadHindiFiles = useCallback(
@@ -287,11 +326,15 @@ export function CreatorToolWorkspace({
 
       setErrorMsg(null);
       setRefineError(null);
+      setTtsError(null);
+      setPreScanEffectNotice(null);
       stopSpeech();
 
       if (!append) {
         setTextOutput('');
-        setPreviousTextOutput(null);
+        setAiEditedText(null);
+        setPreviousAiEditedText(null);
+        setAiEditLabel(null);
       }
 
       try {
@@ -338,6 +381,7 @@ export function CreatorToolWorkspace({
           setActiveQueueIdx(0);
           setSourceImage(newEntries[0].current);
         }
+        setShowPreScanPreview(true);
       } catch {
         setErrorMsg(
           isHi
@@ -357,8 +401,11 @@ export function CreatorToolWorkspace({
       }
       setErrorMsg(null);
       setRefineError(null);
+      setTtsError(null);
       setTextOutput('');
-      setPreviousTextOutput(null);
+      setAiEditedText(null);
+      setPreviousAiEditedText(null);
+      setAiEditLabel(null);
       try {
         const inspected = await inspectImageFile(file);
         setSourceImage((prev) => {
@@ -417,6 +464,16 @@ export function CreatorToolWorkspace({
         prev.map((item, idx) => (idx === activeQueueIdx ? updatedEntry : item))
       );
       setSourceImage(inspected);
+      setShowPreScanPreview(true);
+      if (nextRotate === 0 && !nextContrast && nextCrop === 0) {
+        setPreScanEffectNotice(null);
+      } else {
+        setPreScanEffectNotice(
+          isHi
+            ? 'Photo effect apply ho gaya hai — neeche preview me verify karein.'
+            : 'Pre-scan effect applied — inspect the updated preview below before extracting.'
+        );
+      }
     } catch {
       setErrorMsg(
         isHi
@@ -549,29 +606,123 @@ export function CreatorToolWorkspace({
     }
   };
 
-  const handleToggleSpeech = () => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      return;
+  const handleCopyAi = async () => {
+    if (!aiEditedText) return;
+    try {
+      await navigator.clipboard.writeText(aiEditedText);
+      setAiCopied(true);
+      setTimeout(() => setAiCopied(false), 1500);
+    } catch {
+      // Clipboard fallback ignored
     }
-    if (isSpeaking) {
-      window.speechSynthesis.cancel();
-      setIsSpeaking(false);
-      return;
-    }
-    if (!textOutput.trim()) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(textOutput.slice(0, 4000));
-    utterance.lang = 'hi-IN';
-    utterance.rate = 0.96;
-    utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = () => setIsSpeaking(false);
-    setIsSpeaking(true);
-    window.speechSynthesis.speak(utterance);
   };
 
-  const handleSavePdf = () => {
-    if (!textOutput.trim()) return;
-    const escapedText = textOutput
+  const handleToggleSpeech = async (target: 'original' | 'ai' = 'original') => {
+    if (ttsPlayingTarget === target) {
+      stopSpeech();
+      return;
+    }
+
+    const rawText = target === 'ai' ? aiEditedText ?? '' : textOutput;
+    const trimmed = rawText.trim();
+    if (!trimmed) return;
+
+    stopSpeech();
+    setTtsError(null);
+
+    const playAudioUrl = async (url: string) => {
+      const audio = new Audio(url);
+      audioElRef.current = audio;
+      audio.onended = () => {
+        if (audioElRef.current === audio) {
+          audioElRef.current = null;
+        }
+        setTtsPlayingTarget(null);
+      };
+      audio.onerror = () => {
+        if (audioElRef.current === audio) {
+          audioElRef.current = null;
+        }
+        setTtsPlayingTarget(null);
+        setTtsError(
+          isHi
+            ? 'Audio playback me samasya aayi. Dobara koshish karein.'
+            : 'Audio playback failed. Please try again.'
+        );
+      };
+      setTtsPlayingTarget(target);
+      await audio.play();
+    };
+
+    const cacheKey = `${locale}:${trimmed.slice(0, 2400)}`;
+    const cachedUrl = ttsCacheRef.current.get(cacheKey);
+    if (cachedUrl) {
+      try {
+        await playAudioUrl(cachedUrl);
+      } catch {
+        setTtsPlayingTarget(null);
+        setTtsError(
+          isHi
+            ? 'Browser ne audio playback block kiya. Dubara click karein.'
+            : 'Audio playback was interrupted. Click Listen again.'
+        );
+      }
+      return;
+    }
+
+    setTtsLoadingTarget(target);
+    try {
+      const response = await fetch('/api/gemini/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          text: trimmed,
+          locale,
+        }),
+      });
+      const payload = (await response.json()) as {
+        audioBase64?: string;
+        mimeType?: string;
+        error?: string;
+      };
+      if (!response.ok || !payload.audioBase64) {
+        throw new Error(payload.error || 'TTS_FAILED');
+      }
+
+      const binary = atob(payload.audioBase64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      const blob = new Blob([bytes], { type: payload.mimeType || 'audio/wav' });
+      const objectUrl = URL.createObjectURL(blob);
+
+      if (ttsCacheRef.current.size >= 10) {
+        const firstKey = ttsCacheRef.current.keys().next().value;
+        if (firstKey) {
+          const oldUrl = ttsCacheRef.current.get(firstKey);
+          if (oldUrl) URL.revokeObjectURL(oldUrl);
+          ttsCacheRef.current.delete(firstKey);
+        }
+      }
+      ttsCacheRef.current.set(cacheKey, objectUrl);
+      setTtsLoadingTarget(null);
+      await playAudioUrl(objectUrl);
+    } catch {
+      setTtsLoadingTarget(null);
+      setTtsPlayingTarget(null);
+      setTtsError(
+        isHi
+          ? 'Natural voice abhi load nahi ho payi. Kripya thodi der me dobara Listen dabayein.'
+          : 'Could not generate natural voice narration right now. Please try again.'
+      );
+    }
+  };
+
+  const handleSavePdf = (sourceText?: string) => {
+    const content = (sourceText ?? textOutput).trim();
+    if (!content) return;
+    const escapedText = content
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;');
@@ -619,7 +770,11 @@ export function CreatorToolWorkspace({
 
     setIsProcessing(true);
     setErrorMsg(null);
+    setTtsError(null);
     setTextOutput('');
+    setAiEditedText(null);
+    setPreviousAiEditedText(null);
+    setAiEditLabel(null);
     setScanProgress(null);
     stopSpeech();
 
@@ -705,7 +860,9 @@ export function CreatorToolWorkspace({
 
       const finalOutput = pageOutputs.join('\n\n');
       setTextOutput(finalOutput);
-      setPreviousTextOutput(null);
+      setAiEditedText(null);
+      setPreviousAiEditedText(null);
+      setAiEditLabel(null);
       setRefineError(null);
 
       if (isHindiTool && finalOutput.trim()) {
@@ -739,7 +896,8 @@ export function CreatorToolWorkspace({
 
   const runAiRefine = async (overrideInstruction?: string) => {
     const instruction = (overrideInstruction ?? editInstruction).trim();
-    if (!textOutput.trim() || !instruction) return;
+    const baseText = (aiEditedText ?? textOutput).trim();
+    if (!baseText || !instruction) return;
 
     setIsRefining(true);
     setRefineError(null);
@@ -752,7 +910,7 @@ export function CreatorToolWorkspace({
         headers: { 'Content-Type': 'application/json' },
         signal: controller.signal,
         body: JSON.stringify({
-          currentText: textOutput,
+          currentText: baseText,
           instruction,
         }),
       });
@@ -764,8 +922,9 @@ export function CreatorToolWorkspace({
         throw new Error(data.error || 'REFINE_FAILED');
       }
 
-      setPreviousTextOutput(textOutput);
-      setTextOutput(data.result.trim());
+      setPreviousAiEditedText(aiEditedText);
+      setAiEditedText(data.result.trim());
+      setAiEditLabel(instruction);
       if (!overrideInstruction) {
         setEditInstruction('');
       }
@@ -897,7 +1056,7 @@ export function CreatorToolWorkspace({
           </h1>
           {isHindiTool && (
             <p className="mt-2.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-semibold tracking-tight text-[#059669] sm:text-sm">
-              <span>100% Free Forever</span>
+              <span>100% Free</span>
               <span aria-hidden="true" className="text-[#D1D5DB]">
                 &middot;
               </span>
@@ -1382,102 +1541,184 @@ export function CreatorToolWorkspace({
                     </div>
                   )}
 
-                  {/* Pre-Scan Image Enhancer Toolkit for active non-PDF photo */}
+                  {/* Pre-Scan Image Enhancer Toolkit & Live Preview for active non-PDF photo */}
                   {hindiQueue[activeQueueIdx]?.current.formatLabel !== 'PDF' && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F3F4F6] bg-[#FAFAFA] px-3 py-2">
-                      <span className="text-[11px] font-semibold text-[#4B5563]">
-                        {isHi ? 'Pre-Scan Enhancer:' : 'Pre-Scan Photo Fix:'}
-                      </span>
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <button
-                          type="button"
-                          disabled={isTransformingImage}
-                          onClick={() => {
-                            const nextDeg = (((hindiQueue[activeQueueIdx].rotateDeg + 90) %
-                              360) as 0 | 90 | 180 | 270);
-                            void updateActiveHindiTransform({ rotateDeg: nextDeg });
-                          }}
-                          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                            hindiQueue[activeQueueIdx].rotateDeg !== 0
-                              ? 'border-[#F97316] bg-[#FFF7ED] text-[#C2410C]'
-                              : 'border-[#E5E7EB] bg-white text-[#374151] hover:border-[#FDBA74]'
-                          }`}
-                        >
-                          <RotateCw className="h-3 w-3" aria-hidden="true" />
-                          <span>
-                            {isHi ? 'Rotate 90°' : 'Rotate 90°'}
-                            {hindiQueue[activeQueueIdx].rotateDeg !== 0
-                              ? ` (${hindiQueue[activeQueueIdx].rotateDeg}°)`
-                              : ''}
-                          </span>
-                        </button>
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F3F4F6] bg-[#FAFAFA] px-3 py-2">
+                        <span className="text-[11px] font-semibold text-[#4B5563]">
+                          {isHi ? 'Pre-Scan Enhancer:' : 'Pre-Scan Photo Fix:'}
+                        </span>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <button
+                            type="button"
+                            disabled={isTransformingImage}
+                            onClick={() => {
+                              const nextDeg = (((hindiQueue[activeQueueIdx].rotateDeg + 90) %
+                                360) as 0 | 90 | 180 | 270);
+                              void updateActiveHindiTransform({ rotateDeg: nextDeg });
+                            }}
+                            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                              hindiQueue[activeQueueIdx].rotateDeg !== 0
+                                ? 'border-[#F97316] bg-[#FFF7ED] text-[#C2410C]'
+                                : 'border-[#E5E7EB] bg-white text-[#374151] hover:border-[#FDBA74]'
+                            }`}
+                          >
+                            <RotateCw className="h-3 w-3" aria-hidden="true" />
+                            <span>
+                              Rotate 90°
+                              {hindiQueue[activeQueueIdx].rotateDeg !== 0
+                                ? ` (${hindiQueue[activeQueueIdx].rotateDeg}°)`
+                                : ''}
+                            </span>
+                          </button>
 
-                        <button
-                          type="button"
-                          disabled={isTransformingImage}
-                          onClick={() =>
-                            void updateActiveHindiTransform({
-                              highContrast: !hindiQueue[activeQueueIdx].highContrast,
-                            })
-                          }
-                          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                            hindiQueue[activeQueueIdx].highContrast
-                              ? 'border-[#F97316] bg-[#FFF7ED] text-[#C2410C]'
-                              : 'border-[#E5E7EB] bg-white text-[#374151] hover:border-[#FDBA74]'
-                          }`}
-                        >
-                          <Contrast className="h-3 w-3" aria-hidden="true" />
-                          <span>{isHi ? 'B&W Ink Contrast' : 'B&W Ink Filter'}</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          disabled={isTransformingImage}
-                          onClick={() => {
-                            const curr = hindiQueue[activeQueueIdx].cropMarginPct;
-                            const next = curr === 0 ? 8 : curr === 8 ? 15 : 0;
-                            void updateActiveHindiTransform({ cropMarginPct: next });
-                          }}
-                          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                            hindiQueue[activeQueueIdx].cropMarginPct > 0
-                              ? 'border-[#F97316] bg-[#FFF7ED] text-[#C2410C]'
-                              : 'border-[#E5E7EB] bg-white text-[#374151] hover:border-[#FDBA74]'
-                          }`}
-                        >
-                          <Crop className="h-3 w-3" aria-hidden="true" />
-                          <span>
-                            {hindiQueue[activeQueueIdx].cropMarginPct > 0
-                              ? `Trimmed ${hindiQueue[activeQueueIdx].cropMarginPct}%`
-                              : isHi
-                              ? 'Crop Margins'
-                              : 'Trim Margins'}
-                          </span>
-                        </button>
-
-                        {(hindiQueue[activeQueueIdx].rotateDeg !== 0 ||
-                          hindiQueue[activeQueueIdx].highContrast ||
-                          hindiQueue[activeQueueIdx].cropMarginPct !== 0) && (
                           <button
                             type="button"
                             disabled={isTransformingImage}
                             onClick={() =>
                               void updateActiveHindiTransform({
-                                rotateDeg: 0,
-                                highContrast: false,
-                                cropMarginPct: 0,
+                                highContrast: !hindiQueue[activeQueueIdx].highContrast,
                               })
                             }
-                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-[#6B7280] hover:text-[#111827]"
+                            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                              hindiQueue[activeQueueIdx].highContrast
+                                ? 'border-[#F97316] bg-[#FFF7ED] text-[#C2410C]'
+                                : 'border-[#E5E7EB] bg-white text-[#374151] hover:border-[#FDBA74]'
+                            }`}
                           >
-                            <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                            <span>Reset</span>
+                            <Contrast className="h-3 w-3" aria-hidden="true" />
+                            <span>{isHi ? 'B&W Ink Contrast' : 'B&W Ink Filter'}</span>
                           </button>
-                        )}
 
-                        {isTransformingImage && (
-                          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#EA580C]" />
-                        )}
+                          <button
+                            type="button"
+                            disabled={isTransformingImage}
+                            onClick={() => {
+                              const curr = hindiQueue[activeQueueIdx].cropMarginPct;
+                              const next = curr === 0 ? 8 : curr === 8 ? 15 : 0;
+                              void updateActiveHindiTransform({ cropMarginPct: next });
+                            }}
+                            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                              hindiQueue[activeQueueIdx].cropMarginPct > 0
+                                ? 'border-[#F97316] bg-[#FFF7ED] text-[#C2410C]'
+                                : 'border-[#E5E7EB] bg-white text-[#374151] hover:border-[#FDBA74]'
+                            }`}
+                          >
+                            <Crop className="h-3 w-3" aria-hidden="true" />
+                            <span>
+                              {hindiQueue[activeQueueIdx].cropMarginPct > 0
+                                ? `Trimmed ${hindiQueue[activeQueueIdx].cropMarginPct}%`
+                                : isHi
+                                ? 'Crop Margins'
+                                : 'Trim Margins'}
+                            </span>
+                          </button>
+
+                          {(hindiQueue[activeQueueIdx].rotateDeg !== 0 ||
+                            hindiQueue[activeQueueIdx].highContrast ||
+                            hindiQueue[activeQueueIdx].cropMarginPct !== 0) && (
+                            <button
+                              type="button"
+                              disabled={isTransformingImage}
+                              onClick={() =>
+                                void updateActiveHindiTransform({
+                                  rotateDeg: 0,
+                                  highContrast: false,
+                                  cropMarginPct: 0,
+                                })
+                              }
+                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-[#6B7280] hover:text-[#111827]"
+                            >
+                              <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                              <span>Reset</span>
+                            </button>
+                          )}
+
+                          {isTransformingImage && (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#EA580C]" />
+                          )}
+                        </div>
                       </div>
+
+                      {hindiQueue[activeQueueIdx]?.current.previewUrl && (
+                        <div className="rounded-xl border border-[#FED7AA]/70 bg-[#FFF7ED]/35 p-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="text-[11px] font-bold text-[#111827]">
+                                {isHi
+                                  ? 'Pre-Scan Live Preview (Scan se pehle check karein)'
+                                  : 'Live Pre-Scan Preview'}
+                              </span>
+                              {preScanEffectNotice && (
+                                <span className="rounded-lg bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-semibold text-[#047857]">
+                                  {preScanEffectNotice}
+                                </span>
+                              )}
+                            </div>
+
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => setPreScanLightboxOpen(true)}
+                                className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111827] hover:border-[#FDBA74] hover:text-[#C2410C]"
+                              >
+                                <Maximize2 className="h-3 w-3 text-[#EA580C]" aria-hidden="true" />
+                                <span>{isHi ? 'Badi Screen' : 'Full View'}</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setShowPreScanPreview((v) => !v)}
+                                className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#4B5563] hover:text-[#111827]"
+                              >
+                                {showPreScanPreview ? (
+                                  <>
+                                    <EyeOff className="h-3 w-3" aria-hidden="true" />
+                                    <span>{isHi ? 'Chhupayein' : 'Hide'}</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Eye className="h-3 w-3 text-[#EA580C]" aria-hidden="true" />
+                                    <span>{isHi ? 'Preview Dekhein' : 'Open Preview'}</span>
+                                  </>
+                                )}
+                              </button>
+                            </div>
+                          </div>
+
+                          {showPreScanPreview && (
+                            <div
+                              onClick={() => setPreScanLightboxOpen(true)}
+                              role="button"
+                              tabIndex={0}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  setPreScanLightboxOpen(true);
+                                }
+                              }}
+                              aria-label={
+                                isHi
+                                  ? 'Updated photo preview ko bada karke dekhein'
+                                  : 'Click to inspect updated photo in full view'
+                              }
+                              className="mt-2.5 cursor-zoom-in overflow-hidden rounded-xl border border-[#E5E7EB] bg-white p-2 text-center shadow-2xs"
+                            >
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={hindiQueue[activeQueueIdx].current.previewUrl ?? ''}
+                                alt="Updated handwriting photo preview before OCR"
+                                referrerPolicy="no-referrer"
+                                className="mx-auto max-h-[300px] w-auto rounded-lg object-contain"
+                              />
+                              <p className="mt-1.5 text-[11px] text-[#6B7280]">
+                                {isHi
+                                  ? 'Bada karke dekhne ke liye photo par click karein'
+                                  : 'Click photo to open full-screen zoom check'}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -1750,7 +1991,15 @@ export function CreatorToolWorkspace({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-xs font-bold text-[#111827]">
-                      {isDe ? 'Erkannter Text' : isHi ? 'Nikala Gaya Hindi Text' : 'Extracted Output'}
+                      {isDe
+                        ? 'Erkannter Text'
+                        : isHi
+                        ? aiEditedText !== null
+                          ? 'Original Nikala Gaya Hindi Text'
+                          : 'Nikala Gaya Hindi Text'
+                        : aiEditedText !== null
+                        ? 'Original Extracted Text'
+                        : 'Extracted Output'}
                     </span>
                     {(tool.mode === 'handwriting-to-text' ||
                       tool.mode === 'hindi-handwriting-to-text') && (
@@ -1831,20 +2080,27 @@ export function CreatorToolWorkspace({
 
                         <button
                           type="button"
-                          onClick={handleToggleSpeech}
-                          className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                            isSpeaking
+                          disabled={ttsLoadingTarget !== null}
+                          onClick={() => void handleToggleSpeech('original')}
+                          className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-60 ${
+                            ttsPlayingTarget === 'original'
                               ? 'border-[#EA580C] bg-[#FFF7ED] text-[#C2410C]'
                               : 'border-[#E5E7EB] bg-white text-[#111827] hover:border-[#FDBA74] hover:bg-[#FFF7ED]'
                           }`}
                         >
-                          {isSpeaking ? (
+                          {ttsLoadingTarget === 'original' ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#EA580C]" aria-hidden="true" />
+                          ) : ttsPlayingTarget === 'original' ? (
                             <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
                           ) : (
                             <Volume2 className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
                           )}
                           <span>
-                            {isSpeaking
+                            {ttsLoadingTarget === 'original'
+                              ? isHi
+                                ? 'Voice Load Ho Rahi Hai...'
+                                : 'Loading Voice...'
+                              : ttsPlayingTarget === 'original'
                               ? isHi
                                 ? 'Rokein'
                                 : 'Stop Audio'
@@ -1890,7 +2146,7 @@ export function CreatorToolWorkspace({
 
                         <button
                           type="button"
-                          onClick={handleSavePdf}
+                          onClick={() => handleSavePdf(textOutput)}
                           className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#FDBA74] hover:bg-[#FFF7ED]"
                         >
                           <FileText className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
@@ -1955,6 +2211,12 @@ export function CreatorToolWorkspace({
                     </a>
                   </div>
                 </div>
+
+                {ttsError && (
+                  <p className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs font-medium text-amber-800" role="alert">
+                    {ttsError}
+                  </p>
+                )}
 
                 {tool.mode === 'image-to-code' &&
                 codeTab === 'preview' &&
@@ -2035,21 +2297,21 @@ export function CreatorToolWorkspace({
                         <Sparkles className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
                         <span>
                           {isHi
-                            ? 'AI Se Result Edit Ya Customize Karein'
-                            : 'AI Editing & Custom Changes on Extracted Result'}
+                            ? 'AI Se Result Edit Ya Customize Karein (Alag box me dikhega)'
+                            : 'AI Editing & Custom Changes (Shows in Separate Box Below)'}
                         </span>
                       </label>
-                      {previousTextOutput && (
+                      {previousAiEditedText && (
                         <button
                           type="button"
                           onClick={() => {
-                            setTextOutput(previousTextOutput);
-                            setPreviousTextOutput(null);
+                            setAiEditedText(previousAiEditedText);
+                            setPreviousAiEditedText(null);
                           }}
                           className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#4B5563] hover:text-[#111827]"
                         >
                           <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                          <span>{isHi ? 'Pichla Text Wapas Laayein' : 'Undo Last AI Edit'}</span>
+                          <span>{isHi ? 'Pichla AI Edit Wapas Laayein' : 'Undo Last AI Edit'}</span>
                         </button>
                       )}
                     </div>
@@ -2135,6 +2397,136 @@ export function CreatorToolWorkspace({
                     )}
                   </div>
                 )}
+
+                {/* Dedicated Separate Result Box for AI-Edited Output */}
+                {isHindiTool && aiEditedText !== null && (
+                  <div className="space-y-3 rounded-2xl border border-[#F97316]/45 bg-white p-4 shadow-[0_6px_22px_-12px_rgba(234,88,12,0.22)]">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#FFF7ED] px-2.5 py-1 text-xs font-bold text-[#C2410C]">
+                          <Wand2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>
+                            {isHi ? 'AI Se Badla Gaya Result' : 'AI Edited Result'}
+                          </span>
+                        </span>
+                        <span className="rounded-lg bg-[#F9FAFB] px-2 py-0.5 font-mono text-[11px] font-medium text-[#4B5563] tabular-nums">
+                          {aiEditedText.trim().split(/\s+/).filter(Boolean).length}{' '}
+                          {isHi ? 'Shabd' : 'words'}
+                        </span>
+                        {aiEditLabel && (
+                          <span className="max-w-[260px] truncate text-[11px] text-[#6B7280]">
+                            ({aiEditLabel})
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          disabled={ttsLoadingTarget !== null}
+                          onClick={() => void handleToggleSpeech('ai')}
+                          className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-60 ${
+                            ttsPlayingTarget === 'ai'
+                              ? 'border-[#EA580C] bg-[#FFF7ED] text-[#C2410C]'
+                              : 'border-[#E5E7EB] bg-white text-[#111827] hover:border-[#FDBA74] hover:bg-[#FFF7ED]'
+                          }`}
+                        >
+                          {ttsLoadingTarget === 'ai' ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#EA580C]" aria-hidden="true" />
+                          ) : ttsPlayingTarget === 'ai' ? (
+                            <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                          ) : (
+                            <Volume2 className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+                          )}
+                          <span>
+                            {ttsLoadingTarget === 'ai'
+                              ? isHi
+                                ? 'Voice Load...'
+                                : 'Loading...'
+                              : ttsPlayingTarget === 'ai'
+                              ? isHi
+                                ? 'Rokein'
+                                : 'Stop Audio'
+                              : isHi
+                              ? 'Sunein (AI)'
+                              : 'Listen (AI)'}
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={handleCopyAi}
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#FDBA74] hover:bg-[#FFF7ED]"
+                        >
+                          {aiCopied ? (
+                            <>
+                              <Check className="h-3.5 w-3.5 text-[#059669]" />
+                              <span>{isHi ? 'Copy Ho Gaya!' : 'Copied'}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3.5 w-3.5" />
+                              <span>{isHi ? 'AI Text Copy Karein' : 'Copy AI Text'}</span>
+                            </>
+                          )}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => handleSavePdf(aiEditedText)}
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#FDBA74] hover:bg-[#FFF7ED]"
+                        >
+                          <FileText className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+                          <span>Save .PDF</span>
+                        </button>
+
+                        <a
+                          href={`data:application/msword;charset=utf-8,${encodeURIComponent(
+                            `<!DOCTYPE html><html><head><meta charset="utf-8" /><style>body{font-family:"Noto Sans Devanagari","Mangal",Arial,sans-serif;font-size:14pt;line-height:1.7;white-space:pre-wrap;}</style></head><body>${aiEditedText
+                              .replace(/&/g, '&amp;')
+                              .replace(/</g, '&lt;')
+                              .replace(/>/g, '&gt;')}</body></html>`
+                          )}`}
+                          download="hindi-notes-ai-edited.doc"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-3 py-1.5 text-xs font-semibold text-[#C2410C] hover:bg-[#FFEDD5]"
+                        >
+                          <Download className="h-3.5 w-3.5" />
+                          <span>.DOC</span>
+                        </a>
+
+                        <a
+                          href={`data:text/plain;charset=utf-8,${encodeURIComponent(aiEditedText)}`}
+                          download="hindi-notes-ai-edited.txt"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#059669] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#047857]"
+                        >
+                          <Download className="h-3.5 w-3.5" />
+                          <span>.TXT</span>
+                        </a>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (ttsPlayingTarget === 'ai') stopSpeech();
+                            setAiEditedText(null);
+                            setPreviousAiEditedText(null);
+                            setAiEditLabel(null);
+                          }}
+                          aria-label={isHi ? 'AI result box band karein' : 'Close AI result box'}
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#E5E7EB] text-[#6B7280] hover:text-[#111827]"
+                        >
+                          <X className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <textarea
+                      rows={10}
+                      value={aiEditedText}
+                      onChange={(e) => setAiEditedText(e.target.value)}
+                      className="w-full rounded-xl border border-[#FED7AA] bg-[#FFFCFA] p-4 font-mono text-xs leading-relaxed text-[#111827] focus:border-[#F97316] focus:bg-white focus:outline-none sm:text-sm"
+                    />
+                  </div>
+                )}
               </div>
             )}
 
@@ -2146,7 +2538,9 @@ export function CreatorToolWorkspace({
                 onLoadItem={(item) => {
                   stopSpeech();
                   setTextOutput(item.text);
-                  setPreviousTextOutput(null);
+                  setAiEditedText(null);
+                  setPreviousAiEditedText(null);
+                  setAiEditLabel(null);
                 }}
                 onCombineAll={() => {
                   stopSpeech();
@@ -2157,7 +2551,9 @@ export function CreatorToolWorkspace({
                     )
                     .join('\n\n');
                   setTextOutput(combined);
-                  setPreviousTextOutput(null);
+                  setAiEditedText(null);
+                  setPreviousAiEditedText(null);
+                  setAiEditLabel(null);
                 }}
                 onDeleteItem={(id) =>
                   persistHistory(scanHistory.filter((item) => item.id !== id))
@@ -2167,6 +2563,78 @@ export function CreatorToolWorkspace({
             )}
           </div>
         )}
+
+        {/* Pre-Scan Lightbox Modal for inspecting rotated/filtered/cropped photo clearly */}
+        {isHindiTool &&
+          preScanLightboxOpen &&
+          hindiQueue[activeQueueIdx]?.current.previewUrl && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={isHi ? 'Updated Photo Preview' : 'Updated Photo Inspection'}
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+            >
+              <div className="relative flex max-h-[92vh] w-full max-w-4xl flex-col rounded-2xl bg-white p-4 shadow-2xl">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3">
+                  <div>
+                    <p className="text-sm font-bold text-[#111827]">
+                      {isHi
+                        ? 'Pre-Scan Updated Photo Check'
+                        : 'Pre-Scan Updated Photo Check'}
+                    </p>
+                    <p className="text-xs text-[#6B7280]">
+                      {hindiQueue[activeQueueIdx]?.originalFile.name}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={isTransformingImage}
+                      onClick={() => {
+                        const nextDeg = (((hindiQueue[activeQueueIdx].rotateDeg + 90) %
+                          360) as 0 | 90 | 180 | 270);
+                        void updateActiveHindiTransform({ rotateDeg: nextDeg });
+                      }}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#FDBA74]"
+                    >
+                      <RotateCw className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+                      <span>Rotate 90°</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isTransformingImage}
+                      onClick={() =>
+                        void updateActiveHindiTransform({
+                          highContrast: !hindiQueue[activeQueueIdx].highContrast,
+                        })
+                      }
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#FDBA74]"
+                    >
+                      <Contrast className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+                      <span>B&amp;W Ink</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPreScanLightboxOpen(false)}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#E5E7EB] text-[#4B5563] hover:bg-[#F9FAFB] hover:text-[#111827]"
+                      aria-label="Close preview"
+                    >
+                      <X className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+                <div className="mt-3 flex-1 overflow-auto rounded-xl bg-[#F9FAFB] p-3 text-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={hindiQueue[activeQueueIdx].current.previewUrl ?? ''}
+                    alt="Full view updated handwriting photo before scan"
+                    referrerPolicy="no-referrer"
+                    className="mx-auto max-h-[72vh] w-auto rounded-lg object-contain"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
 
         {/* Sliding Hindi User Comments + 24h Feature Request Strip right below the tool */}
         {isHindiTool && (

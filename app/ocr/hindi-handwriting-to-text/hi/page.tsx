@@ -63,7 +63,7 @@ const HINDI_CONVERSATIONAL_FAQS = [
     question:
       'Kya is tool par koi hidden charge ya daily limit hai? Aur kya mere notes server par save hote hain?',
     answer:
-      'Yeh 100% free hai forever. Koi subscription, login ya watermark nahi hai. Aap jitne chahein registers aur pages scan kar sakte hain. Saath hi aapke documents ya photos kahin bhi permanently store nahi kiye jaate.',
+      'Yeh 100% free hai. Koi subscription, login ya watermark nahi hai. Aap jitne chahein registers aur pages scan kar sakte hain. Saath hi aapke documents ya photos kahin bhi permanently store nahi kiye jaate.',
   },
 ];
 

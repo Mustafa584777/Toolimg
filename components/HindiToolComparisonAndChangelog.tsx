@@ -11,7 +11,7 @@ interface CompetitorRow {
 const COMPARISON_ROWS_EN: CompetitorRow[] = [
   {
     feature: '100% Free Unlimited Use (No Login / Credits)',
-    toolimg: 'Unlimited Forever · Zero Signup',
+    toolimg: 'Unlimited · Zero Signup',
     fastOcrAndToolghar: 'Daily Limits / Account Needed for PDF',
     globalPaidTools: '2–5 Free Trials Then Paid Plans',
   },
@@ -62,7 +62,7 @@ const COMPARISON_ROWS_EN: CompetitorRow[] = [
 const COMPARISON_ROWS_HI: CompetitorRow[] = [
   {
     feature: '100% Free Unlimited Use (No Login / Signup)',
-    toolimg: 'Unlimited Forever · Zero Login',
+    toolimg: 'Unlimited · Zero Login',
     fastOcrAndToolghar: 'Daily Credit Limit / PDF Me Login',
     globalPaidTools: 'Sirf 2–5 Free Scans, Fir Paid Plan',
   },

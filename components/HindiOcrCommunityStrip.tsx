@@ -60,7 +60,7 @@ const HINDI_USER_REVIEWS: HindiUserReview[] = [
     cityAndRole: 'भोपाल · Content Writer',
     comment:
       'न कोई लॉगिन, न कोई डेली लिमिट! मोबाइल से डायरी के पन्नों की फोटो खींचकर तुरंत कॉपी कर लेती हूँ और .DOC डाउनलोड भी 100% फ्री है।',
-    tag: '100% Free Forever',
+    tag: '100% Free',
   },
 ];
 
