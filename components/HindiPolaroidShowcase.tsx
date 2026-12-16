@@ -46,11 +46,11 @@ export function HindiPolaroidShowcase({ isHi }: { isHi: boolean }) {
         </p>
       </div>
 
-      {/* Floating Overlapping Polaroid-Style Image Cards */}
-      <div className="relative mx-auto mt-9 max-w-3xl sm:h-[370px]">
+      {/* Floating Overlapping Polaroid-Style Image Cards (1 Row on Mobile & Desktop) */}
+      <div className="relative mx-auto mt-9 flex max-w-3xl flex-row items-center justify-center -space-x-5 py-2 sm:block sm:h-[370px] sm:py-0">
         {/* Left tilted Polaroid card */}
-        <figure className="group relative mx-auto w-full max-w-[390px] -rotate-2 rounded-[26px] border-[10px] border-white bg-white shadow-[0_22px_55px_-15px_rgba(17,24,39,0.16)] transition-transform duration-300 hover:-translate-y-1 hover:rotate-0 sm:absolute sm:top-0 sm:left-4 sm:w-[58%] sm:-rotate-3">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[18px] bg-[#FFF7ED]">
+        <figure className="group relative w-[52%] max-w-[390px] shrink-0 -rotate-3 translate-y-2 rounded-[16px] border-[5px] border-white bg-white shadow-[0_18px_40px_-12px_rgba(17,24,39,0.18)] transition-transform duration-300 hover:z-20 hover:-translate-y-1 hover:rotate-0 sm:absolute sm:top-0 sm:left-4 sm:w-[58%] sm:translate-y-0 sm:rounded-[26px] sm:border-[10px] sm:shadow-[0_22px_55px_-15px_rgba(17,24,39,0.16)]">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-[#FFF7ED] sm:rounded-[18px]">
             <Image
               src="/assets/images/polaroid_hindi_notebook_1797396535462.jpg"
               alt={
@@ -63,17 +63,17 @@ export function HindiPolaroidShowcase({ isHi }: { isHi: boolean }) {
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
-            <figcaption className="absolute inset-x-3 bottom-3 rounded-xl bg-white/95 px-4 py-2.5 shadow-sm backdrop-blur-xs">
-              <span className="block text-xs font-bold tracking-tight text-[#111827] sm:text-sm">
-                {isHi ? 'Handwritten Devanagari Notes' : 'Handwritten Devanagari Notes'}
+            <figcaption className="absolute inset-x-1.5 bottom-1.5 rounded-lg bg-white/95 px-2 py-1 shadow-sm backdrop-blur-xs sm:inset-x-3 sm:bottom-3 sm:rounded-xl sm:px-4 sm:py-2.5">
+              <span className="block truncate text-[10px] font-bold tracking-tight text-[#111827] sm:text-sm">
+                Handwritten Devanagari Notes
               </span>
             </figcaption>
           </div>
         </figure>
 
         {/* Right overlapping tilted Polaroid card */}
-        <figure className="group relative z-10 mx-auto -mt-5 w-full max-w-[360px] rotate-2 rounded-[26px] border-[10px] border-white bg-white shadow-[0_26px_60px_-15px_rgba(234,88,12,0.2)] transition-transform duration-300 hover:-translate-y-1.5 hover:rotate-0 sm:absolute sm:right-4 sm:bottom-0 sm:mt-0 sm:w-[52%] sm:rotate-3">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[18px] bg-[#FFF7ED]">
+        <figure className="group relative z-10 w-[52%] max-w-[360px] shrink-0 rotate-3 -translate-y-2 rounded-[16px] border-[5px] border-white bg-white shadow-[0_22px_45px_-12px_rgba(234,88,12,0.22)] transition-transform duration-300 hover:z-20 hover:-translate-y-1.5 hover:rotate-0 sm:absolute sm:right-4 sm:bottom-0 sm:w-[52%] sm:translate-y-0 sm:rounded-[26px] sm:border-[10px] sm:shadow-[0_26px_60px_-15px_rgba(234,88,12,0.2)]">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-[#FFF7ED] sm:rounded-[18px]">
             <Image
               src="/assets/images/polaroid_smart_scan_1797396536234.jpg"
               alt={
@@ -86,9 +86,9 @@ export function HindiPolaroidShowcase({ isHi }: { isHi: boolean }) {
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
-            <figcaption className="absolute inset-x-3 bottom-3 rounded-xl bg-white/95 px-4 py-2.5 shadow-sm backdrop-blur-xs">
-              <span className="block text-xs font-bold tracking-tight text-[#111827] sm:text-sm">
-                {isHi ? 'Instant AI Scan & Word Export' : 'Instant AI Scan & Word Export'}
+            <figcaption className="absolute inset-x-1.5 bottom-1.5 rounded-lg bg-white/95 px-2 py-1 shadow-sm backdrop-blur-xs sm:inset-x-3 sm:bottom-3 sm:rounded-xl sm:px-4 sm:py-2.5">
+              <span className="block truncate text-[10px] font-bold tracking-tight text-[#111827] sm:text-sm">
+                Instant AI Scan &amp; Word Export
               </span>
             </figcaption>
           </div>

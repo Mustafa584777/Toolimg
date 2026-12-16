@@ -28,16 +28,16 @@ export function WhatIsToolImgSection() {
   return (
     <section
       aria-labelledby="what-is-tool-img-heading"
-      className="border-t border-[#F3F4F6] bg-white py-14 sm:py-16"
+      className="overflow-x-hidden border-t border-[#F3F4F6] bg-white py-12 sm:py-16"
     >
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        {/* Top Visual Showcase: Floating Overlapping Polaroid Cards for Core Image Tools */}
-        <div className="mx-auto flex max-w-4xl flex-col items-center justify-center gap-6 sm:flex-row sm:gap-0 sm:-space-x-6">
+      <div className="mx-auto max-w-5xl px-3 sm:px-6">
+        {/* Top Visual Showcase: Floating Overlapping Polaroid Cards in 1 Row on Mobile & Desktop */}
+        <div className="mx-auto flex max-w-4xl flex-row items-center justify-center -space-x-4 pt-3 pb-2 sm:-space-x-6 sm:pt-2 sm:pb-0">
           <Link
             href="/compress"
-            className="group relative block w-full max-w-[300px] -rotate-2 rounded-[22px] border-[8px] border-white bg-white shadow-[0_20px_50px_-14px_rgba(17,24,39,0.14)] transition-all duration-300 hover:z-20 hover:-translate-y-2 hover:rotate-0 sm:w-[34%] sm:-rotate-3 sm:translate-y-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+            className="group relative block w-[35%] max-w-[300px] shrink-0 -rotate-3 translate-y-1.5 rounded-[14px] border-[4px] border-white bg-white shadow-[0_14px_34px_-10px_rgba(17,24,39,0.16)] transition-all duration-300 hover:z-20 hover:-translate-y-2 hover:rotate-0 sm:w-[34%] sm:translate-y-2 sm:rounded-[22px] sm:border-[8px] sm:shadow-[0_20px_50px_-14px_rgba(17,24,39,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-[#F9FAFB]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-[#F9FAFB] sm:rounded-[14px]">
               <Image
                 src="/assets/images/polaroid_compress_convert_1797398202216.jpg"
                 alt={
@@ -51,21 +51,21 @@ export function WhatIsToolImgSection() {
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
-            <div className="px-2 pt-2.5 pb-1">
-              <span className="block text-xs font-bold tracking-tight text-[#111827] sm:text-sm">
-                {isHi ? 'Exact KB Compress & Convert' : 'Compress & Convert'}
+            <div className="px-1 pt-1.5 pb-0.5 sm:px-2 sm:pt-2.5 sm:pb-1">
+              <span className="block truncate text-[10px] font-bold tracking-tight text-[#111827] sm:text-sm">
+                {isHi ? 'Compress & Convert' : 'Compress & Convert'}
               </span>
-              <span className="mt-0.5 block text-[11px] text-[#6B7280]">
-                20KB–200KB · HEIC · SVG · WebP
+              <span className="mt-0.5 block truncate text-[8.5px] text-[#6B7280] sm:text-[11px]">
+                20KB–200KB · HEIC · SVG
               </span>
             </div>
           </Link>
 
           <Link
             href="/social-resize"
-            className="group relative z-10 block w-full max-w-[310px] rotate-2 rounded-[22px] border-[8px] border-white bg-white shadow-[0_24px_55px_-14px_rgba(234,88,12,0.18)] transition-all duration-300 hover:z-20 hover:-translate-y-2 hover:rotate-0 sm:w-[36%] sm:-translate-y-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+            className="group relative z-10 block w-[38%] max-w-[310px] shrink-0 rotate-2 -translate-y-2 rounded-[14px] border-[4px] border-white bg-white shadow-[0_18px_40px_-10px_rgba(234,88,12,0.22)] transition-all duration-300 hover:z-20 hover:-translate-y-2 hover:rotate-0 sm:w-[36%] sm:-translate-y-3 sm:rounded-[22px] sm:border-[8px] sm:shadow-[0_24px_55px_-14px_rgba(234,88,12,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-[#F9FAFB]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-[#F9FAFB] sm:rounded-[14px]">
               <Image
                 src="/assets/images/polaroid_resize_grid_1797398202934.jpg"
                 alt={
@@ -79,21 +79,21 @@ export function WhatIsToolImgSection() {
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
-            <div className="px-2 pt-2.5 pb-1">
-              <span className="block text-xs font-bold tracking-tight text-[#111827] sm:text-sm">
-                {isHi ? 'Passport Crop & 3×3 Grids' : 'Passport Crop & 3×3 Grids'}
+            <div className="px-1 pt-1.5 pb-0.5 sm:px-2 sm:pt-2.5 sm:pb-1">
+              <span className="block truncate text-[10px] font-bold tracking-tight text-[#111827] sm:text-sm">
+                {isHi ? 'Passport & 3×3 Grids' : 'Passport Crop & 3×3 Grids'}
               </span>
-              <span className="mt-0.5 block text-[11px] text-[#6B7280]">
-                {isHi ? 'Visa sizes · Circle crop · Instagram' : 'Visa specs · Circle crop · Instagram'}
+              <span className="mt-0.5 block truncate text-[8.5px] text-[#6B7280] sm:text-[11px]">
+                {isHi ? 'Visa sizes · Circle crop' : 'Visa specs · Circle crop · IG'}
               </span>
             </div>
           </Link>
 
           <Link
             href="/ocr"
-            className="group relative block w-full max-w-[300px] -rotate-1 rounded-[22px] border-[8px] border-white bg-white shadow-[0_20px_50px_-14px_rgba(17,24,39,0.14)] transition-all duration-300 hover:z-20 hover:-translate-y-2 hover:rotate-0 sm:w-[34%] sm:rotate-[-2.5deg] sm:translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+            className="group relative block w-[35%] max-w-[300px] shrink-0 -rotate-2 translate-y-1 rounded-[14px] border-[4px] border-white bg-white shadow-[0_14px_34px_-10px_rgba(17,24,39,0.16)] transition-all duration-300 hover:z-20 hover:-translate-y-2 hover:rotate-0 sm:w-[34%] sm:rotate-[-2.5deg] sm:translate-y-1.5 sm:rounded-[22px] sm:border-[8px] sm:shadow-[0_20px_50px_-14px_rgba(17,24,39,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-[#F9FAFB]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-[#F9FAFB] sm:rounded-[14px]">
               <Image
                 src="/assets/images/polaroid_ocr_privacy_1797398203252.jpg"
                 alt={
@@ -107,12 +107,12 @@ export function WhatIsToolImgSection() {
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
-            <div className="px-2 pt-2.5 pb-1">
-              <span className="block text-xs font-bold tracking-tight text-[#111827] sm:text-sm">
-                {isHi ? 'Handwriting OCR & Privacy' : 'Handwriting OCR & Privacy'}
+            <div className="px-1 pt-1.5 pb-0.5 sm:px-2 sm:pt-2.5 sm:pb-1">
+              <span className="block truncate text-[10px] font-bold tracking-tight text-[#111827] sm:text-sm">
+                {isHi ? 'OCR & EXIF Privacy' : 'Handwriting OCR & Privacy'}
               </span>
-              <span className="mt-0.5 block text-[11px] text-[#6B7280]">
-                {isHi ? 'Hindi/English OCR · EXIF · Base64' : 'Hindi/English OCR · EXIF scrub · Base64'}
+              <span className="mt-0.5 block truncate text-[8.5px] text-[#6B7280] sm:text-[11px]">
+                {isHi ? 'Hindi OCR · EXIF · Base64' : 'Hindi/English OCR · EXIF scrub'}
               </span>
             </div>
           </Link>

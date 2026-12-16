@@ -14,60 +14,60 @@ import { HindiPolaroidShowcase } from '@/components/HindiPolaroidShowcase';
 
 interface HindiUserReview {
   name: string;
-  cityAndRole: string;
+  city: string;
   rating: number;
   comment: string;
-  tag: string;
+  widthClass: string;
 }
 
 const HINDI_USER_REVIEWS: HindiUserReview[] = [
   {
-    name: 'रोहित वर्मा',
-    cityAndRole: 'प्रयागराज · UPSC तैयारी',
+    name: 'Rohit Verma',
+    city: 'Prayagraj',
     rating: 5,
+    widthClass: 'w-[270px] sm:w-[300px]',
     comment:
-      'सुबह से 15 पेज के हिस्ट्री नोट्स टाइप करने की कोशिश कर रहा था, फिर यह पेज मिला। थोड़ी टेढ़ी राइटिंग में भी लगभग पूरा सही निकला, बस दो-तीन जगह मात्रा ठीक करनी पड़ी।',
-    tag: 'History Notes',
+      'Yrr subah se 15 page ke history notes type karne baitha tha, fir dost ne ye bheja. Tedi handwriting bhi almost saari sahi nikal di, bas 2-3 matra khud theek krni padi. Kaafi time bach gya.',
   },
   {
-    name: 'प्रिया शर्मा',
-    cityAndRole: 'जयपुर · B.Ed स्टूडेंट',
+    name: 'Priya Sharma',
+    city: 'Jaipur',
     rating: 5,
+    widthClass: 'w-[255px] sm:w-[285px]',
     comment:
-      'मेरी हैंडराइटिंग काफी घसीट वाली है और बीच-बीच में English के शब्द भी रहते हैं। मुझे लगा नहीं था कि ठीक से पढ़ पाएगा, लेकिन काफी साफ टेक्स्ट निकाल दिया।',
-    tag: 'Mixed Notes',
+      'Meri writing itni kharab h ki khud bhi padhne me confuse ho jati hu lol, aur beech me English words bhi likhe hote h. Laga nhi tha chalega par result kaafi clean nikla.',
   },
   {
-    name: 'अंकित तिवारी',
-    cityAndRole: 'पटना · SSC Aspirant',
+    name: 'Ankit Tiwari',
+    city: 'Patna',
     rating: 4,
+    widthClass: 'w-[260px] sm:w-[290px]',
     comment:
-      'दोस्त ने लिंक भेजा था। अच्छी बात यह लगी कि बिना लॉगिन किए सीधे कॉपी करने को मिल गया और Kruti Dev वाला झंझट भी नहीं है, फोन में Word फाइल आराम से खुल गई।',
-    tag: 'Word Export',
+      'Sabse sahi baat ye lagi ki koi login signup ka natak nhi hai. Seedhe photo dalo aur Word file phone me khul jati h bina Kruti Dev wale jhanjhat ke.',
   },
   {
-    name: 'नेहा गुप्ता',
-    cityAndRole: 'लखनऊ · स्कूल टीचर',
+    name: 'Neha Gupta',
+    city: 'Lucknow',
     rating: 5,
+    widthClass: 'w-[275px] sm:w-[305px]',
     comment:
-      'क्लास के पुराने टेस्ट पेपर और कॉपी के नोट्स की फोटो खींचकर डाली थी। B&W फिल्टर ऑन करने के बाद हल्की धुंधली फोटो से भी पूरा मैटर साफ पकड़ लिया।',
-    tag: 'Exam Papers',
+      'Class test ke old papers scan kiye the. Pehle light blur aa rhi thi toh B&W filter lagaya aur rotate krke check kiya — ekdum saaf text nikal aaya.',
   },
   {
-    name: 'सौरभ मिश्रा',
-    cityAndRole: 'इंदौर · LLB फाइनल ईयर',
+    name: 'Saurabh Mishra',
+    city: 'Indore',
     rating: 5,
+    widthClass: 'w-[245px] sm:w-[275px]',
     comment:
-      'सीनियर से मिले हाथ से लिखे केस नोट्स को English में समझना था। ट्रांसलेट वाले ऑप्शन से काम एक बार में हो गया, बार-बार दूसरे ऐप पर कॉपी-पेस्ट नहीं करना पड़ा।',
-    tag: 'Hindi → English',
+      'bhai mast kaam krta hai.. senior ke handwritten case notes ko direct Hindi + English translate mode me daala aur kaam ek baar me ho gya',
   },
   {
-    name: 'पूजा पटेल',
-    cityAndRole: 'भोपाल · डायरी लेखन',
+    name: 'Pooja Patel',
+    city: 'Bhopal',
     rating: 4,
+    widthClass: 'w-[265px] sm:w-[295px]',
     comment:
-      'अपनी पुरानी डायरी की कविताएं फोन में सेव कर रही थी। बोलकर सुनाने वाला ऑडियो ऑप्शन भी काम आया, सुनते-सुनते हल्की गलतियां आसानी से पकड़ में आ जाती हैं।',
-    tag: 'Diary Pages',
+      'Apni purani diary ki kavita save kar rhi thi. Audio sunne wala option kaam aaya, sunte sunte jahan galti hoti h turant edit ho jata hai.',
   },
 ];
 
@@ -424,48 +424,34 @@ export function HindiOcrCommunityStrip({
         </div>
 
         <div className="hindi-marquee-wrapper relative overflow-hidden py-2">
-          <div className="hindi-marquee-track gap-8 px-2">
+          <div className="hindi-marquee-track gap-9 px-2">
             {duplicatedReviews.map((review, index) => (
               <div
                 key={`${review.name}-${index}`}
-                className="flex w-[285px] shrink-0 flex-col justify-between py-2 sm:w-[310px]"
+                className={`flex ${review.widthClass} shrink-0 flex-col justify-between py-2`}
               >
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-[#6B7280]">
-                    <div className="flex items-center gap-0.5 text-[#F97316]">
-                      {Array.from({ length: 5 }).map((_, starIdx) => (
-                        <Star
-                          key={starIdx}
-                          className={`h-3.5 w-3.5 ${
-                            starIdx < review.rating
-                              ? 'fill-current'
-                              : 'text-[#D1D5DB]'
-                          }`}
-                          aria-hidden="true"
-                        />
-                      ))}
-                    </div>
-                    <span aria-hidden="true">&middot;</span>
-                    <span className="text-[11px] font-medium text-[#6B7280]">
-                      {review.tag}
-                    </span>
+                  <div className="flex items-center gap-0.5 text-[#F97316]">
+                    {Array.from({ length: 5 }).map((_, starIdx) => (
+                      <Star
+                        key={starIdx}
+                        className={`h-3.5 w-3.5 ${
+                          starIdx < review.rating
+                            ? 'fill-current'
+                            : 'text-[#D1D5DB]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    ))}
                   </div>
-                  <p
-                    lang="hi"
-                    className="mt-2.5 text-xs leading-relaxed text-[#374151]"
-                  >
-                    &ldquo;{review.comment}&rdquo;
+                  <p className="mt-2 text-xs leading-relaxed text-[#374151]">
+                    {review.comment}
                   </p>
                 </div>
 
-                <div className="mt-3 pt-1">
-                  <p lang="hi" className="text-xs font-bold text-[#111827]">
-                    {review.name}
-                  </p>
-                  <p className="text-[11px] text-[#6B7280]">
-                    {review.cityAndRole}
-                  </p>
-                </div>
+                <p className="mt-2.5 text-[11px] font-semibold text-[#6B7280]">
+                  <span className="text-[#111827]">{review.name}</span>, {review.city}
+                </p>
               </div>
             ))}
           </div>
