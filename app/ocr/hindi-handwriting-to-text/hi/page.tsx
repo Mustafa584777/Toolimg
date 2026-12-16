@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -213,37 +214,51 @@ export default function HindiHandwritingToTextHindiVersionPage() {
 
       <article lang="hi" className="border-t border-[#F3F4F6] bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-5xl space-y-14 px-4 sm:px-6">
-          {/* Section 1: Conversational Intro */}
-          <section className="space-y-4">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
-              Coaching Registers Se Digital Text Tak:{' '}
-              <span className="text-orange-gradient">Hindi Handwriting to Text</span>
-            </h2>
-            <p className="text-sm leading-relaxed text-[#4B5563] sm:text-base">
-              Kya aap bhi exam revision ya notes sharing ke liye ghanton baith kar copy-pen se likhe
-              pages ko manually type karte hain? Ab typing me apna keemti waqt kharab karne ki bilkul
-              zaroorat nahi hai! Is free{' '}
-              <strong className="font-semibold text-[#111827]">
-                hindi handwriting ocr
-              </strong>{' '}
-              tool ki madad se aap kisi bhi Devanagari page ki photo se aasaani se{' '}
-              <strong className="font-semibold text-[#111827]">
-                Convert handwritten notes to editable text
-              </strong>{' '}
-              kar sakte hain.
-            </p>
-            <p className="text-sm leading-relaxed text-[#4B5563] sm:text-base">
-              English alphabets ke mukable Devanagari script ka structure kaafi alag hota hai — upar
-              shirorekha judi hoti hai, matraayein dayein-bayein aur upar-niche bikhri hoti hain, aur
-              fast writing me aadhe akshar mil jaate hain. Hamara specialized scanner in Devanagari
-              rules ko acche se samajhta hai taaki aapko mile ekdum clean{' '}
-              <strong className="font-semibold text-[#111827]">
-                handwriting to text hindi
-              </strong>{' '}
-              output bina kisi font error ke.
-            </p>
+          {/* Section 1: Conversational Intro + Clean White Devanagari Illustration */}
+          <section className="space-y-6">
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              <div className="space-y-4 lg:col-span-7">
+                <h2 className="font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
+                  Coaching Registers Se Digital Text Tak:{' '}
+                  <span className="text-orange-gradient">Hindi Handwriting to Text</span>
+                </h2>
+                <p className="text-sm leading-relaxed text-[#4B5563] sm:text-base">
+                  Kya aap bhi exam revision ya notes sharing ke liye ghanton baith kar copy-pen se likhe
+                  pages ko manually type karte hain? Ab typing me apna keemti waqt kharab karne ki bilkul
+                  zaroorat nahi hai! Is free{' '}
+                  <strong className="font-semibold text-[#111827]">
+                    hindi handwriting ocr
+                  </strong>{' '}
+                  tool ki madad se aap kisi bhi Devanagari page ki photo se aasaani se{' '}
+                  <strong className="font-semibold text-[#111827]">
+                    Convert handwritten notes to editable text
+                  </strong>{' '}
+                  kar sakte hain.
+                </p>
+                <p className="text-sm leading-relaxed text-[#4B5563] sm:text-base">
+                  English alphabets ke mukable Devanagari script ka structure kaafi alag hota hai — upar
+                  shirorekha judi hoti hai, matraayein dayein-bayein aur upar-niche bikhri hoti hain, aur
+                  fast writing me aadhe akshar mil jaate hain. Hamara specialized scanner in Devanagari
+                  rules ko acche se samajhta hai taaki aapko mile ekdum clean{' '}
+                  <strong className="font-semibold text-[#111827]">
+                    handwriting to text hindi
+                  </strong>{' '}
+                  output bina kisi font error ke.
+                </p>
+              </div>
+              <div className="overflow-hidden rounded-2xl border border-[#F3F4F6] bg-white p-3 lg:col-span-5">
+                <Image
+                  src="/assets/images/illus_devanagari_script_1797396536007.jpg"
+                  alt="Pen nib aur magnifying glass scanning ink curves ki clean illustration"
+                  width={800}
+                  height={600}
+                  referrerPolicy="no-referrer"
+                  className="h-auto w-full rounded-xl bg-white object-contain"
+                />
+              </div>
+            </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {DEVANAGARI_ELEMENTS_HI.map((item) => (
                 <div
                   key={item.element}
@@ -261,7 +276,7 @@ export default function HindiHandwritingToTextHindiVersionPage() {
             </div>
           </section>
 
-          {/* Section 2: 3-Step Practical Workflow */}
+          {/* Section 2: 3-Step Practical Workflow + Clean White Student Workflow Illustration */}
           <section>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -279,26 +294,39 @@ export default function HindiHandwritingToTextHindiVersionPage() {
               </span>
             </div>
 
-            <ol className="mt-6 space-y-4">
-              {STUDY_WORKFLOW_STEPS_HI.map((item) => (
-                <li
-                  key={item.step}
-                  className="card-orange-sheen flex flex-col gap-3 rounded-2xl border border-[#E5E7EB] p-5 sm:flex-row sm:items-start sm:gap-5"
-                >
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF7ED] font-mono text-xs font-bold text-[#EA580C]">
-                    {item.step}
-                  </span>
-                  <div>
-                    <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-[#111827]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[#6B7280]">
-                      {item.body}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <div className="mt-6 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              <div className="overflow-hidden rounded-2xl border border-[#F3F4F6] bg-white p-3 lg:col-span-5">
+                <Image
+                  src="/assets/images/illus_student_workflow_1797396536863.jpg"
+                  alt="Students smartphone aur laptop se handwritten notebook scan karte hue illustration"
+                  width={960}
+                  height={540}
+                  referrerPolicy="no-referrer"
+                  className="h-auto w-full rounded-xl bg-white object-contain"
+                />
+              </div>
+
+              <ol className="space-y-4 lg:col-span-7">
+                {STUDY_WORKFLOW_STEPS_HI.map((item) => (
+                  <li
+                    key={item.step}
+                    className="card-orange-sheen flex flex-col gap-3 rounded-2xl border border-[#E5E7EB] p-5 sm:flex-row sm:items-start sm:gap-5"
+                  >
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF7ED] font-mono text-xs font-bold text-[#EA580C]">
+                      {item.step}
+                    </span>
+                    <div>
+                      <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-[#111827]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-sm leading-relaxed text-[#6B7280]">
+                        {item.body}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </section>
 
           {/* Section 3: Devanagari Output Mode Comparison Table */}
@@ -392,41 +420,54 @@ export default function HindiHandwritingToTextHindiVersionPage() {
             </div>
           </section>
 
-          {/* Section 5: Word .DOC Export vs Legacy Font Trouble */}
-          <section className="grid grid-cols-1 gap-6 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFA] p-6 sm:grid-cols-2 sm:p-8">
-            <div>
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#EA580C] shadow-2xs">
-                <FileCheck2 className="h-5 w-5" aria-hidden="true" />
+          {/* Section 5: Word .DOC Export vs Legacy Font Trouble + Export Infographic */}
+          <section className="grid grid-cols-1 items-center gap-6 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFA] p-6 lg:grid-cols-12 sm:p-8">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
+              <div>
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#EA580C] shadow-2xs">
+                  <FileCheck2 className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h2 className="mt-4 font-[family-name:var(--font-display)] text-xl font-bold text-[#111827]">
+                  Direct Word .DOC Export — No Font Hassle
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">
+                  Purane tools me typing Kruti Dev me hoti thi jise doosron ko bhejne par font mangna
+                  padta tha. Hamara tool universal Unicode text banata hai aur ready-made{' '}
+                  <strong className="font-medium text-[#111827]">
+                    handwriting to word converter online
+                  </strong>{' '}
+                  ki tarah .DOC file deta hai jise aap seedhe Microsoft Word ya Google Docs me khol kar
+                  edit kar sakte hain.
+                </p>
               </div>
-              <h2 className="mt-4 font-[family-name:var(--font-display)] text-xl font-bold text-[#111827]">
-                Direct Word .DOC Export — No Font Hassle
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">
-                Purane tools me typing Kruti Dev me hoti thi jise doosron ko bhejne par font mangna
-                padta tha. Hamara tool universal Unicode text banata hai aur ready-made{' '}
-                <strong className="font-medium text-[#111827]">
-                  handwriting to word converter online
-                </strong>{' '}
-                ki tarah .DOC file deta hai jise aap seedhe Microsoft Word ya Google Docs me khol kar
-                edit kar sakte hain.
-              </p>
+
+              <div>
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#EA580C] shadow-2xs">
+                  <Languages className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h2 className="mt-4 font-[family-name:var(--font-display)] text-xl font-bold text-[#111827]">
+                  Hindi Se English Translation Bhi Saath Me
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">
+                  Agar aapko kisi Devanagari page ka meaning English me samajhna hai toh alag se Google
+                  Translate par copy-paste karne ki zaroorat nahi hai. Direct mode badal kar aap{' '}
+                  <strong className="font-medium text-[#111827]">
+                    translate writing to text
+                  </strong>{' '}
+                  kar sakte hain aur side-by-side dono languages ka access pa sakte hain.
+                </p>
+              </div>
             </div>
 
-            <div>
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#EA580C] shadow-2xs">
-                <Languages className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h2 className="mt-4 font-[family-name:var(--font-display)] text-xl font-bold text-[#111827]">
-                Hindi Se English Translation Bhi Saath Me
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">
-                Agar aapko kisi Devanagari page ka meaning English me samajhna hai toh alag se Google
-                Translate par copy-paste karne ki zaroorat nahi hai. Direct mode badal kar aap{' '}
-                <strong className="font-medium text-[#111827]">
-                  translate writing to text
-                </strong>{' '}
-                kar sakte hain aur side-by-side dono languages ka access pa sakte hain.
-              </p>
+            <div className="overflow-hidden rounded-2xl border border-[#F3F4F6] bg-white p-3 lg:col-span-5">
+              <Image
+                src="/assets/images/illus_export_share_1797396536750.jpg"
+                alt="Document pages, audio waves aur folder sharing ki clean white illustration"
+                width={800}
+                height={600}
+                referrerPolicy="no-referrer"
+                className="h-auto w-full rounded-xl bg-white object-contain"
+              />
             </div>
           </section>
 

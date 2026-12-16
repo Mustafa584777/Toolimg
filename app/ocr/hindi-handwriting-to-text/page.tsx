@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
@@ -182,29 +183,43 @@ export default function HindiHandwritingToTextOcrPage() {
 
       <article className="border-t border-[#F3F4F6] bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-5xl space-y-14 px-4 sm:px-6">
-          {/* Section 1: Devanagari Script Mechanics */}
-          <section className="space-y-4">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
-              Built for{' '}
-              <span className="text-orange-gradient">Devanagari Script Mechanics</span>{' '}
-              &amp; Hindi Handwriting OCR
-            </h2>
-            <p className="text-sm leading-relaxed text-[#4B5563] sm:text-base">
-              Digitizing Devanagari penmanship is completely different from scanning Latin
-              alphabets. Words hang from a continuous top shirorekha bar, vowels attach above and
-              below consonants as matras, and fast cursive writers often blend conjunct letters
-              together. Purpose-built{' '}
-              <strong className="font-semibold text-[#111827]">
-                hindi handwriting ocr
-              </strong>{' '}
-              recognizes these structural rules so your{' '}
-              <strong className="font-semibold text-[#111827]">
-                hindi handwriting to text
-              </strong>{' '}
-              output stays readable without broken symbols.
-            </p>
+          {/* Section 1: Devanagari Script Mechanics + Clean White Editorial Infographic */}
+          <section className="space-y-6">
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              <div className="space-y-4 lg:col-span-7">
+                <h2 className="font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
+                  Built for{' '}
+                  <span className="text-orange-gradient">Devanagari Script Mechanics</span>{' '}
+                  &amp; Hindi Handwriting OCR
+                </h2>
+                <p className="text-sm leading-relaxed text-[#4B5563] sm:text-base">
+                  Digitizing Devanagari penmanship is completely different from scanning Latin
+                  alphabets. Words hang from a continuous top shirorekha bar, vowels attach above and
+                  below consonants as matras, and fast cursive writers often blend conjunct letters
+                  together. Purpose-built{' '}
+                  <strong className="font-semibold text-[#111827]">
+                    hindi handwriting ocr
+                  </strong>{' '}
+                  recognizes these structural rules so your{' '}
+                  <strong className="font-semibold text-[#111827]">
+                    hindi handwriting to text
+                  </strong>{' '}
+                  output stays readable without broken symbols.
+                </p>
+              </div>
+              <div className="overflow-hidden rounded-2xl border border-[#F3F4F6] bg-white p-3 lg:col-span-5">
+                <Image
+                  src="/assets/images/illus_devanagari_script_1797396536007.jpg"
+                  alt="Illustration of fountain pen nib and magnifying glass scanning ink strokes"
+                  width={800}
+                  height={600}
+                  referrerPolicy="no-referrer"
+                  className="h-auto w-full rounded-xl bg-white object-contain"
+                />
+              </div>
+            </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {DEVANAGARI_ELEMENTS.map((item) => (
                 <div
                   key={item.element}
@@ -222,7 +237,7 @@ export default function HindiHandwritingToTextOcrPage() {
             </div>
           </section>
 
-          {/* Section 2: Vertical Workflow for UPSC / SSC / Academic Study Notes */}
+          {/* Section 2: Vertical Workflow + Google Editorial Student Illustration */}
           <section>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -240,68 +255,94 @@ export default function HindiHandwritingToTextOcrPage() {
               </span>
             </div>
 
-            <ol className="mt-6 space-y-4">
-              {EXAM_WORKFLOW_STEPS.map((item) => (
-                <li
-                  key={item.step}
-                  className="card-orange-sheen flex flex-col gap-3 rounded-2xl border border-[#E5E7EB] p-5 sm:flex-row sm:items-start sm:gap-5"
-                >
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF7ED] font-mono text-xs font-bold text-[#EA580C]">
-                    {item.step}
-                  </span>
-                  <div>
-                    <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-[#111827]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[#6B7280]">
-                      {item.body}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <div className="mt-6 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              <div className="overflow-hidden rounded-2xl border border-[#F3F4F6] bg-white p-3 lg:col-span-5">
+                <Image
+                  src="/assets/images/illus_student_workflow_1797396536863.jpg"
+                  alt="Editorial illustration of students capturing handwritten notebook pages and reviewing digital notes"
+                  width={960}
+                  height={540}
+                  referrerPolicy="no-referrer"
+                  className="h-auto w-full rounded-xl bg-white object-contain"
+                />
+              </div>
+
+              <ol className="space-y-4 lg:col-span-7">
+                {EXAM_WORKFLOW_STEPS.map((item) => (
+                  <li
+                    key={item.step}
+                    className="card-orange-sheen flex flex-col gap-3 rounded-2xl border border-[#E5E7EB] p-5 sm:flex-row sm:items-start sm:gap-5"
+                  >
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF7ED] font-mono text-xs font-bold text-[#EA580C]">
+                      {item.step}
+                    </span>
+                    <div>
+                      <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-[#111827]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-sm leading-relaxed text-[#6B7280]">
+                        {item.body}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </section>
 
-          {/* Section 3: Unicode .DOC Export vs Legacy Fonts */}
-          <section className="grid grid-cols-1 gap-6 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFA] p-6 sm:grid-cols-2 sm:p-8">
-            <div>
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#EA580C] shadow-2xs">
-                <FileCheck2 className="h-5 w-5" aria-hidden="true" />
+          {/* Section 3: Unicode .DOC Export vs Legacy Fonts + Export Infographic */}
+          <section className="grid grid-cols-1 items-center gap-6 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFA] p-6 lg:grid-cols-12 sm:p-8">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
+              <div>
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#EA580C] shadow-2xs">
+                  <FileCheck2 className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h2 className="mt-4 font-[family-name:var(--font-display)] text-xl font-bold text-[#111827]">
+                  Unicode Output vs. Legacy Font Breakage
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">
+                  Old desktop converters spit out Kruti Dev or Chanakya ASCII codes that turn into
+                  gibberish boxes when pasted into mobile apps or modern Word documents. As a
+                  modern{' '}
+                  <strong className="font-medium text-[#111827]">
+                    handwriting to word converter online
+                  </strong>
+                  , our workspace generates universal UTF-8 Unicode Devanagari and builds a ready
+                  <code className="mx-1 font-mono text-xs text-[#111827]">.DOC</code> file.
+                </p>
               </div>
-              <h2 className="mt-4 font-[family-name:var(--font-display)] text-xl font-bold text-[#111827]">
-                Unicode Output vs. Legacy Font Breakage
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">
-                Old desktop converters spit out Kruti Dev or Chanakya ASCII codes that turn into
-                gibberish boxes when pasted into mobile apps or modern Word documents. As a
-                modern{' '}
-                <strong className="font-medium text-[#111827]">
-                  handwriting to word converter online
-                </strong>
-                , our workspace generates universal UTF-8 Unicode Devanagari and builds a ready
-                <code className="mx-1 font-mono text-xs text-[#111827]">.DOC</code> file.
-              </p>
+
+              <div>
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#EA580C] shadow-2xs">
+                  <Languages className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h2 className="mt-4 font-[family-name:var(--font-display)] text-xl font-bold text-[#111827]">
+                  Translate Writing to Text Without Extra Apps
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">
+                  Switching between a Hindi scanner and a separate translator doubles your copy-paste
+                  work. Toggle the Devanagari mode strip above the dropzone to{' '}
+                  <strong className="font-medium text-[#111827]">
+                    translate writing to text
+                  </strong>{' '}
+                  into English or Romanized Hinglish alongside your{' '}
+                  <strong className="font-medium text-[#111827]">
+                    handwriting to text hindi
+                  </strong>{' '}
+                  transcript.
+                </p>
+              </div>
             </div>
 
-            <div>
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#EA580C] shadow-2xs">
-                <Languages className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h2 className="mt-4 font-[family-name:var(--font-display)] text-xl font-bold text-[#111827]">
-                Translate Writing to Text Without Extra Apps
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">
-                Switching between a Hindi scanner and a separate translator doubles your copy-paste
-                work. Toggle the Devanagari mode strip above the dropzone to{' '}
-                <strong className="font-medium text-[#111827]">
-                  translate writing to text
-                </strong>{' '}
-                into English or Romanized Hinglish alongside your{' '}
-                <strong className="font-medium text-[#111827]">
-                  handwriting to text hindi
-                </strong>{' '}
-                transcript.
-              </p>
+            <div className="overflow-hidden rounded-2xl border border-[#F3F4F6] bg-white p-3 lg:col-span-5">
+              <Image
+                src="/assets/images/illus_export_share_1797396536750.jpg"
+                alt="Editorial vector illustration showing clean document sheets, audio waves, and export folders"
+                width={800}
+                height={600}
+                referrerPolicy="no-referrer"
+                className="h-auto w-full rounded-xl bg-white object-contain"
+              />
             </div>
           </section>
 

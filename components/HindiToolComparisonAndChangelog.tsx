@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Check, History, Minus, Sparkles, Trophy } from 'lucide-react';
 
 interface CompetitorRow {
@@ -260,25 +261,39 @@ export function HindiToolComparisonAndChangelog({
         </div>
       </section>
 
-      {/* Dedicated Feature Changelog Section */}
-      <section className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
+      {/* Dedicated Feature Changelog Section + Editorial AI Precision Graphic */}
+      <section className="space-y-6">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="space-y-2 lg:col-span-7">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#EA580C]">
+              <History className="h-4 w-4" aria-hidden="true" />
+              <span>{isHi ? 'Latest: v2.4 Live' : 'Latest: v2.4 Live'}</span>
+            </span>
             <h2 className="font-[family-name:var(--font-display)] text-xl font-extrabold text-[#111827] sm:text-2xl">
               {isHi
                 ? 'Tool Changelog — Naye Features & Updates'
                 : 'Changelog — All New Features & Updates'}
             </h2>
-            <p className="mt-1 text-sm text-[#6B7280]">
+            <p className="text-sm leading-relaxed text-[#6B7280]">
               {isHi
                 ? 'User requests aur feedback ke hisaab se hum lagatar naye features jodte rehte hain:'
                 : 'Every recent upgrade shipped to eliminate friction and boost Devanagari OCR accuracy:'}
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#EA580C]">
-            <History className="h-4 w-4" aria-hidden="true" />
-            <span>{isHi ? 'Latest: v2.4 Live' : 'Latest: v2.4 Live'}</span>
-          </span>
+          <div className="overflow-hidden rounded-2xl border border-[#F3F4F6] bg-white p-3 lg:col-span-5">
+            <Image
+              src="/assets/images/illus_ai_precision_1797396537966.jpg"
+              alt={
+                isHi
+                  ? 'Clean white AI sliders aur document refinement illustration'
+                  : 'Editorial illustration of creator fine-tuning OCR sliders and clean document cards'
+              }
+              width={800}
+              height={600}
+              referrerPolicy="no-referrer"
+              className="h-auto w-full rounded-xl bg-white object-contain"
+            />
+          </div>
         </div>
 
         <div className="space-y-4">

@@ -10,6 +10,7 @@ import {
   Star,
   X,
 } from 'lucide-react';
+import { HindiPolaroidShowcase } from '@/components/HindiPolaroidShowcase';
 
 interface HindiUserReview {
   name: string;
@@ -458,6 +459,9 @@ export function HindiOcrCommunityStrip({
           </div>
         </div>
       </div>
+
+      {/* Floating Overlapping Polaroid Showcase right below comments */}
+      <HindiPolaroidShowcase isHi={isHi} />
     </div>
   );
 }
