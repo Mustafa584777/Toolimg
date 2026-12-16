@@ -103,9 +103,10 @@ export function CreatorToolWorkspace({
   locale = 'en',
 }: {
   tool: CreatorToolRoute;
-  locale?: 'en' | 'de';
+  locale?: 'en' | 'de' | 'hi';
 }) {
   const isDe = locale === 'de' && tool.mode === 'handwriting-to-text';
+  const isHi = locale === 'hi' && tool.mode === 'hindi-handwriting-to-text';
   const { pendingFile, setPendingFile } = useImageSession();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -160,11 +161,13 @@ export function CreatorToolWorkspace({
         setErrorMsg(
           isDe
             ? 'Diese Bilddatei konnte nicht geladen werden.'
+            : isHi
+            ? 'Yeh photo load nahi ho saki. Kripya doosri file try karein.'
             : 'Could not load this image file.'
         );
       }
     },
-    [isDe]
+    [isDe, isHi]
   );
 
   useEffect(() => {
@@ -306,6 +309,8 @@ export function CreatorToolWorkspace({
       setErrorMsg(
         isDe
           ? 'Dieses Tool ist derzeit stark ausgelastet. Bitte versuchen Sie es später erneut.'
+          : isHi
+          ? 'Is tool par abhi heavy demand hai. Kripya thodi der baad dobara koshish karein.'
           : 'This tool is in high demand. Please try later.'
       );
     } finally {
@@ -363,9 +368,13 @@ export function CreatorToolWorkspace({
           >
             {tool.mode === 'handwriting-to-text' ||
             tool.mode === 'hindi-handwriting-to-text' ? (
-              <span className="font-medium text-[#111827]">
-                {isDe ? 'OCR-Archiv' : 'OCR Archive'}
-              </span>
+              <Link
+                href="/ocr"
+                className="inline-flex items-center gap-1 font-medium text-[#111827] hover:text-[#EA580C]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{isDe ? 'OCR-Archiv' : 'OCR Archive'}</span>
+              </Link>
             ) : tool.mode === 'image-to-code' ||
               tool.mode === 'gemini-image-to-prompt' ? (
               <Link
@@ -385,16 +394,21 @@ export function CreatorToolWorkspace({
               </Link>
             )}
             <span aria-hidden="true">/</span>
-            <span className="text-[#9CA3AF]">{tool.title}</span>
+            <span className="text-[#9CA3AF]">
+              {isHi ? 'Hindi Handwriting to Text (हिन्दी)' : tool.title}
+            </span>
           </nav>
 
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFDF5] px-3 py-1 text-xs font-medium text-[#059669]">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{tool.badge}</span>
+            <span>{isHi ? 'AI Devanagari OCR' : tool.badge}</span>
           </span>
 
           {tool.mode === 'handwriting-to-text' && (
-            <OcrLanguageSwitcher currentLocale={locale} />
+            <OcrLanguageSwitcher currentLocale={locale} toolMode="handwriting-to-text" />
+          )}
+          {tool.mode === 'hindi-handwriting-to-text' && (
+            <OcrLanguageSwitcher currentLocale={locale} toolMode="hindi-handwriting-to-text" />
           )}
         </div>
 
@@ -776,7 +790,7 @@ export function CreatorToolWorkspace({
                       className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-[#F9FAFB] px-4 py-2 text-xs font-semibold text-[#111827] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
                     >
                       <ImagePlus className="h-4 w-4 text-[#EA580C]" aria-hidden="true" />
-                      <span>{isDe ? 'Bild ändern' : 'Change Image'}</span>
+                      <span>{isDe ? 'Bild ändern' : isHi ? 'Photo Badlein' : 'Change Image'}</span>
                     </button>
                   </div>
                 </div>
@@ -788,11 +802,15 @@ export function CreatorToolWorkspace({
                   <p className="mt-3 text-sm font-semibold text-[#111827]">
                     {isDe
                       ? 'Handschriftliches Bild hierher ziehen, einfügen oder auswählen'
+                      : isHi
+                      ? 'Apne handwritten notes ka photo yahan drop karein ya select karein'
                       : 'Drag & drop, paste or select an image'}
                   </p>
                   <p className="mt-1 text-xs text-[#6B7280]">
                     {isDe
                       ? 'Unterstützt PNG-, JPG- und WebP-Fotos oder Scans'
+                      : isHi
+                      ? 'PNG, JPG aur WebP photos ya scans support karta hai'
                       : 'Supports PNG, JPG, and WebP screenshots or photos'}
                   </p>
 
@@ -803,7 +821,7 @@ export function CreatorToolWorkspace({
                       className="btn-orange-gradient inline-flex min-h-[40px] items-center gap-2 rounded-xl px-5 py-2 text-xs font-semibold"
                     >
                       <ImagePlus className="h-4 w-4" aria-hidden="true" />
-                      <span>{isDe ? 'Hochladen' : 'Upload'}</span>
+                      <span>{isDe ? 'Hochladen' : isHi ? 'Photo Upload' : 'Upload'}</span>
                     </button>
                     <button
                       type="button"
@@ -811,12 +829,14 @@ export function CreatorToolWorkspace({
                       className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#F9FAFB] px-4 py-2 text-xs font-semibold text-[#111827] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
                     >
                       <Sparkles className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
-                      <span>{isDe ? 'Beispiel testen' : 'Try Sample'}</span>
+                      <span>{isDe ? 'Beispiel testen' : isHi ? 'Sample Try Karein' : 'Try Sample'}</span>
                     </button>
                   </div>
                   <p className="mt-3 text-[11px] text-[#9CA3AF]">
                     {isDe
                       ? 'oder per Drag & Drop bzw. Strg + V einfügen'
+                      : isHi
+                      ? 'ya photo drag & drop karein ya paste (Ctrl + V) karein'
                       : 'or drag & drop, paste (Ctrl + V) your file here'}
                   </p>
                 </>
@@ -870,11 +890,15 @@ export function CreatorToolWorkspace({
                   {isProcessing
                     ? isDe
                       ? 'Bild wird analysiert...'
+                      : isHi
+                      ? 'Devanagari text nikala ja raha hai...'
                       : 'Analyzing image...'
                     : tool.mode === 'image-to-code'
                     ? 'Generate Code'
                     : tool.mode === 'gemini-image-to-prompt'
                     ? 'Generate Prompt'
+                    : isHi
+                    ? 'Hindi Text Nikalein'
                     : tool.mode === 'hindi-handwriting-to-text'
                     ? 'Extract Hindi Text'
                     : isDe
@@ -895,14 +919,14 @@ export function CreatorToolWorkspace({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-xs font-bold text-[#111827]">
-                      {isDe ? 'Erkannter Text' : 'Extracted Output'}
+                      {isDe ? 'Erkannter Text' : isHi ? 'Nikala Gaya Hindi Text' : 'Extracted Output'}
                     </span>
                     {(tool.mode === 'handwriting-to-text' ||
                       tool.mode === 'hindi-handwriting-to-text') && (
                       <span className="rounded-lg bg-[#FFF7ED] px-2 py-0.5 font-mono text-[11px] font-medium text-[#C2410C] tabular-nums">
                         {textOutput.trim().split(/\s+/).filter(Boolean).length}{' '}
-                        {isDe ? 'Wörter' : 'words'} &middot;{' '}
-                        {textOutput.split(/\r?\n/).length} {isDe ? 'Zeilen' : 'lines'}
+                        {isDe ? 'Wörter' : isHi ? 'Shabd' : 'words'} &middot;{' '}
+                        {textOutput.split(/\r?\n/).length} {isDe ? 'Zeilen' : isHi ? 'Panktiyan' : 'lines'}
                       </span>
                     )}
                     {tool.mode === 'image-to-code' &&
@@ -965,12 +989,12 @@ export function CreatorToolWorkspace({
                       {copied ? (
                         <>
                           <Check className="h-3.5 w-3.5 text-[#059669]" />
-                          <span>{isDe ? 'Kopiert' : 'Copied'}</span>
+                          <span>{isDe ? 'Kopiert' : isHi ? 'Copy Ho Gaya!' : 'Copied'}</span>
                         </>
                       ) : (
                         <>
                           <Copy className="h-3.5 w-3.5" />
-                          <span>{isDe ? 'Text kopieren' : 'Copy Output'}</span>
+                          <span>{isDe ? 'Text kopieren' : isHi ? 'Text Copy Karein' : 'Copy Output'}</span>
                         </>
                       )}
                     </button>

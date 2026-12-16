@@ -73,6 +73,31 @@ const nextConfig: NextConfig = {
         destination: '/tools/gemini-image-to-prompt',
         permanent: true,
       },
+      {
+        source: '/ocr/hindi-handwriting-ko-text-me-convert-kre',
+        destination: '/ocr/hindi-handwriting-to-text/hi',
+        permanent: true,
+      },
+      {
+        source: '/ocr/hindi-handwriting-ko-text-me-convert-kre/',
+        destination: '/ocr/hindi-handwriting-to-text/hi',
+        permanent: true,
+      },
+      {
+        source: '/hi/ocr/hindi-handwriting-to-text',
+        destination: '/ocr/hindi-handwriting-to-text/hi',
+        permanent: true,
+      },
+      {
+        source: '/hi/ocr/hindi-handwriting-to-text/',
+        destination: '/ocr/hindi-handwriting-to-text/hi',
+        permanent: true,
+      },
+      {
+        source: '/ocr/hindi-handwriting-to-text/hi/',
+        destination: '/ocr/hindi-handwriting-to-text/hi',
+        permanent: true,
+      },
     ];
   },
   transpilePackages: ['motion'],

@@ -14,6 +14,8 @@ import { CreatorToolWorkspace } from '@/components/CreatorToolWorkspace';
 export const revalidate = 86400;
 
 const CANONICAL_URL = 'https://toolimg.online/ocr/hindi-handwriting-to-text';
+const HINDI_ALTERNATE_URL =
+  'https://toolimg.online/ocr/hindi-handwriting-to-text/hi';
 
 const HINDI_OCR_FAQS = [
   {
@@ -141,6 +143,11 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: CANONICAL_URL,
+    languages: {
+      en: CANONICAL_URL,
+      hi: HINDI_ALTERNATE_URL,
+      'x-default': CANONICAL_URL,
+    },
   },
   openGraph: {
     type: 'website',
@@ -330,8 +337,15 @@ export default function HindiHandwritingToTextOcrPage() {
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Link
-                href="/ocr/handwriting-to-text"
+                href="/ocr/hindi-handwriting-to-text/hi"
                 className="btn-orange-gradient inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
+              >
+                <span>Hindi Version (हिन्दी संस्करण)</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/ocr/handwriting-to-text"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-white px-4 py-2.5 text-xs font-semibold text-[#111827] hover:border-[#FDBA74] hover:text-[#EA580C]"
               >
                 <span>handwriting to text converter online free</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

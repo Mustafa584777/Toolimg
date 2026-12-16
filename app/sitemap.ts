@@ -49,6 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     addEntry(tool.href, 'weekly', 0.85);
   }
   addEntry('/de/ocr/handschrift-in-text-umwandeln-kostenlos', 'weekly', 0.85);
+  addEntry('/ocr/hindi-handwriting-to-text/hi', 'weekly', 0.85);
 
   // 4. Programmatic Spec Shortcuts
   for (const shortcut of PROGRAMMATIC_SHORTCUTS) {
