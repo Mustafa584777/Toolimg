@@ -7,69 +7,9 @@ import {
   Loader2,
   MessageSquarePlus,
   Send,
-  Star,
   X,
 } from 'lucide-react';
 import { HindiPolaroidShowcase } from '@/components/HindiPolaroidShowcase';
-
-interface HindiUserReview {
-  name: string;
-  city: string;
-  rating: number;
-  comment: string;
-  widthClass: string;
-}
-
-const HINDI_USER_REVIEWS: HindiUserReview[] = [
-  {
-    name: 'Rohit Verma',
-    city: 'Prayagraj',
-    rating: 5,
-    widthClass: 'w-[270px] sm:w-[300px]',
-    comment:
-      'Yrr subah se 15 page ke history notes type karne baitha tha, fir dost ne ye bheja. Tedi handwriting bhi almost saari sahi nikal di, bas 2-3 matra khud theek krni padi. Kaafi time bach gya.',
-  },
-  {
-    name: 'Priya Sharma',
-    city: 'Jaipur',
-    rating: 5,
-    widthClass: 'w-[255px] sm:w-[285px]',
-    comment:
-      'Meri writing itni kharab h ki khud bhi padhne me confuse ho jati hu lol, aur beech me English words bhi likhe hote h. Laga nhi tha chalega par result kaafi clean nikla.',
-  },
-  {
-    name: 'Ankit Tiwari',
-    city: 'Patna',
-    rating: 4,
-    widthClass: 'w-[260px] sm:w-[290px]',
-    comment:
-      'Sabse sahi baat ye lagi ki koi login signup ka natak nhi hai. Seedhe photo dalo aur Word file phone me khul jati h bina Kruti Dev wale jhanjhat ke.',
-  },
-  {
-    name: 'Neha Gupta',
-    city: 'Lucknow',
-    rating: 5,
-    widthClass: 'w-[275px] sm:w-[305px]',
-    comment:
-      'Class test ke old papers scan kiye the. Pehle light blur aa rhi thi toh B&W filter lagaya aur rotate krke check kiya — ekdum saaf text nikal aaya.',
-  },
-  {
-    name: 'Saurabh Mishra',
-    city: 'Indore',
-    rating: 5,
-    widthClass: 'w-[245px] sm:w-[275px]',
-    comment:
-      'bhai mast kaam krta hai.. senior ke handwritten case notes ko direct Hindi + English translate mode me daala aur kaam ek baar me ho gya',
-  },
-  {
-    name: 'Pooja Patel',
-    city: 'Bhopal',
-    rating: 4,
-    widthClass: 'w-[265px] sm:w-[295px]',
-    comment:
-      'Apni purani diary ki kavita save kar rhi thi. Audio sunne wala option kaam aaya, sunte sunte jahan galti hoti h turant edit ho jata hai.',
-  },
-];
 
 interface FeatureRequestModalProps {
   isOpen: boolean;
@@ -373,8 +313,6 @@ export function HindiOcrCommunityStrip({
   isHi: boolean;
   onOpenFeatureModal: () => void;
 }) {
-  const duplicatedReviews = [...HINDI_USER_REVIEWS, ...HINDI_USER_REVIEWS];
-
   return (
     <div className="mx-auto mt-8 max-w-4xl space-y-5">
       {/* 24-Hour Feature Request Banner Bar */}
@@ -410,55 +348,7 @@ export function HindiOcrCommunityStrip({
         </button>
       </div>
 
-      {/* Auto Horizontally Sliding 6 Hindi User Comments (Borderless & Blended Naturally) */}
-      <div className="space-y-2 pt-2">
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <h2 className="font-[family-name:var(--font-display)] text-sm font-bold text-[#111827] sm:text-base">
-            {isHi
-              ? 'Real Users Ka Anubhav — Hindi Handwriting OCR Reviews'
-              : 'What Students, Teachers & Writers Say'}
-          </h2>
-          <span className="text-[11px] font-medium text-[#6B7280]">
-            {isHi ? 'Hover karke pause karein' : 'Hover to pause'}
-          </span>
-        </div>
-
-        <div className="hindi-marquee-wrapper relative overflow-hidden py-2">
-          <div className="hindi-marquee-track gap-9 px-2">
-            {duplicatedReviews.map((review, index) => (
-              <div
-                key={`${review.name}-${index}`}
-                className={`flex ${review.widthClass} shrink-0 flex-col justify-between py-2`}
-              >
-                <div>
-                  <div className="flex items-center gap-0.5 text-[#F97316]">
-                    {Array.from({ length: 5 }).map((_, starIdx) => (
-                      <Star
-                        key={starIdx}
-                        className={`h-3.5 w-3.5 ${
-                          starIdx < review.rating
-                            ? 'fill-current'
-                            : 'text-[#D1D5DB]'
-                        }`}
-                        aria-hidden="true"
-                      />
-                    ))}
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-[#374151]">
-                    {review.comment}
-                  </p>
-                </div>
-
-                <p className="mt-2.5 text-[11px] font-semibold text-[#6B7280]">
-                  <span className="text-[#111827]">{review.name}</span>, {review.city}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Floating Overlapping Polaroid Showcase right below comments */}
+      {/* Floating Overlapping Polaroid Showcase */}
       <HindiPolaroidShowcase isHi={isHi} />
     </div>
   );

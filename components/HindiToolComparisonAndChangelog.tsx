@@ -110,16 +110,11 @@ const COMPARISON_ROWS_HI: CompetitorRow[] = [
   },
 ];
 
-interface ChangelogHighlight {
-  text: string;
-  requestedBy: string;
-}
-
 interface ChangelogRelease {
   version: string;
   date: string;
   title: string;
-  highlights: ChangelogHighlight[];
+  highlights: string[];
 }
 
 const CHANGELOG_ITEMS_EN: ChangelogRelease[] = [
@@ -128,18 +123,9 @@ const CHANGELOG_ITEMS_EN: ChangelogRelease[] = [
     date: 'December 2026',
     title: 'Natural Hindi Voice Narration, Live Pre-Scan Preview & Separate AI Edit Box',
     highlights: [
-      {
-        text: 'Upgraded Audio Listen / Sunein to natural Indian Hindi neural speech replacing robotic browser TTS.',
-        requestedBy: 'Requested by Pooja Patel · Bhopal',
-      },
-      {
-        text: 'Added auto-opening Pre-Scan Preview & Full-Screen Zoom Modal so users can inspect Rotate 90°, B&W Ink Filter & Trim Margins before OCR.',
-        requestedBy: 'Requested by Neha Gupta · Lucknow',
-      },
-      {
-        text: 'Separated AI-Edited Result into its own dedicated box with independent Copy, Audio & Download so Original Extracted Text stays intact.',
-        requestedBy: 'Requested by Rohit Verma · Prayagraj',
-      },
+      'Upgraded Audio Listen / Sunein to natural Indian Hindi neural speech replacing robotic browser TTS.',
+      'Added auto-opening Pre-Scan Preview & Full-Screen Zoom Modal so users can inspect Rotate 90°, B&W Ink Filter & Trim Margins before OCR.',
+      'Separated AI-Edited Result into its own dedicated box with independent Copy, Audio & Download so Original Extracted Text stays intact.',
     ],
   },
   {
@@ -147,26 +133,11 @@ const CHANGELOG_ITEMS_EN: ChangelogRelease[] = [
     date: 'December 2026',
     title: 'Pro Multi-Page Workspace, Pre-Scan Enhancer & Split Proofreading',
     highlights: [
-      {
-        text: 'Added Multi-Page Batch Upload (up to 5 photos) + Direct PDF Document OCR.',
-        requestedBy: 'Requested by Vikas Yadav · Delhi',
-      },
-      {
-        text: 'Added Built-in Pre-Scan Image Toolkit: Rotate 90°, Auto-Crop Margins & B&W High-Contrast Ink Filter.',
-        requestedBy: 'Suggested by Manish Kumar · Varanasi',
-      },
-      {
-        text: 'Added Live Camera Capture (works with desktop webcams and rear smartphone cameras).',
-        requestedBy: 'Requested by Ananya Singh · Kanpur',
-      },
-      {
-        text: 'Added Side-by-Side Split View with 1.5x Zoom to proofread original handwriting next to Unicode text.',
-        requestedBy: 'Suggested by Priya Sharma · Jaipur',
-      },
-      {
-        text: 'Added Save .PDF, Markdown .MD, Table .CSV, WhatsApp 1-Click Share & Local Scan History Merge.',
-        requestedBy: 'Requested by Deepak Joshi · Dehradun',
-      },
+      'Added Multi-Page Batch Upload (up to 5 photos) + Direct PDF Document OCR.',
+      'Added Built-in Pre-Scan Image Toolkit: Rotate 90°, Auto-Crop Margins & B&W High-Contrast Ink Filter.',
+      'Added Live Camera Capture (works with desktop webcams and rear smartphone cameras).',
+      'Added Side-by-Side Split View with 1.5x Zoom to proofread original handwriting next to Unicode text.',
+      'Added Save .PDF, Markdown .MD, Table .CSV, WhatsApp 1-Click Share & Local Scan History Merge.',
     ],
   },
   {
@@ -174,18 +145,9 @@ const CHANGELOG_ITEMS_EN: ChangelogRelease[] = [
     date: 'December 2026',
     title: 'Custom AI Instructions, Interactive AI Editing & 24h Feature Requests',
     highlights: [
-      {
-        text: 'Launched Custom AI Instructions before extraction (bullet notes, spelling cleanup, exam summary).',
-        requestedBy: 'Requested by Gaurav Chauhan · Agra',
-      },
-      {
-        text: 'Added Post-Extraction AI Editor with Undo & quick 1-click refine chips (including Hindi → English & Table → CSV).',
-        requestedBy: 'Requested by Saurabh Mishra · Indore',
-      },
-      {
-        text: 'Added 24-Hour Community Feature Request Form turning daily user feedback directly into live updates.',
-        requestedBy: 'Suggested by Kavita Meena · Kota',
-      },
+      'Launched Custom AI Instructions before extraction (bullet notes, spelling cleanup, exam summary).',
+      'Added Post-Extraction AI Editor with Undo & quick 1-click refine chips (including Hindi → English & Table → CSV).',
+      'Added 24-Hour Community Feature Request Form turning daily user feedback directly into live updates.',
     ],
   },
   {
@@ -193,14 +155,8 @@ const CHANGELOG_ITEMS_EN: ChangelogRelease[] = [
     date: 'December 2026',
     title: 'Dedicated Conversational Hindi Edition (/hi) & Clean Word .DOC Export',
     highlights: [
-      {
-        text: 'Launched native Hindi edition at /ocr/hindi-handwriting-to-text/hi with bidirectional hreflang SEO.',
-        requestedBy: 'Requested by Ashutosh Pandey · Ranchi',
-      },
-      {
-        text: 'Added Unicode .DOC Word export compatible with Noto Sans Devanagari and Mangal without Kruti Dev breakage.',
-        requestedBy: 'Requested by Ankit Tiwari · Patna',
-      },
+      'Launched native Hindi edition at /ocr/hindi-handwriting-to-text/hi with bidirectional hreflang SEO.',
+      'Added Unicode .DOC Word export compatible with Noto Sans Devanagari and Mangal without Kruti Dev breakage.',
     ],
   },
 ];
@@ -211,18 +167,9 @@ const CHANGELOG_ITEMS_HI: ChangelogRelease[] = [
     date: 'December 2026',
     title: 'Natural Hindi Voice, Pre-Scan Live Preview & Alag AI Edited Result Box',
     highlights: [
-      {
-        text: 'Robotic audio hata kar natural Indian Hindi neural voice (Listen / Sunein) add ki gayi.',
-        requestedBy: 'Pooja Patel (Bhopal) ki request par',
-      },
-      {
-        text: 'Rotate 90°, B&W Ink Filter ya Trim Margins apply karte hi Pre-Scan Preview & Full-Screen Zoom modal open hota hai taaki scan se pehle photo verify ho sake.',
-        requestedBy: 'Neha Gupta (Lucknow) ki request par',
-      },
-      {
-        text: 'AI editing ke result ke liye alag dedicated box banaya gaya taaki Original Extracted Text bhi saamne bana rahe.',
-        requestedBy: 'Rohit Verma (Prayagraj) ki request par',
-      },
+      'Robotic audio hata kar natural Indian Hindi neural voice (Listen / Sunein) add ki gayi.',
+      'Rotate 90°, B&W Ink Filter ya Trim Margins apply karte hi Pre-Scan Preview & Full-Screen Zoom modal open hota hai taaki scan se pehle photo verify ho sake.',
+      'AI editing ke result ke liye alag dedicated box banaya gaya taaki Original Extracted Text bhi saamne bana rahe.',
     ],
   },
   {
@@ -230,26 +177,11 @@ const CHANGELOG_ITEMS_HI: ChangelogRelease[] = [
     date: 'December 2026',
     title: 'Multi-Page Batch, PDF OCR, Photo Enhancer & Side-by-Side Proofreading',
     highlights: [
-      {
-        text: 'Multi-Page Batch Upload (ek saath 5 photos) aur Direct PDF Scan feature add kiya gaya.',
-        requestedBy: 'Vikas Yadav (Delhi) ki request par',
-      },
-      {
-        text: 'Scan se pehle Rotate 90°, Border Crop aur B&W High-Contrast Ink Filter joda gaya taaki tirchhi ya dark photos bhi clean read hon.',
-        requestedBy: 'Manish Kumar (Varanasi) ke suggestion par',
-      },
-      {
-        text: 'Live Camera Scan button joda gaya (phone aur laptop dono ke camera se direct notebook scan karein).',
-        requestedBy: 'Ananya Singh (Kanpur) ki request par',
-      },
-      {
-        text: 'Side-by-Side Split View (1.5x Zoom ke saath) jisse original handwriting aur Hindi text aamne-saamne check kar sakte hain.',
-        requestedBy: 'Priya Sharma (Jaipur) ke suggestion par',
-      },
-      {
-        text: '.PDF Save, .MD, .CSV Table Export, WhatsApp 1-Click Share aur Local Scan History Combine feature live kiya gaya.',
-        requestedBy: 'Deepak Joshi (Dehradun) ki request par',
-      },
+      'Multi-Page Batch Upload (ek saath 5 photos) aur Direct PDF Scan feature add kiya gaya.',
+      'Scan se pehle Rotate 90°, Border Crop aur B&W High-Contrast Ink Filter joda gaya taaki tirchhi ya dark photos bhi clean read hon.',
+      'Live Camera Scan button joda gaya (phone aur laptop dono ke camera se direct notebook scan karein).',
+      'Side-by-Side Split View (1.5x Zoom ke saath) jisse original handwriting aur Hindi text aamne-saamne check kar sakte hain.',
+      '.PDF Save, .MD, .CSV Table Export, WhatsApp 1-Click Share aur Local Scan History Combine feature live kiya gaya.',
     ],
   },
   {
@@ -257,18 +189,9 @@ const CHANGELOG_ITEMS_HI: ChangelogRelease[] = [
     date: 'December 2026',
     title: 'Custom AI Instructions, AI Editing & 24-Hour Feature Request',
     highlights: [
-      {
-        text: 'Scan karne se pehle Custom AI Instructions dene ka option add kiya gaya.',
-        requestedBy: 'Gaurav Chauhan (Agra) ki request par',
-      },
-      {
-        text: 'Output aane ke baad AI Editing bar aur Undo button diya gaya (bullet points, summary, English translation, Table → CSV).',
-        requestedBy: 'Saurabh Mishra (Indore) ki request par',
-      },
-      {
-        text: 'Hindi User Reviews marquee aur 24-Hours Feature Request button add kiya gaya.',
-        requestedBy: 'Kavita Meena (Kota) ke suggestion par',
-      },
+      'Scan karne se pehle Custom AI Instructions dene ka option add kiya gaya.',
+      'Output aane ke baad AI Editing bar aur Undo button diya gaya (bullet points, summary, English translation, Table → CSV).',
+      '24-Hours Community Feature Request button aur direct feedback form add kiya gaya.',
     ],
   },
   {
@@ -276,14 +199,8 @@ const CHANGELOG_ITEMS_HI: ChangelogRelease[] = [
     date: 'December 2026',
     title: 'Conversational Hindi Page (/hi) & Universal Word .DOC Export',
     highlights: [
-      {
-        text: 'Alag se Hindi users ke liye conversational Hindi version (/hi) launch kiya gaya.',
-        requestedBy: 'Ashutosh Pandey (Ranchi) ki request par',
-      },
-      {
-        text: 'Bina Kruti Dev font issue ke UTF-8 Unicode Word (.DOC) download feature joda gaya.',
-        requestedBy: 'Ankit Tiwari (Patna) ki request par',
-      },
+      'Alag se Hindi users ke liye conversational Hindi version (/hi) launch kiya gaya.',
+      'Bina Kruti Dev font issue ke UTF-8 Unicode Word (.DOC) download feature joda gaya.',
     ],
   },
 ];
@@ -431,17 +348,12 @@ export function HindiToolComparisonAndChangelog({
               </h3>
               <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
                 {release.highlights.map((bullet) => (
-                  <li key={bullet.text} className="flex items-start gap-2">
+                  <li key={bullet} className="flex items-start gap-2">
                     <Check
                       className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#059669]"
                       aria-hidden="true"
                     />
-                    <span>
-                      <span>{bullet.text}</span>{' '}
-                      <span className="font-semibold text-[#C2410C]">
-                        — {bullet.requestedBy}
-                      </span>
-                    </span>
+                    <span>{bullet}</span>
                   </li>
                 ))}
               </ul>
