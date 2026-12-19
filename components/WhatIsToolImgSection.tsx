@@ -18,7 +18,7 @@ const EXCLUDED_EXACT_PATHS = new Set([
 export function WhatIsToolImgSection() {
   const pathname = usePathname() || '/';
 
-  if (EXCLUDED_EXACT_PATHS.has(pathname)) {
+  if (EXCLUDED_EXACT_PATHS.has(pathname) || pathname.startsWith('/admin-panel')) {
     return null;
   }
 

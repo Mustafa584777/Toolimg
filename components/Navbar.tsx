@@ -48,6 +48,10 @@ export function Navbar() {
     themeListeners.forEach((l) => l());
   };
 
+  if (pathname?.startsWith('/admin-panel')) {
+    return null;
+  }
+
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-[#F3F4F6] bg-white/92 backdrop-blur-md">

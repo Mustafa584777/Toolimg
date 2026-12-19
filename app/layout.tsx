@@ -14,6 +14,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { DeferredOverlays } from '@/components/DeferredOverlays';
 import { WhatIsToolImgSection } from '@/components/WhatIsToolImgSection';
+import { RouteVisibilityGuard } from '@/components/RouteVisibilityGuard';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -166,7 +167,9 @@ export default function RootLayout({
             {children}
             <WhatIsToolImgSection />
           </main>
-          <Footer />
+          <RouteVisibilityGuard excludePrefix="/admin-panel">
+            <Footer />
+          </RouteVisibilityGuard>
           <DeferredOverlays />
         </ImageSessionProvider>
       </body>
