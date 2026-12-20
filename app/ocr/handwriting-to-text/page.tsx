@@ -73,9 +73,9 @@ const ocrStructuredData = {
 };
 
 export const metadata: Metadata = {
-  title: 'Handwriting to Text Converter Online Free | AI Handwriting OCR',
+  title: 'Handwriting to Text Converter Online Free (No Login OCR)',
   description:
-    'Use our handwriting to text converter online free to digitize cursive notes, whiteboards, and receipts. Fast Handwriting to text AI free online scanner with zero sign-ups.',
+    'Convert handwritten notes, cursive notebooks, and whiteboards into editable text in seconds. 100% free AI handwriting OCR—no signup, no limits.',
   keywords: [
     'handwriting to text converter online free',
     'Handwriting to text AI free online',
@@ -100,15 +100,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: CANONICAL_URL,
-    title: 'Handwriting to Text Converter Online Free | AI Handwriting OCR',
+    title: 'Handwriting to Text Converter Online Free (No Login OCR)',
     description:
-      'Convert cursive notebooks, classroom boards, and handwritten forms into clean digital text with our Handwriting to text AI free online tool.',
+      'Convert handwritten notes, cursive notebooks, and whiteboards into editable text in seconds. 100% free AI handwriting OCR—no signup, no limits.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Handwriting to Text Converter Online Free',
+    title: 'Handwriting to Text Converter Online Free (No Login OCR)',
     description:
-      'Fast AI handwriting to text converter and Handwriting to text AI scanner tool—100% browser accessible.',
+      'Fast AI handwriting to text converter and scanner tool—100% free in your browser.',
   },
 };
 

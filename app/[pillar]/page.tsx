@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import {
   CATEGORY_HUBS,
@@ -43,6 +43,10 @@ export async function generateMetadata({
   params,
 }: PillarOrShortcutPageProps): Promise<Metadata> {
   const { pillar } = await params;
+  if (pillar === 'compress-image-to-50kb') {
+    permanentRedirect('/compress/compress-image-to-50kb');
+  }
+
   const resolved = resolveToolByPath(pillar);
   if (!resolved) {
     return { title: 'Tool Not Found | toolimg.online' };
@@ -85,6 +89,10 @@ export default async function PillarOrShortcutPage({
   params,
 }: PillarOrShortcutPageProps) {
   const { pillar } = await params;
+  if (pillar === 'compress-image-to-50kb') {
+    permanentRedirect('/compress/compress-image-to-50kb');
+  }
+
   const resolved = resolveToolByPath(pillar);
 
   if (!resolved) {

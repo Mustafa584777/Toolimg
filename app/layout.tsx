@@ -22,10 +22,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title:
-    'toolimg.online – Free Private Online Image Tools (Compress, Convert & Resize)',
+  title: 'toolimg.online — Free Browser Image Tools, Compress & OCR',
   description:
-    'Fast, 100% browser-based image tools. Compress images to exact KB, convert HEIC & SVG, remove EXIF metadata, and resize for Instagram, Discord & Passports with zero uploads.',
+    'Compress images to exact 20KB/50KB, convert HEIC & SVG, run Hindi & English Handwriting OCR, and turn screenshots to code—100% free in your browser.',
   metadataBase: new URL('https://toolimg.online'),
   icons: {
     icon: '/favicon.ico',
@@ -35,10 +34,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'toolimg.online',
-    title:
-      'toolimg.online – Free Private Online Image Tools (Compress, Convert & Resize)',
+    title: 'toolimg.online — Free Browser Image Tools, Compress & OCR',
     description:
-      'Fast, 100% browser-based image tools. Compress images to exact KB, convert HEIC & SVG, remove EXIF metadata, and resize for Instagram, Discord & Passports with zero uploads.',
+      'Compress images to exact 20KB/50KB, convert HEIC & SVG, run Hindi & English Handwriting OCR, and turn screenshots to code—100% free in your browser.',
     images: [
       {
         url: '/logo.png',
@@ -50,10 +48,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title:
-      'toolimg.online – Free Private Online Image Tools (Compress, Convert & Resize)',
+    title: 'toolimg.online — Free Browser Image Tools, Compress & OCR',
     description:
-      'Fast, 100% browser-based image tools. Compress images to exact KB, convert HEIC & SVG, remove EXIF metadata, and resize with zero uploads.',
+      'Compress images to exact 20KB/50KB, convert HEIC & SVG, run Hindi & English Handwriting OCR, and turn screenshots to code—100% free in your browser.',
     images: ['/logo.png'],
   },
 };

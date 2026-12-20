@@ -1,0 +1,75 @@
+# ----------------------------------------
+# Pages and screens: Page path and screen class
+# Account: ToolIMG
+# Property: ToolIMG
+# ----------------------------------------
+# Start date: 20260101
+# End date: 20261220
+Page path and screen class,Views,Active users,Average online active user engagement time,Bounce rate
+/,536,361,8.930747922437673,0.6919431279620853
+/tools/hindi-handwriting-to-text/,32,30,3.933333333333333,0.8
+/tools/image-to-code/,29,9,57.111111111111114,0.2631578947368421
+/compress/compress-image-to-50kb,26,16,19.875,0.15789473684210525
+/tools/html-to-image/,16,9,14.444444444444445,0.4666666666666667
+/tools/,15,8,10.25,0.09090909090909091
+/tools/gemini-image-to-prompt,14,10,16,0.25
+/pricing/,11,7,55.714285714285715,0.1111111111111111
+/tools/handwriting-to-text/,9,8,20,0.4444444444444444
+/social-resize/instagram-carousel-splitter,7,6,12.833333333333334,0.6666666666666666
+/compress-image-to-20kb,6,6,11.666666666666666,0.3333333333333333
+/social-resize/us-passport-photo-2x2,6,6,13.5,0.5
+/tools/image-to-code,6,5,17.8,0.16666666666666666
+/privacy-dev/pick-color-from-image,5,3,4.666666666666667,0.5
+/convert/png-to-jpg,4,4,5.75,0.5
+/convert/svg-to-png,4,4,0,1
+/ocr/hindi-handwriting-to-text,4,3,55.666666666666664,0.6666666666666666
+/privacy-dev/remove-exif-data,4,4,1.25,0.5
+/social-resize,4,4,2.5,0.75
+/social-resize/circle-crop-image,4,4,14.5,0.5
+/tools/gemini-image-to-prompt/,4,4,21.25,0.25
+/about,3,2,0,0.5
+/base64-to-image,3,3,10.333333333333334,0.6666666666666666
+/contact,3,2,0,0.5
+/convert,3,3,6.666666666666667,0.6666666666666666
+/convert/heic-to-jpg,3,3,0.3333333333333333,0.6666666666666666
+/dashboard/,3,3,14,0
+/ocr/handwriting-to-text,3,3,0,1
+/privacy-dev/image-to-base64,3,3,17.333333333333332,0.6666666666666666
+/social-resize/discord-emoji-resizer-128x128,3,3,0,1
+/split-image-into-3x3-grid,3,3,14.666666666666666,0.3333333333333333
+/tools/html-to-image,3,3,8.666666666666666,0.6666666666666666
+/tools/text-to-image-generator/,3,3,31.666666666666668,0
+/utility/screenshot-mockup-frame-maker,3,3,8.666666666666666,0.3333333333333333
+/compress-image-to-100kb,2,2,15,0
+/disclaimer,2,2,0,1
+/imprint,2,1,2,0
+/privacy-dev,2,2,17.5,0.5
+/privacy-policy,2,2,0,1
+/terms.html,2,2,3.5,0
+/tools/handwriting-to-text,2,1,0,0
+/tools/hindi-handwriting-to-text,2,2,17.5,0.5
+/utility/social-media-og-image-maker,2,2,5.5,0.5
+/about.html,1,1,0,0
+/ar,1,1,10,1
+/compress,1,1,43,0
+/contact.html,1,1,70,0
+/de,1,1,0,1
+/de/tools/hindi-handwriting-to-text,1,1,0,1
+/es,1,1,0,1
+/ocr,1,1,0,1
+/privacy-policy.html,1,1,1,0
+/ru/tools/hindi-handwriting-to-text,1,1,10,1
+/terms,1,1,0,1
+/utility/bulk-image-resizer,1,1,0,1
+/utility/gif-to-sprite-sheet-frames,1,1,0,1
+/utility/grayscale-bw-filter,1,1,0,1
+/utility/image-cropper,1,1,8,0
+/utility/image-noise-grain-reducer,1,1,0,1
+/utility/image-to-pdf-converter,1,1,0,1
+/utility/raw-dng-preview-to-jpg,1,1,0,1
+/utility/sepia-vintage-film-filter,1,1,0,1
+/utility/watermark-object-remover,1,1,0,1
+/utility/webp-to-jpg-png,1,1,0,1
+/utility/white-background-product-studio,1,1,0,1
+/utility/youtube-thumbnail-resizer,1,1,0,1
+/utility/photo-sharpen-clarity-booster,0,1,0,1

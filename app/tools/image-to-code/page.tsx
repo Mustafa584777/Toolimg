@@ -76,9 +76,9 @@ const imageToCodeStructuredData = {
 };
 
 export const metadata: Metadata = {
-  title: 'Image to Code AI Converter | Screenshot to HTML & Tailwind CSS',
+  title: 'Image to Code AI Converter — Screenshot to HTML & Tailwind',
   description:
-    'Use our free image to code ai converter to turn any UI screenshot, Figma design, or wireframe photo into clean HTML, React JSX, and Tailwind CSS code with live preview.',
+    'Turn any UI screenshot, Figma design, or wireframe into clean HTML, React JSX & Tailwind CSS with live sandboxed preview. 100% free, no signup required.',
   keywords: [
     'image to code ai converter',
     'image to html tailwind css',
@@ -97,13 +97,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: CANONICAL_URL,
-    title: 'Image to Code AI Converter | Screenshot to HTML & Tailwind CSS',
+    title: 'Image to Code AI Converter — Screenshot to HTML & Tailwind',
     description:
-      'Convert UI screenshots, landing page sections, and wireframes into responsive HTML, React JSX, and Tailwind CSS with our free image to code ai converter.',
+      'Turn any UI screenshot, Figma design, or wireframe into clean HTML, React JSX & Tailwind CSS with live sandboxed preview. 100% free, no signup required.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Image to Code AI Converter',
+    title: 'Image to Code AI Converter — Screenshot to HTML & Tailwind',
     description:
       'Turn screenshots and UI mockups into clean HTML, React JSX, and Tailwind CSS code instantly.',
   },

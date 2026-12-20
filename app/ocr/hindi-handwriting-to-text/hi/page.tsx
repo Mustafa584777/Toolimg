@@ -162,10 +162,9 @@ const hindiStructuredData = {
 };
 
 export const metadata: Metadata = {
-  title:
-    'Hindi Handwriting to Text (Hindi Handwriting OCR) — Handwritten Notes Ko Text Me Convert Karein',
+  title: 'Hindi Handwriting to Text — Notes Ko Text Me Badlein Free',
   description:
-    'Apne handwritten Hindi notes aur Devanagari registers ko direct digital text me badlein. Free hindi handwriting ocr jo handwriting to text hindi aur Word export deta hai.',
+    'Apne coaching registers aur handwritten Hindi notes ki photo se instant Unicode text ya Word (.DOC) banayein. Free Hindi Handwriting OCR, bina login ke.',
   keywords: [
     'Convert handwritten notes to editable text',
     'translate writing to text',
@@ -190,13 +189,13 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'hi_IN',
     url: CANONICAL_URL,
-    title: 'Hindi Handwriting to Text (Hindi Handwriting OCR) | toolimg.online',
+    title: 'Hindi Handwriting to Text — Notes Ko Text Me Badlein Free',
     description:
-      'Devanagari handwritten notes ko clean Unicode text me badlein, translate karein aur .DOC Word file download karein.',
+      'Apne coaching registers aur handwritten Hindi notes ki photo se instant Unicode text ya Word (.DOC) banayein. Free Hindi Handwriting OCR, bina login ke.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hindi Handwriting to Text (Hindi Handwriting OCR)',
+    title: 'Hindi Handwriting to Text — Notes Ko Text Me Badlein Free',
     description:
       'Apne handwritten Hindi registers aur notes ko editable Unicode text me badlein.',
   },

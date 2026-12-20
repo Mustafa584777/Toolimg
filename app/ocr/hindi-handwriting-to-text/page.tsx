@@ -127,10 +127,9 @@ const hindiStructuredData = {
 };
 
 export const metadata: Metadata = {
-  title:
-    'Hindi Handwriting to Text (Hindi Handwriting OCR) — Convert Handwritten Notes to Editable Text',
+  title: 'Hindi Handwriting to Text Converter (Free Devanagari OCR)',
   description:
-    'Use our free hindi handwriting ocr to Convert handwritten notes to editable text, translate writing to text in English, and export handwriting to text hindi via a clean handwriting to word converter online.',
+    'Convert Hindi handwritten notes & coaching registers into clean Unicode text or Word (.DOC) online. Translate to English or Hinglish free with no login.',
   keywords: [
     'Convert handwritten notes to editable text',
     'translate writing to text',
@@ -154,15 +153,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: CANONICAL_URL,
-    title: 'Hindi Handwriting to Text (Hindi Handwriting OCR) | toolimg.online',
+    title: 'Hindi Handwriting to Text Converter (Free Devanagari OCR)',
     description:
-      'Convert handwritten notes to editable text in Devanagari script, translate writing to text, and export Word .DOC files online.',
+      'Convert Hindi handwritten notes & coaching registers into clean Unicode text or Word (.DOC) online. Translate to English or Hinglish free with no login.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hindi Handwriting to Text (Hindi Handwriting OCR)',
+    title: 'Hindi Handwriting to Text Converter (Free Devanagari OCR)',
     description:
-      'Convert handwritten Hindi notes to editable Unicode text, translate to English, and download Word .DOC online.',
+      'Convert Hindi handwritten notes into editable Unicode text, translate to English, and download Word .DOC free.',
   },
 };
 

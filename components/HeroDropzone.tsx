@@ -4,13 +4,20 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
+  ArrowUpRight,
+  Code2,
   FileImage,
+  Gauge,
   ImagePlus,
   Infinity as InfinityIcon,
+  Languages,
   Lock,
+  PenLine,
+  RefreshCw,
   ShieldCheck,
   Sparkles,
   UploadCloud,
+  Wand2,
   X,
   Zap,
 } from 'lucide-react';
@@ -177,7 +184,11 @@ export function HeroDropzone() {
 
     actions.push({
       label: 'Handwriting OCR',
-      href: '/ocr',
+      href: '/ocr/handwriting-to-text',
+    });
+    actions.push({
+      label: 'Hindi OCR',
+      href: '/ocr/hindi-handwriting-to-text',
     });
     actions.push({
       label: 'Image to Code',
@@ -360,6 +371,64 @@ export function HeroDropzone() {
                 <p className="mt-4 text-[11px] text-[#9CA3AF]">
                   or drag &amp; drop, paste (Ctrl + V) your file anywhere here
                 </p>
+
+                <div className="mt-5 w-full border-t border-[#F3F4F6] pt-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
+                    Jump Straight to Popular Tools
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+                    <Link
+                      href="/ocr/hindi-handwriting-to-text"
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-3 py-1.5 text-xs font-semibold text-[#C2410C] transition-colors hover:bg-[#FFEDD5]"
+                    >
+                      <Languages className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>Hindi Handwriting OCR</span>
+                      <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    </Link>
+                    <Link
+                      href="/ocr/handwriting-to-text"
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#FDBA74] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
+                    >
+                      <PenLine className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />
+                      <span>Handwriting to Text</span>
+                    </Link>
+                    <Link
+                      href="/compress/compress-image-to-50kb"
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#FDBA74] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
+                    >
+                      <Gauge className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />
+                      <span>Compress to 50KB</span>
+                    </Link>
+                    <Link
+                      href="/compress-image-to-20kb"
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#FDBA74] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
+                    >
+                      <Gauge className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />
+                      <span>Compress to 20KB</span>
+                    </Link>
+                    <Link
+                      href="/tools/image-to-code"
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#FDBA74] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
+                    >
+                      <Code2 className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />
+                      <span>Image to Code AI</span>
+                    </Link>
+                    <Link
+                      href="/tools/gemini-image-to-prompt"
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#FDBA74] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
+                    >
+                      <Wand2 className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />
+                      <span>Image to Prompt</span>
+                    </Link>
+                    <Link
+                      href="/convert/heic-to-jpg"
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#FDBA74] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
+                    >
+                      <RefreshCw className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />
+                      <span>HEIC to JPG</span>
+                    </Link>
+                  </div>
+                </div>
               </div>
             ) : (
               /* Inspected Image State + 1-Click Quick Action Pills */

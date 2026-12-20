@@ -1054,22 +1054,26 @@ export function CreatorToolWorkspace({
           <h1 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
             {renderSplitHeadline(tool.h1Title ?? tool.title)}
           </h1>
-          {isHindiTool && (
+          {(isHindiTool || tool.mode === 'handwriting-to-text') && (
             <p className="mt-2.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-semibold tracking-tight text-[#059669] sm:text-sm">
-              <span>100% Free</span>
+              <span>{isDe ? '100% Kostenlos' : '100% Free'}</span>
               <span aria-hidden="true" className="text-[#D1D5DB]">
                 &middot;
               </span>
-              <span>No Login / Signup</span>
+              <span>{isDe ? 'Ohne Anmeldung' : 'No Login / Signup'}</span>
               <span aria-hidden="true" className="text-[#D1D5DB]">
                 &middot;
               </span>
-              <span>Unlimited Use</span>
+              <span>{isDe ? 'Unbegrenzt nutzbar' : 'Unlimited Use'}</span>
               <span aria-hidden="true" className="text-[#D1D5DB]">
                 &middot;
               </span>
               <span className="text-[#EA580C]">
-                AI Editing, Batch OCR, PDF &amp; Camera Scan
+                {isHindiTool
+                  ? 'AI Editing, Batch OCR, PDF & Camera Scan'
+                  : isDe
+                  ? 'Schreibschrift, Tafeln & Formulare → .TXT'
+                  : 'Cursive, Notebooks, Whiteboards & Instant .TXT'}
               </span>
             </p>
           )}

@@ -1,0 +1,2941 @@
+{
+  "snapshotId": "2026-06-22_to_2026-12-19",
+  "generatedAt": "2026-12-20T06:37:00.000Z",
+  "source": "repo_baseline",
+  "dateRange": {
+    "startDate": "2026-06-22",
+    "endDate": "2026-12-19",
+    "days": 181
+  },
+  "gsc": {
+    "siteUrl": "sc-domain:toolimg.online",
+    "totals": {
+      "clicks": 5,
+      "impressions": 599,
+      "ctr": 0.008347245409015025,
+      "position": 68.13589315525874
+    },
+    "daily": [
+      {
+        "date": "2026-06-22",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-06-23",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-06-24",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-06-25",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-06-26",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-06-27",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-06-28",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-06-29",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 52.5
+      },
+      {
+        "date": "2026-06-30",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-01",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-02",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-03",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "date": "2026-07-04",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-05",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-06",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-07",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-08",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-09",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-10",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-11",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-12",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-13",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-14",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "date": "2026-07-15",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-16",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-17",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-18",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-19",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-20",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-21",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "date": "2026-07-22",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "date": "2026-07-23",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-24",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "date": "2026-07-25",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-26",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-07-27",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "date": "2026-07-28",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "date": "2026-07-29",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 21
+      },
+      {
+        "date": "2026-07-30",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 45
+      },
+      {
+        "date": "2026-07-31",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 46.2
+      },
+      {
+        "date": "2026-08-01",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-02",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 49
+      },
+      {
+        "date": "2026-08-03",
+        "clicks": 1,
+        "impressions": 2,
+        "ctr": 0.5,
+        "position": 31.5
+      },
+      {
+        "date": "2026-08-04",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-05",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "date": "2026-08-06",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-07",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-08",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-09",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-10",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-11",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "date": "2026-08-12",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 61.5
+      },
+      {
+        "date": "2026-08-13",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 25
+      },
+      {
+        "date": "2026-08-14",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-15",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-16",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-17",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-18",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "date": "2026-08-19",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 81
+      },
+      {
+        "date": "2026-08-20",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "date": "2026-08-21",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-22",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-23",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-24",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-25",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-26",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-27",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-28",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-29",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-08-30",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "date": "2026-08-31",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-01",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-02",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-03",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-04",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-05",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-06",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-07",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "date": "2026-09-08",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-09",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-10",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-11",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-12",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-13",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 1.5
+      },
+      {
+        "date": "2026-09-14",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-15",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-16",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-17",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-18",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-19",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-20",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-21",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-22",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-23",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-24",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-25",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-26",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-27",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 84
+      },
+      {
+        "date": "2026-09-28",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-09-29",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 80
+      },
+      {
+        "date": "2026-09-30",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "date": "2026-10-01",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-10-02",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 80
+      },
+      {
+        "date": "2026-10-03",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 83
+      },
+      {
+        "date": "2026-10-04",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 45
+      },
+      {
+        "date": "2026-10-05",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-10-06",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 85
+      },
+      {
+        "date": "2026-10-07",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 41.5
+      },
+      {
+        "date": "2026-10-08",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 80
+      },
+      {
+        "date": "2026-10-09",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 6
+      },
+      {
+        "date": "2026-10-10",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-10-11",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-10-12",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-10-13",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 90.6
+      },
+      {
+        "date": "2026-10-14",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 91.3
+      },
+      {
+        "date": "2026-10-15",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 91.5
+      },
+      {
+        "date": "2026-10-16",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 83.5
+      },
+      {
+        "date": "2026-10-17",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 92.7
+      },
+      {
+        "date": "2026-10-18",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 92.8
+      },
+      {
+        "date": "2026-10-19",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 92.2
+      },
+      {
+        "date": "2026-10-20",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 87.2
+      },
+      {
+        "date": "2026-10-21",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 91.8
+      },
+      {
+        "date": "2026-10-22",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 87.7
+      },
+      {
+        "date": "2026-10-23",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 82.6
+      },
+      {
+        "date": "2026-10-24",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 83.2
+      },
+      {
+        "date": "2026-10-25",
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 80.3
+      },
+      {
+        "date": "2026-10-26",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 87.8
+      },
+      {
+        "date": "2026-10-27",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 93.5
+      },
+      {
+        "date": "2026-10-28",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 96.7
+      },
+      {
+        "date": "2026-10-29",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 25.2
+      },
+      {
+        "date": "2026-10-30",
+        "clicks": 1,
+        "impressions": 4,
+        "ctr": 0.25,
+        "position": 61.2
+      },
+      {
+        "date": "2026-10-31",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 60
+      },
+      {
+        "date": "2026-11-01",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 71
+      },
+      {
+        "date": "2026-11-02",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 66.6
+      },
+      {
+        "date": "2026-11-03",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 88.9
+      },
+      {
+        "date": "2026-11-04",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 72.6
+      },
+      {
+        "date": "2026-11-05",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 80.8
+      },
+      {
+        "date": "2026-11-06",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 84
+      },
+      {
+        "date": "2026-11-07",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 87.2
+      },
+      {
+        "date": "2026-11-08",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 88.8
+      },
+      {
+        "date": "2026-11-09",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 74
+      },
+      {
+        "date": "2026-11-10",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 80.5
+      },
+      {
+        "date": "2026-11-11",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 73
+      },
+      {
+        "date": "2026-11-12",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 86.2
+      },
+      {
+        "date": "2026-11-13",
+        "clicks": 0,
+        "impressions": 10,
+        "ctr": 0,
+        "position": 83.5
+      },
+      {
+        "date": "2026-11-14",
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 87.6
+      },
+      {
+        "date": "2026-11-15",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 83.8
+      },
+      {
+        "date": "2026-11-16",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 83.7
+      },
+      {
+        "date": "2026-11-17",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 57.3
+      },
+      {
+        "date": "2026-11-18",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 49.2
+      },
+      {
+        "date": "2026-11-19",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 68.6
+      },
+      {
+        "date": "2026-11-20",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 85.7
+      },
+      {
+        "date": "2026-11-21",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 65
+      },
+      {
+        "date": "2026-11-22",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 73.5
+      },
+      {
+        "date": "2026-11-23",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 40
+      },
+      {
+        "date": "2026-11-24",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 81.8
+      },
+      {
+        "date": "2026-11-25",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 51.6
+      },
+      {
+        "date": "2026-11-26",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 46.7
+      },
+      {
+        "date": "2026-11-27",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 77
+      },
+      {
+        "date": "2026-11-28",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 60
+      },
+      {
+        "date": "2026-11-29",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 88
+      },
+      {
+        "date": "2026-11-30",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 67.5
+      },
+      {
+        "date": "2026-12-01",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 44
+      },
+      {
+        "date": "2026-12-02",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 89
+      },
+      {
+        "date": "2026-12-03",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 52
+      },
+      {
+        "date": "2026-12-04",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 73
+      },
+      {
+        "date": "2026-12-05",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 57
+      },
+      {
+        "date": "2026-12-06",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 39.8
+      },
+      {
+        "date": "2026-12-07",
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 55.8
+      },
+      {
+        "date": "2026-12-08",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 52.5
+      },
+      {
+        "date": "2026-12-09",
+        "clicks": 0,
+        "impressions": 13,
+        "ctr": 0,
+        "position": 76.9
+      },
+      {
+        "date": "2026-12-10",
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 76.5
+      },
+      {
+        "date": "2026-12-11",
+        "clicks": 1,
+        "impressions": 12,
+        "ctr": 0.0833,
+        "position": 67.8
+      },
+      {
+        "date": "2026-12-12",
+        "clicks": 0,
+        "impressions": 40,
+        "ctr": 0,
+        "position": 77.7
+      },
+      {
+        "date": "2026-12-13",
+        "clicks": 1,
+        "impressions": 40,
+        "ctr": 0.025,
+        "position": 70.9
+      },
+      {
+        "date": "2026-12-14",
+        "clicks": 0,
+        "impressions": 24,
+        "ctr": 0,
+        "position": 74.1
+      },
+      {
+        "date": "2026-12-15",
+        "clicks": 1,
+        "impressions": 20,
+        "ctr": 0.05,
+        "position": 63.4
+      },
+      {
+        "date": "2026-12-16",
+        "clicks": 0,
+        "impressions": 24,
+        "ctr": 0,
+        "position": 63.5
+      },
+      {
+        "date": "2026-12-17",
+        "clicks": 0,
+        "impressions": 20,
+        "ctr": 0,
+        "position": 69.8
+      },
+      {
+        "date": "2026-12-18",
+        "clicks": 0,
+        "impressions": 14,
+        "ctr": 0,
+        "position": 83.8
+      },
+      {
+        "date": "2026-12-19",
+        "clicks": 0,
+        "impressions": 25,
+        "ctr": 0,
+        "position": 43.7
+      }
+    ],
+    "queries": [
+      {
+        "query": "tooligram",
+        "clicks": 0,
+        "impressions": 58,
+        "ctr": 0,
+        "position": 86
+      },
+      {
+        "query": "tooligram вход",
+        "clicks": 0,
+        "impressions": 55,
+        "ctr": 0,
+        "position": 88.05
+      },
+      {
+        "query": "tooligram сайт",
+        "clicks": 0,
+        "impressions": 25,
+        "ctr": 0,
+        "position": 87.28
+      },
+      {
+        "query": "tooligram официальный сайт",
+        "clicks": 0,
+        "impressions": 24,
+        "ctr": 0,
+        "position": 77.83
+      },
+      {
+        "query": "handwriting to text",
+        "clicks": 0,
+        "impressions": 20,
+        "ctr": 0,
+        "position": 81.15
+      },
+      {
+        "query": "тулиграм официальный сайт",
+        "clicks": 0,
+        "impressions": 19,
+        "ctr": 0,
+        "position": 86.79
+      },
+      {
+        "query": "тулиграм вход",
+        "clicks": 0,
+        "impressions": 19,
+        "ctr": 0,
+        "position": 94.26
+      },
+      {
+        "query": "convert handwriting to text",
+        "clicks": 0,
+        "impressions": 18,
+        "ctr": 0,
+        "position": 85
+      },
+      {
+        "query": "convert handwriting to text online free",
+        "clicks": 0,
+        "impressions": 18,
+        "ctr": 0,
+        "position": 86.83
+      },
+      {
+        "query": "handwriting to text converter",
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 82
+      },
+      {
+        "query": "handwriting to text converter online",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 82.12
+      },
+      {
+        "query": "image to code ai",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 76.86
+      },
+      {
+        "query": "hand written to text",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 85.5
+      },
+      {
+        "query": "handwritten to text converter online",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 90.67
+      },
+      {
+        "query": "handwriting to text converter online free",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 94
+      },
+      {
+        "query": "image to code",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 94
+      },
+      {
+        "query": "handwriting to word converter online",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 71.4
+      },
+      {
+        "query": "convert handwritten notes to text",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 78.2
+      },
+      {
+        "query": "scan handwriting to text",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 83.4
+      },
+      {
+        "query": "image to code converter",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 90.8
+      },
+      {
+        "query": "handwriting recognition online",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 93.4
+      },
+      {
+        "query": "handwriting to text online",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 76.25
+      },
+      {
+        "query": "ai image to code",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 76.5
+      },
+      {
+        "query": "translate handwriting to text",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 83
+      },
+      {
+        "query": "handwriting scanner",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 79
+      },
+      {
+        "query": "css to image",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 81.67
+      },
+      {
+        "query": "handwriting to text ai free",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 84.67
+      },
+      {
+        "query": "convert hand written notes to text",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 87.33
+      },
+      {
+        "query": "handwriting to text ai",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 90.33
+      },
+      {
+        "query": "ocr handwriting to text",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 96.67
+      },
+      {
+        "query": "handwriting translation",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 40.5
+      },
+      {
+        "query": "handwriting to digital notes",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 46.5
+      },
+      {
+        "query": "handwriting translator",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 49.5
+      },
+      {
+        "query": "screenshot to code",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 66.5
+      },
+      {
+        "query": "ai convert handwriting to text",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 67
+      },
+      {
+        "query": "image to code ai online",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 73
+      },
+      {
+        "query": "image2code",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 73.5
+      },
+      {
+        "query": "hindi handwriting ocr",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 76
+      },
+      {
+        "query": "hindi handwriting to text",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 78
+      },
+      {
+        "query": "convert handwriting to text online",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 79.5
+      },
+      {
+        "query": "screenshot-to-code",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 81.5
+      },
+      {
+        "query": "change handwriting to text",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 86
+      },
+      {
+        "query": "image to code generator",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 99.5
+      },
+      {
+        "query": "heic to jpg converter online",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 26
+      },
+      {
+        "query": "handwritten to text",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 49
+      },
+      {
+        "query": "html to image",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 50
+      },
+      {
+        "query": "image code maker",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 58
+      },
+      {
+        "query": "instagram carousel splitter",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 59
+      },
+      {
+        "query": "translate writing to text",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 60
+      },
+      {
+        "query": "ink to text",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 76
+      },
+      {
+        "query": "3x3 maker",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 77
+      },
+      {
+        "query": "handschrift in text umwandeln kostenlos",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 77
+      },
+      {
+        "query": "scan handwriting and convert to text",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 78
+      },
+      {
+        "query": "handwriting to text hindi",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 80
+      },
+      {
+        "query": "2x2 passport photo online",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 84
+      },
+      {
+        "query": "image into code",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 84
+      },
+      {
+        "query": "picture to code converter",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 87
+      },
+      {
+        "query": "हस्तलेखन को टेक्स्ट में बदलना",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 87
+      },
+      {
+        "query": "hindi handwriting to text converter online free",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 89
+      },
+      {
+        "query": "writing scanner online",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 89
+      },
+      {
+        "query": "handwriting transcription",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 93
+      },
+      {
+        "query": "handwritten notes to text",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 94
+      },
+      {
+        "query": "picture to code",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 94
+      },
+      {
+        "query": "text to handwriting hindi",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 94
+      },
+      {
+        "query": "handwritten to word converter online free",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 97
+      },
+      {
+        "query": "free handwriting to text converter",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 98
+      },
+      {
+        "query": "handwritten to text converter",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 98
+      },
+      {
+        "query": "image to code converter free",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 98
+      },
+      {
+        "query": "handwriting translate",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 100
+      }
+    ],
+    "pages": [
+      {
+        "page": "https://toolimg.online/ocr/hindi-handwriting-to-text",
+        "clicks": 3,
+        "impressions": 19,
+        "ctr": 0.15789999999999998,
+        "position": 41.53
+      },
+      {
+        "page": "https://toolimg.online/",
+        "clicks": 1,
+        "impressions": 33,
+        "ctr": 0.030299999999999997,
+        "position": 24.64
+      },
+      {
+        "page": "https://toolimg.online/about.html",
+        "clicks": 1,
+        "impressions": 17,
+        "ctr": 0.0588,
+        "position": 7.47
+      },
+      {
+        "page": "https://toolimg.online/terms.html",
+        "clicks": 0,
+        "impressions": 159,
+        "ctr": 0,
+        "position": 79.8
+      },
+      {
+        "page": "https://toolimg.online/ocr/handwriting-to-text",
+        "clicks": 0,
+        "impressions": 153,
+        "ctr": 0,
+        "position": 83.24
+      },
+      {
+        "page": "https://toolimg.online/contact.html",
+        "clicks": 0,
+        "impressions": 75,
+        "ctr": 0,
+        "position": 69.57
+      },
+      {
+        "page": "https://toolimg.online/tools/image-to-code/",
+        "clicks": 0,
+        "impressions": 50,
+        "ctr": 0,
+        "position": 71.78
+      },
+      {
+        "page": "https://toolimg.online/tools/hindi-handwriting-to-text",
+        "clicks": 0,
+        "impressions": 35,
+        "ctr": 0,
+        "position": 45.17
+      },
+      {
+        "page": "https://toolimg.online/about",
+        "clicks": 0,
+        "impressions": 33,
+        "ctr": 0,
+        "position": 58.73
+      },
+      {
+        "page": "https://toolimg.online/tools/image-to-code",
+        "clicks": 0,
+        "impressions": 31,
+        "ctr": 0,
+        "position": 68.45
+      },
+      {
+        "page": "https://toolimg.online/disclaimer.html",
+        "clicks": 0,
+        "impressions": 21,
+        "ctr": 0,
+        "position": 24.05
+      },
+      {
+        "page": "https://www.toolimg.online/",
+        "clicks": 0,
+        "impressions": 18,
+        "ctr": 0,
+        "position": 31.06
+      },
+      {
+        "page": "https://toolimg.online/privacy-policy.html",
+        "clicks": 0,
+        "impressions": 17,
+        "ctr": 0,
+        "position": 22.82
+      },
+      {
+        "page": "https://toolimg.online/refund-policy.html",
+        "clicks": 0,
+        "impressions": 14,
+        "ctr": 0,
+        "position": 13.21
+      },
+      {
+        "page": "https://toolimg.online/tools/handwriting-to-text/",
+        "clicks": 0,
+        "impressions": 13,
+        "ctr": 0,
+        "position": 9.38
+      },
+      {
+        "page": "https://toolimg.online/tools/html-to-image/",
+        "clicks": 0,
+        "impressions": 13,
+        "ctr": 0,
+        "position": 11.92
+      },
+      {
+        "page": "https://toolimg.online/tools/hindi-handwriting-to-text/",
+        "clicks": 0,
+        "impressions": 13,
+        "ctr": 0,
+        "position": 32.77
+      },
+      {
+        "page": "https://toolimg.online/tools/handwriting-to-text",
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0,
+        "position": 63.5
+      },
+      {
+        "page": "https://toolimg.online/ocr/hindi-handwriting-to-text/hi",
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 8.11
+      },
+      {
+        "page": "https://www.toolimg.online/tools/image-to-code/",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 4.38
+      },
+      {
+        "page": "https://toolimg.online/tools/html-to-image",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 66.12
+      },
+      {
+        "page": "https://prompts.toolimg.online/",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 5.2
+      },
+      {
+        "page": "https://toolimg.online/social-resize/instagram-carousel-splitter",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 33.2
+      },
+      {
+        "page": "https://toolimg.online/split-image-into-3x3-grid",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 36.4
+      },
+      {
+        "page": "https://toolimg.online/tools/gemini-image-to-prompt",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 55.8
+      },
+      {
+        "page": "https://toolimg.online/pricing/",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 2.33
+      },
+      {
+        "page": "https://www.toolimg.online/tools/hindi-handwriting-to-text/",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 4.67
+      },
+      {
+        "page": "https://toolimg.online/de/ocr/handschrift-in-text-umwandeln-kostenlos",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "page": "https://toolimg.online/disclaimer",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "page": "https://toolimg.online/uk-passport-photo-35x45mm",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "page": "https://toolimg.online/tools/gemini-image-to-prompt-2/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "page": "https://toolimg.online/convert/heic-to-jpg",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 26
+      },
+      {
+        "page": "https://toolimg.online/social-resize/us-passport-photo-2x2",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 84
+      }
+    ],
+    "countries": [
+      {
+        "country": "India",
+        "clicks": 4,
+        "impressions": 217,
+        "ctr": 0.0184,
+        "position": 59.41
+      },
+      {
+        "country": "Japan",
+        "clicks": 1,
+        "impressions": 1,
+        "ctr": 1,
+        "position": 2
+      },
+      {
+        "country": "Russia",
+        "clicks": 0,
+        "impressions": 181,
+        "ctr": 0,
+        "position": 86.37
+      },
+      {
+        "country": "United States",
+        "clicks": 0,
+        "impressions": 76,
+        "ctr": 0,
+        "position": 65.76
+      },
+      {
+        "country": "Ukraine",
+        "clicks": 0,
+        "impressions": 23,
+        "ctr": 0,
+        "position": 80.43
+      },
+      {
+        "country": "Pakistan",
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 31.07
+      },
+      {
+        "country": "Brazil",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 63.38
+      },
+      {
+        "country": "United Kingdom",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 30.14
+      },
+      {
+        "country": "Bangladesh",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 69
+      },
+      {
+        "country": "Philippines",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 52.5
+      },
+      {
+        "country": "South Africa",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 71.2
+      },
+      {
+        "country": "Canada",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 78.6
+      },
+      {
+        "country": "Vietnam",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 54.5
+      },
+      {
+        "country": "Germany",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "country": "United Arab Emirates",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 39
+      },
+      {
+        "country": "Singapore",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 62.67
+      },
+      {
+        "country": "Argentina",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 96.67
+      },
+      {
+        "country": "Indonesia",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 41
+      },
+      {
+        "country": "Kuwait",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 44.5
+      },
+      {
+        "country": "France",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 75.5
+      },
+      {
+        "country": "Algeria",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 77.5
+      },
+      {
+        "country": "Spain",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 89
+      },
+      {
+        "country": "Italy",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 92
+      },
+      {
+        "country": "Costa Rica",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "country": "China",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 6
+      },
+      {
+        "country": "Gambia",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "country": "Sweden",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "country": "Hong Kong",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "country": "Slovenia",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 29
+      },
+      {
+        "country": "Nepal",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 36
+      },
+      {
+        "country": "Tunisia",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 40
+      },
+      {
+        "country": "Mexico",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 50
+      },
+      {
+        "country": "Belarus",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 59
+      },
+      {
+        "country": "Honduras",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 60
+      },
+      {
+        "country": "Cambodia",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 61
+      },
+      {
+        "country": "Peru",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 61
+      },
+      {
+        "country": "Saudi Arabia",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 64
+      },
+      {
+        "country": "Albania",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 76
+      },
+      {
+        "country": "Thailand",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 76
+      },
+      {
+        "country": "Kazakhstan",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 92
+      },
+      {
+        "country": "Egypt",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 93
+      },
+      {
+        "country": "Colombia",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 98
+      },
+      {
+        "country": "Trinidad & Tobago",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 98
+      }
+    ],
+    "devices": [
+      {
+        "device": "Mobile",
+        "clicks": 4,
+        "impressions": 209,
+        "ctr": 0.0191,
+        "position": 66.29
+      },
+      {
+        "device": "Desktop",
+        "clicks": 1,
+        "impressions": 385,
+        "ctr": 0.0026,
+        "position": 69.37
+      },
+      {
+        "device": "Tablet",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 50.6
+      }
+    ]
+  },
+  "ga4": {
+    "propertyId": "ToolIMG (GA4 Manual Export)",
+    "totals": {
+      "activeUsers": 588,
+      "sessions": 588,
+      "screenPageViews": 826,
+      "engagedSessions": 224,
+      "engagementRate": 0.38132628328170504,
+      "bounceRate": 0.618673716718295,
+      "averageSessionDuration": 10.84013605442177
+    },
+    "daily": [],
+    "landingPages": [
+      {
+        "landingPage": "/",
+        "screenPageViews": 536,
+        "activeUsers": 361,
+        "sessions": 361,
+        "averageSessionDuration": 8.930747922437673,
+        "bounceRate": 0.6919431279620853
+      },
+      {
+        "landingPage": "/tools/hindi-handwriting-to-text/",
+        "screenPageViews": 32,
+        "activeUsers": 30,
+        "sessions": 30,
+        "averageSessionDuration": 3.933333333333333,
+        "bounceRate": 0.8
+      },
+      {
+        "landingPage": "/tools/image-to-code/",
+        "screenPageViews": 29,
+        "activeUsers": 9,
+        "sessions": 9,
+        "averageSessionDuration": 57.111111111111114,
+        "bounceRate": 0.2631578947368421
+      },
+      {
+        "landingPage": "/compress/compress-image-to-50kb",
+        "screenPageViews": 26,
+        "activeUsers": 16,
+        "sessions": 16,
+        "averageSessionDuration": 19.875,
+        "bounceRate": 0.15789473684210525
+      },
+      {
+        "landingPage": "/tools/html-to-image/",
+        "screenPageViews": 16,
+        "activeUsers": 9,
+        "sessions": 9,
+        "averageSessionDuration": 14.444444444444445,
+        "bounceRate": 0.4666666666666667
+      },
+      {
+        "landingPage": "/tools/",
+        "screenPageViews": 15,
+        "activeUsers": 8,
+        "sessions": 8,
+        "averageSessionDuration": 10.25,
+        "bounceRate": 0.09090909090909091
+      },
+      {
+        "landingPage": "/tools/gemini-image-to-prompt",
+        "screenPageViews": 14,
+        "activeUsers": 10,
+        "sessions": 10,
+        "averageSessionDuration": 16,
+        "bounceRate": 0.25
+      },
+      {
+        "landingPage": "/pricing/",
+        "screenPageViews": 11,
+        "activeUsers": 7,
+        "sessions": 7,
+        "averageSessionDuration": 55.714285714285715,
+        "bounceRate": 0.1111111111111111
+      },
+      {
+        "landingPage": "/tools/handwriting-to-text/",
+        "screenPageViews": 9,
+        "activeUsers": 8,
+        "sessions": 8,
+        "averageSessionDuration": 20,
+        "bounceRate": 0.4444444444444444
+      },
+      {
+        "landingPage": "/social-resize/instagram-carousel-splitter",
+        "screenPageViews": 7,
+        "activeUsers": 6,
+        "sessions": 6,
+        "averageSessionDuration": 12.833333333333334,
+        "bounceRate": 0.6666666666666666
+      },
+      {
+        "landingPage": "/compress-image-to-20kb",
+        "screenPageViews": 6,
+        "activeUsers": 6,
+        "sessions": 6,
+        "averageSessionDuration": 11.666666666666666,
+        "bounceRate": 0.3333333333333333
+      },
+      {
+        "landingPage": "/social-resize/us-passport-photo-2x2",
+        "screenPageViews": 6,
+        "activeUsers": 6,
+        "sessions": 6,
+        "averageSessionDuration": 13.5,
+        "bounceRate": 0.5
+      },
+      {
+        "landingPage": "/tools/image-to-code",
+        "screenPageViews": 6,
+        "activeUsers": 5,
+        "sessions": 5,
+        "averageSessionDuration": 17.8,
+        "bounceRate": 0.16666666666666666
+      },
+      {
+        "landingPage": "/privacy-dev/pick-color-from-image",
+        "screenPageViews": 5,
+        "activeUsers": 3,
+        "sessions": 3,
+        "averageSessionDuration": 4.666666666666667,
+        "bounceRate": 0.5
+      },
+      {
+        "landingPage": "/convert/png-to-jpg",
+        "screenPageViews": 4,
+        "activeUsers": 4,
+        "sessions": 4,
+        "averageSessionDuration": 5.75,
+        "bounceRate": 0.5
+      },
+      {
+        "landingPage": "/convert/svg-to-png",
+        "screenPageViews": 4,
+        "activeUsers": 4,
+        "sessions": 4,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/ocr/hindi-handwriting-to-text",
+        "screenPageViews": 4,
+        "activeUsers": 3,
+        "sessions": 3,
+        "averageSessionDuration": 55.666666666666664,
+        "bounceRate": 0.6666666666666666
+      },
+      {
+        "landingPage": "/privacy-dev/remove-exif-data",
+        "screenPageViews": 4,
+        "activeUsers": 4,
+        "sessions": 4,
+        "averageSessionDuration": 1.25,
+        "bounceRate": 0.5
+      },
+      {
+        "landingPage": "/social-resize",
+        "screenPageViews": 4,
+        "activeUsers": 4,
+        "sessions": 4,
+        "averageSessionDuration": 2.5,
+        "bounceRate": 0.75
+      },
+      {
+        "landingPage": "/social-resize/circle-crop-image",
+        "screenPageViews": 4,
+        "activeUsers": 4,
+        "sessions": 4,
+        "averageSessionDuration": 14.5,
+        "bounceRate": 0.5
+      },
+      {
+        "landingPage": "/tools/gemini-image-to-prompt/",
+        "screenPageViews": 4,
+        "activeUsers": 4,
+        "sessions": 4,
+        "averageSessionDuration": 21.25,
+        "bounceRate": 0.25
+      },
+      {
+        "landingPage": "/about",
+        "screenPageViews": 3,
+        "activeUsers": 2,
+        "sessions": 2,
+        "averageSessionDuration": 0,
+        "bounceRate": 0.5
+      },
+      {
+        "landingPage": "/base64-to-image",
+        "screenPageViews": 3,
+        "activeUsers": 3,
+        "sessions": 3,
+        "averageSessionDuration": 10.333333333333334,
+        "bounceRate": 0.6666666666666666
+      },
+      {
+        "landingPage": "/contact",
+        "screenPageViews": 3,
+        "activeUsers": 2,
+        "sessions": 2,
+        "averageSessionDuration": 0,
+        "bounceRate": 0.5
+      },
+      {
+        "landingPage": "/convert",
+        "screenPageViews": 3,
+        "activeUsers": 3,
+        "sessions": 3,
+        "averageSessionDuration": 6.666666666666667,
+        "bounceRate": 0.6666666666666666
+      },
+      {
+        "landingPage": "/convert/heic-to-jpg",
+        "screenPageViews": 3,
+        "activeUsers": 3,
+        "sessions": 3,
+        "averageSessionDuration": 0.3333333333333333,
+        "bounceRate": 0.6666666666666666
+      },
+      {
+        "landingPage": "/dashboard/",
+        "screenPageViews": 3,
+        "activeUsers": 3,
+        "sessions": 3,
+        "averageSessionDuration": 14,
+        "bounceRate": 0
+      },
+      {
+        "landingPage": "/ocr/handwriting-to-text",
+        "screenPageViews": 3,
+        "activeUsers": 3,
+        "sessions": 3,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/privacy-dev/image-to-base64",
+        "screenPageViews": 3,
+        "activeUsers": 3,
+        "sessions": 3,
+        "averageSessionDuration": 17.333333333333332,
+        "bounceRate": 0.6666666666666666
+      },
+      {
+        "landingPage": "/social-resize/discord-emoji-resizer-128x128",
+        "screenPageViews": 3,
+        "activeUsers": 3,
+        "sessions": 3,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/split-image-into-3x3-grid",
+        "screenPageViews": 3,
+        "activeUsers": 3,
+        "sessions": 3,
+        "averageSessionDuration": 14.666666666666666,
+        "bounceRate": 0.3333333333333333
+      },
+      {
+        "landingPage": "/tools/html-to-image",
+        "screenPageViews": 3,
+        "activeUsers": 3,
+        "sessions": 3,
+        "averageSessionDuration": 8.666666666666666,
+        "bounceRate": 0.6666666666666666
+      },
+      {
+        "landingPage": "/tools/text-to-image-generator/",
+        "screenPageViews": 3,
+        "activeUsers": 3,
+        "sessions": 3,
+        "averageSessionDuration": 31.666666666666668,
+        "bounceRate": 0
+      },
+      {
+        "landingPage": "/utility/screenshot-mockup-frame-maker",
+        "screenPageViews": 3,
+        "activeUsers": 3,
+        "sessions": 3,
+        "averageSessionDuration": 8.666666666666666,
+        "bounceRate": 0.3333333333333333
+      },
+      {
+        "landingPage": "/compress-image-to-100kb",
+        "screenPageViews": 2,
+        "activeUsers": 2,
+        "sessions": 2,
+        "averageSessionDuration": 15,
+        "bounceRate": 0
+      },
+      {
+        "landingPage": "/disclaimer",
+        "screenPageViews": 2,
+        "activeUsers": 2,
+        "sessions": 2,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/imprint",
+        "screenPageViews": 2,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 2,
+        "bounceRate": 0
+      },
+      {
+        "landingPage": "/privacy-dev",
+        "screenPageViews": 2,
+        "activeUsers": 2,
+        "sessions": 2,
+        "averageSessionDuration": 17.5,
+        "bounceRate": 0.5
+      },
+      {
+        "landingPage": "/privacy-policy",
+        "screenPageViews": 2,
+        "activeUsers": 2,
+        "sessions": 2,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/terms.html",
+        "screenPageViews": 2,
+        "activeUsers": 2,
+        "sessions": 2,
+        "averageSessionDuration": 3.5,
+        "bounceRate": 0
+      },
+      {
+        "landingPage": "/tools/handwriting-to-text",
+        "screenPageViews": 2,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 0
+      },
+      {
+        "landingPage": "/tools/hindi-handwriting-to-text",
+        "screenPageViews": 2,
+        "activeUsers": 2,
+        "sessions": 2,
+        "averageSessionDuration": 17.5,
+        "bounceRate": 0.5
+      },
+      {
+        "landingPage": "/utility/social-media-og-image-maker",
+        "screenPageViews": 2,
+        "activeUsers": 2,
+        "sessions": 2,
+        "averageSessionDuration": 5.5,
+        "bounceRate": 0.5
+      },
+      {
+        "landingPage": "/about.html",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 0
+      },
+      {
+        "landingPage": "/ar",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 10,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/compress",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 43,
+        "bounceRate": 0
+      },
+      {
+        "landingPage": "/contact.html",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 70,
+        "bounceRate": 0
+      },
+      {
+        "landingPage": "/de",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/de/tools/hindi-handwriting-to-text",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/es",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/ocr",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/privacy-policy.html",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 1,
+        "bounceRate": 0
+      },
+      {
+        "landingPage": "/ru/tools/hindi-handwriting-to-text",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 10,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/terms",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/utility/bulk-image-resizer",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/utility/gif-to-sprite-sheet-frames",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/utility/grayscale-bw-filter",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/utility/image-cropper",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 8,
+        "bounceRate": 0
+      },
+      {
+        "landingPage": "/utility/image-noise-grain-reducer",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/utility/image-to-pdf-converter",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/utility/raw-dng-preview-to-jpg",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/utility/sepia-vintage-film-filter",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/utility/watermark-object-remover",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/utility/webp-to-jpg-png",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/utility/white-background-product-studio",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/utility/youtube-thumbnail-resizer",
+        "screenPageViews": 1,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      },
+      {
+        "landingPage": "/utility/photo-sharpen-clarity-booster",
+        "screenPageViews": 0,
+        "activeUsers": 1,
+        "sessions": 1,
+        "averageSessionDuration": 0,
+        "bounceRate": 1
+      }
+    ],
+    "sources": [],
+    "countries": [],
+    "devices": []
+  },
+  "diagnostics": {
+    "performing": [
+      {
+        "id": "win-hindi-ocr",
+        "source": "GSC",
+        "title": "Converting Page: /ocr/hindi-handwriting-to-text",
+        "metric": "3 clicks · 15.8% CTR · 55.7s GA4 engagement",
+        "detail": "Primary click driver; /hi edition already reached Pos 8.11."
+      },
+      {
+        "id": "win-50kb",
+        "source": "GA4",
+        "title": "Lowest Bounce Tool: /compress/compress-image-to-50kb",
+        "metric": "26 views · 15.8% bounce · 19.9s avg",
+        "detail": "Users convert smoothly once they land directly on this tool."
+      },
+      {
+        "id": "win-img2code",
+        "source": "GA4",
+        "title": "Highest Stickiness: /tools/image-to-code",
+        "metric": "35 views combined · 57.1s avg · 26.3% bounce",
+        "detail": "Strongest developer retention; split across trailing-slash and www."
+      }
+    ],
+    "notPerforming": [
+      {
+        "id": "tech-robots",
+        "source": "GSC",
+        "title": "Blocked by robots.txt (9 pages Failed)",
+        "metric": "public/robots.txt blocks /ru/, /fr/, /ar/, /en/, /pricing/, /utility/",
+        "detail": "Prevents Googlebot from seeing 301/404 status on migrated URLs."
+      },
+      {
+        "id": "tech-redirects",
+        "source": "GSC",
+        "title": "2-Hop Redirect Chains & Duplicate Canonical (27 pages Failed)",
+        "metric": "14 Alternate canonical + 13 Redirect failures",
+        "detail": "Trailing-slash redirects chain via Next.js trailingSlash:false; /compress-image-to-50kb returns 200 duplicate."
+      },
+      {
+        "id": "tech-404s",
+        "source": "Combined",
+        "title": "Live Traffic Hitting Legacy 404s (/pricing/, /tools/, /dashboard/)",
+        "metric": "6 GSC 404s + 29+ GA4 views on dead paths",
+        "detail": "Add clean 1-hop 301 redirects for legacy paths receiving real users."
+      },
+      {
+        "id": "ux-home-bounce",
+        "source": "GA4",
+        "title": "Homepage Bounce (69.2%) & Legacy /tools/hindi-handwriting-to-text/ (80% Bounce)",
+        "metric": "536 views on / (8.9s avg) · 32 views on old Hindi OCR path",
+        "detail": "Tighten above-the-fold tool launch on / and speed up canonical redirect."
+      }
+    ]
+  }
+}

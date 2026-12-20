@@ -7,6 +7,45 @@ Whenever a new GSC export is added:
 
 ---
 
+## Snapshot #2: 2026-06-22 to 2026-12-19 (Combined GSC + Index Coverage + GA4 Technical Audit)
+
+- **GSC Archive Folder:** `analytics/gsc/2026-06-23_to_2026-12-19/`
+- **Index Coverage Folder:** `analytics/indexing/2026-12-20/`
+- **GA4 Pages Folder:** `analytics/ga4/2026-01-01_to_2026-12-20/`
+- **Delta vs. Snapshot #1 (Dec 17 → Dec 19):**
+  - **GSC Totals:** `5` Clicks · `599` Impressions (`+40` in 2 days) · `0.83%` CTR · Dec 19 Avg Position jumped to `43.7`
+  - **Index Coverage (`2026-12-14`):** `30` Indexed (up from `11` on Dec 4, `+173%`!) · `53` Not Indexed (down from `64`)
+  - **GA4 Totals (`2026-01-01` to `2026-12-20`):** `826` Views across `67` URL paths (`536` on `/`, `290` on inner pages)
+
+### 1. Index Coverage Breakdown (`analytics/indexing/2026-12-20/`)
+
+| Reason | Source | Validation | Pages | Technical Root Cause Verified in Codebase |
+| --- | --- | --- | ---: | --- |
+| Alternate page with proper canonical tag | Website | Failed | **14** | Duplicate 200 OK routes (`/compress-image-to-50kb` vs `/compress/compress-image-to-50kb`), trailing-slash duplicates, and `www.toolimg.online` vs apex |
+| Page with redirect | Website | Failed | **13** | 2-hop redirect chains (`/.../` → 308 strip slash → 308 final URL) caused by Next.js trailing-slash normalization before `next.config.ts` `redirects()` |
+| Blocked by robots.txt | Website | Failed | **9** | `public/robots.txt` blocks `/ru/`, `/fr/`, `/ar/`, `/en/`, `/pricing/`, `/de/tools/*`, `/utility/` so Googlebot cannot crawl their 301/404 status |
+| Not found (404) | Website | Started | **6** | Legacy URLs still getting real hits (`/pricing/`, `/tools/`, `/dashboard/`, `/imprint`, `/tools/text-to-image-generator/`, `/ar`, `/de`, `/es`) with no 301 rules |
+| Discovered - currently not indexed | Google systems | Passed | **7** | Pending crawl budget freed once blocked/redirecting legacy URLs settle |
+| Crawled - currently not indexed | Google systems | Not Started | **3** | Internal link authority & canonical consolidation needed |
+| Excluded by `noindex` tag | Website | Started | **1** | Expected (`/utility/*` or `/admin-panel`) |
+
+### 2. GA4 Engagement vs. Bounce Highlights (`2026-01-01` to `2026-12-20`)
+
+| Path | Views | Active Users | Avg Engagement | Bounce Rate | Insight |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `/` (Homepage) | 536 | 361 | 8.9s | **69.2%** | Most traffic lands on `/`; ~69% leave without opening an inner tool |
+| `/tools/hindi-handwriting-to-text/` | 32 | 30 | 3.9s | **80.0%** | **Critical UX/Redirect leak:** Top legacy URL suffers 2-hop redirect & loses 80% of visitors |
+| `/tools/image-to-code/` | 29 | 9 | **57.1s** | **26.3%** | Strongest sticky engagement tool on GA4 |
+| `/compress/compress-image-to-50kb` | 26 | 16 | 19.9s | **15.8%** | **Lowest bounce rate (`15.8%`)** — users love exact-KB compression once they reach it |
+| `/tools/html-to-image/` | 16 | 9 | 14.4s | 46.7% | Solid engagement (also split across `/tools/html-to-image` without slash) |
+| `/tools/` | 15 | 8 | 10.3s | 9.1% | Legacy URL with zero redirect rule (404 on current site) |
+| `/tools/gemini-image-to-prompt` | 14 | 10 | 16.0s | **25.0%** | High retention (`75%` engaged) |
+| `/pricing/` | 11 | 7 | 55.7s | 11.1% | Legacy URL returning 404 & blocked in `robots.txt` (`3` GSC impr at pos `2.33`!) |
+| `/ocr/hindi-handwriting-to-text` | 4 | 3 | **55.7s** | 66.7% | #1 GSC click-winner (`3` clicks, `15.79%` CTR, `55.7s` engagement) |
+| `/ocr/hindi-handwriting-to-text/hi` | — | — | — | — | Jumped to `9` GSC impr at **Avg Pos `8.11`** (Page 1!) |
+
+---
+
 ## Snapshot #1: 2026-06-22 to 2026-12-17 (6-Month Baseline)
 
 - **Raw CSV Folder:** `analytics/gsc/2026-06-22_to_2026-12-17/`

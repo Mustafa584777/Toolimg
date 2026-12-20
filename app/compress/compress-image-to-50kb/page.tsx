@@ -68,9 +68,9 @@ const structuredData50Kb = {
 };
 
 export const metadata: Metadata = {
-  title: 'Compress Image to 50KB Online Free — Exact KB Photo Compressor',
+  title: 'Compress Image to 50KB Online Free — Exact KB Compressor',
   description:
-    'Compress image to 50KB online free with binary-search KB precision. Reduce JPG, PNG, and WebP photos under 50KB locally for exam portals, visas, and job forms.',
+    'Compress JPG, PNG & WebP photos strictly under 50KB in 1 click inside your browser. Zero server uploads—built for visa, passport & exam photo forms.',
   keywords: [
     'compress image to 50kb',
     'compress image to exact kb',
@@ -88,13 +88,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: CANONICAL_URL,
-    title: 'Compress Image to 50KB Online Free | toolimg.online',
+    title: 'Compress Image to 50KB Online Free — Exact KB Compressor',
     description:
-      'Shrink portrait and document JPGs strictly under 50KB locally in your browser with zero uploads.',
+      'Compress JPG, PNG & WebP photos strictly under 50KB in 1 click inside your browser. Zero server uploads—built for visa, passport & exam photo forms.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Compress Image to 50KB Online Free',
+    title: 'Compress Image to 50KB Online Free — Exact KB Compressor',
     description:
       'Exact 50KB binary-search image compression directly in browser memory.',
   },
