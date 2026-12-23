@@ -443,7 +443,7 @@ export function ToolWorkspace({
   };
 
   return (
-    <div className="hero-orange-glow py-8 sm:py-12">
+    <div className="hero-orange-glow py-6 sm:py-8">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         {/* Centered Breadcrumb + Privacy Pill */}
         <div className="flex flex-wrap items-center justify-center gap-3">
@@ -517,19 +517,9 @@ export function ToolWorkspace({
           </span>
         </div>
 
-        {/* Centered Tool Header */}
-        <div className="mx-auto mt-5 max-w-3xl text-center">
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
-            {renderSplitHeadline(title)}
-          </h1>
-          <p className="mx-auto mt-2.5 max-w-2xl text-sm leading-relaxed text-[#6B7280] sm:text-base">
-            {description}
-          </p>
-        </div>
-
         {/* Horizontal Format / Preset Bar Above Workspace */}
         {mode !== 'exif-remove' && mode !== 'circle-crop' && mode !== 'color-picker' && (
-          <div className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-2">
+          <div className="mx-auto mt-5 flex max-w-4xl flex-wrap items-center justify-center gap-2">
             {mode === 'compress-kb' && (
               <>
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
@@ -1172,6 +1162,16 @@ export function ToolWorkspace({
               </div>
             </div>
           )}
+        </div>
+
+        {/* Tool Header & Editorial Context Below Interactive Workspace */}
+        <div className="mx-auto mt-10 max-w-3xl text-center">
+          <h1 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
+            {renderSplitHeadline(title)}
+          </h1>
+          <p className="mx-auto mt-2.5 max-w-2xl text-sm leading-relaxed text-[#6B7280] sm:text-base">
+            {description}
+          </p>
         </div>
 
         {mode !== 'compress-kb' &&

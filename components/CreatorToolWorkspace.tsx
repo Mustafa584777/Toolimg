@@ -1022,7 +1022,7 @@ export function CreatorToolWorkspace({
   const previewHtmlDocument = `<!doctype html><html><head><style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;}${cssInput}</style></head><body>${htmlInput}</body></html>`;
 
   return (
-    <div className="hero-orange-glow py-8 sm:py-12">
+    <div className="hero-orange-glow py-6 sm:py-8">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="flex flex-wrap items-center justify-center gap-3">
           <nav
@@ -1092,41 +1092,9 @@ export function CreatorToolWorkspace({
           )}
         </div>
 
-        <div className="mx-auto mt-5 max-w-3xl text-center">
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
-            {renderSplitHeadline(tool.h1Title ?? tool.title)}
-          </h1>
-          {(isHindiTool || tool.mode === 'handwriting-to-text') && (
-            <p className="mt-2.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-semibold tracking-tight text-[#059669] sm:text-sm">
-              <span>{isDe ? '100% Kostenlos' : '100% Free'}</span>
-              <span aria-hidden="true" className="text-[#D1D5DB]">
-                &middot;
-              </span>
-              <span>{isDe ? 'Ohne Anmeldung' : 'No Login / Signup'}</span>
-              <span aria-hidden="true" className="text-[#D1D5DB]">
-                &middot;
-              </span>
-              <span>{isDe ? 'Unbegrenzt nutzbar' : 'Unlimited Use'}</span>
-              <span aria-hidden="true" className="text-[#D1D5DB]">
-                &middot;
-              </span>
-              <span className="text-[#EA580C]">
-                {isHindiTool
-                  ? 'AI Editing, Batch OCR, PDF & Camera Scan'
-                  : isDe
-                  ? 'Schreibschrift, Tafeln & Formulare → .TXT'
-                  : 'Cursive, Notebooks, Whiteboards & Instant .TXT'}
-              </span>
-            </p>
-          )}
-          <p className="mx-auto mt-2.5 max-w-2xl text-sm leading-relaxed text-[#6B7280] sm:text-base">
-            {tool.description}
-          </p>
-        </div>
-
-        {/* Horizontal Format / Mode Strip Above Upload Box */}
+        {/* Horizontal Format / Mode Strip Directly Under Breadcrumbs */}
         {tool.mode === 'handwriting-to-text' && (
-          <div className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-2">
+          <div className="mx-auto mt-5 flex max-w-4xl flex-wrap items-center justify-center gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
               {isDe ? 'Scan-Modus:' : 'Scan Preset:'}
             </span>
@@ -2038,152 +2006,80 @@ export function CreatorToolWorkspace({
               </p>
             )}
 
-            {/* Instant Visual Before -> After Proof Preview (Visible before upload so visitors see real output immediately) */}
+            {/* Clean Borderless Live Optical Scan Preview Directly on White Body Background */}
             {(isHindiTool ? hindiQueue.length === 0 : !sourceImage) &&
               !textOutput &&
               (tool.mode === 'hindi-handwriting-to-text' ||
                 tool.mode === 'handwriting-to-text' ||
                 tool.mode === 'image-to-code' ||
                 tool.mode === 'gemini-image-to-prompt') && (
-                <div className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-[0_6px_24px_-12px_rgba(17,24,39,0.08)] sm:p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F3F4F6] pb-3">
-                    <div>
-                      <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#EA580C]">
-                        {isDe
-                          ? 'SOFORT-VORSCHAU · VORHER → NACHHER'
-                          : isHi
-                          ? 'LIVE SCAN PREVIEW · HANDWRITING SE UNICODE TEXT'
-                          : 'INSTANT PROOF · BEFORE → AFTER'}
-                      </p>
-                      <h2 className="mt-0.5 font-[family-name:var(--font-display)] text-sm font-bold text-[#111827] sm:text-base">
-                        {tool.mode === 'hindi-handwriting-to-text'
-                          ? isHi
-                            ? 'Dekhein kaise handwritten photo scan hokar saaf Hindi text banti hai'
-                            : 'Watch how a handwritten Hindi photo scans into clean Unicode text'
-                          : tool.mode === 'handwriting-to-text'
-                          ? isDe
-                            ? 'So scannt das Tool Handschrift direkt in bearbeitbaren Text'
-                            : 'Watch how a handwritten notebook photo scans into clean editable text'
-                          : tool.mode === 'image-to-code'
-                          ? 'Watch how a UI screenshot scans into clean Tailwind HTML'
-                          : 'Watch how a reference photo turns into a structured generation prompt'}
-                      </h2>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        trackToolEvent('proof_preview_sample_clicked', {
-                          tool: tool.mode,
-                          locale,
-                        });
-                        void handleTrySample();
-                      }}
-                      className="inline-flex min-h-[36px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-3.5 py-1.5 text-xs font-semibold text-[#C2410C] transition-colors hover:bg-[#FFEDD5]"
-                    >
-                      <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />
-                      <span>
-                        {isDe
-                          ? 'Beispiel jetzt laden'
-                          : isHi
-                          ? 'Sample Photo Try Karein'
-                          : 'Load & Test Sample'}
-                      </span>
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    </button>
-                  </div>
-
-                  <div className="mt-4 mx-auto max-w-[580px]">
-                    <div className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3">
-                      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-[#4B5563]">
-                        <span>
-                          {isDe
-                            ? 'Eingabe: Handschrift-Foto'
-                            : isHi
-                            ? 'Input: Handwritten Photo'
-                            : tool.mode === 'image-to-code'
-                            ? 'Input: UI Screenshot'
-                            : tool.mode === 'gemini-image-to-prompt'
-                            ? 'Input: Reference Photo'
-                            : 'Input: Handwritten Photo'}
-                        </span>
-                        <span className="font-mono text-[#059669]">
-                          {isDe
-                            ? 'Live-Scan → Weißer Text'
-                            : isHi
-                            ? 'Scan → White-Page Text'
-                            : tool.mode === 'image-to-code'
-                            ? 'Live Scan → .HTML'
-                            : 'Live Scan → White-Page Text'}
-                        </span>
+                <div className="mx-auto mt-7 max-w-[560px]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden">
+                    {/* Base Layer: Realistic Photograph / Visual Input */}
+                    {tool.mode === 'hindi-handwriting-to-text' ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src="/images/hindi-handwriting-sample.jpg"
+                        alt="Realistic handwritten Hindi Devanagari notebook page specimen"
+                        referrerPolicy="no-referrer"
+                        className="relative z-10 h-full w-full object-cover"
+                      />
+                    ) : tool.mode === 'handwriting-to-text' ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={
+                          isDe
+                            ? '/images/german-handwriting-sample.jpg'
+                            : '/images/english-handwriting-sample.jpg'
+                        }
+                        alt={
+                          isDe
+                            ? 'Handschriftliches deutsches Notizbuch-Foto'
+                            : 'Realistic cursive English handwritten notebook page specimen'
+                        }
+                        referrerPolicy="no-referrer"
+                        className="relative z-10 h-full w-full object-cover"
+                      />
+                    ) : tool.mode === 'gemini-image-to-prompt' ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src="/images/image-to-prompt-sample.jpg"
+                        alt="Artisan ceramic coffee mug on warm walnut desk beside sunlit window"
+                        referrerPolicy="no-referrer"
+                        className="relative z-10 h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div className="relative z-10 flex h-full w-full items-center justify-center bg-[#F9FAFB] p-6">
+                        <div className="w-full max-w-[280px] rounded-xl bg-white p-5 shadow-sm">
+                          <div className="flex items-center justify-between">
+                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#EA580C]">
+                              PRO PLAN
+                            </span>
+                            <span className="font-mono text-xs font-bold text-[#111827] tabular-nums">
+                              $29/mo
+                            </span>
+                          </div>
+                          <p className="mt-2 text-sm font-semibold text-[#111827]">
+                            Unlimited Workspace Export
+                          </p>
+                          <div className="mt-3 rounded-lg bg-[#EA580C] px-3 py-2 text-center text-xs font-semibold text-white">
+                            Get Started
+                          </div>
+                        </div>
                       </div>
+                    )}
 
-                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#FFFDF7]">
-                        {/* Base Layer: Realistic Handwriting Photo / Visual Input */}
-                        {tool.mode === 'hindi-handwriting-to-text' ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src="/images/hindi-handwriting-sample.jpg"
-                            alt="Realistic handwritten Hindi Devanagari notebook page specimen"
-                            referrerPolicy="no-referrer"
-                            className="relative z-10 h-full w-full object-cover"
-                          />
-                        ) : tool.mode === 'handwriting-to-text' ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={
-                              isDe
-                                ? '/images/german-handwriting-sample.jpg'
-                                : '/images/english-handwriting-sample.jpg'
-                            }
-                            alt={
-                              isDe
-                                ? 'Handschriftliches deutsches Notizbuch-Foto'
-                                : 'Realistic cursive English handwritten notebook page specimen'
-                            }
-                            referrerPolicy="no-referrer"
-                            className="relative z-10 h-full w-full object-cover"
-                          />
-                        ) : tool.mode === 'image-to-code' ? (
-                          <div className="relative z-10 flex h-full w-full items-center justify-center bg-[#F3F4F6] p-5">
-                            <div className="w-full max-w-[280px] rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
-                              <div className="flex items-center justify-between">
-                                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#EA580C]">
-                                  PRO PLAN
-                                </span>
-                                <span className="font-mono text-xs font-bold text-[#111827] tabular-nums">
-                                  $29/mo
-                                </span>
-                              </div>
-                              <p className="mt-2 text-sm font-semibold text-[#111827]">
-                                Unlimited Workspace Export
-                              </p>
-                              <div className="mt-3 rounded-lg bg-[#EA580C] px-3 py-2 text-center text-xs font-semibold text-white">
-                                Get Started
-                              </div>
-                            </div>
-                          </div>
-                        ) : (
-                          <div className="relative z-10 flex h-full w-full flex-col justify-center bg-gradient-to-br from-[#FFF7ED] via-[#FFEDD5] to-[#FDBA74]/50 p-6 text-[#111827]">
-                            <p className="font-mono text-[11px] font-semibold text-[#9A3412]">
-                              SCENE SPECIMEN · 35MM F/1.8
-                            </p>
-                            <p className="mt-2 text-base font-semibold leading-relaxed text-[#111827]">
-                              Minimalist ceramic coffee cup on walnut desk beside sunlit window, warm morning shadows, shallow depth of field.
-                            </p>
-                          </div>
-                        )}
-
-                        {/* Revealed Overlay Layer: Pure White Background Digital Text Synchronized With Scan Line */}
-                        <div className="ocr-reveal-layer pointer-events-none absolute inset-0 z-20 flex flex-col justify-center !bg-[#FFFFFF] p-6 sm:p-8">
-                          {tool.mode === 'hindi-handwriting-to-text' ? (
-                            <pre className="whitespace-pre-wrap font-mono text-sm leading-[2.1] text-[#111827] sm:text-base">
+                    {/* Revealed Overlay Layer: Seamless Pure White Background Output Synchronized With Scan Line */}
+                    <div className="ocr-reveal-layer pointer-events-none absolute inset-0 z-20 flex flex-col justify-center !bg-[#FFFFFF] p-6 sm:p-8">
+                      {tool.mode === 'hindi-handwriting-to-text' ? (
+                        <pre className="whitespace-pre-wrap font-mono text-sm leading-[2.1] text-[#111827] sm:text-base">
 {`दिनांक: 18 दिसम्बर
 विषय: आधुनिक भारत का इतिहास
 1. भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।
 2. मुख्य बिंदु: मौलिक अधिकार (अनुच्छेद 12-35)`}
-                            </pre>
-                          ) : tool.mode === 'handwriting-to-text' ? (
-                            <pre className="whitespace-pre-wrap font-mono text-sm leading-[2.1] text-[#111827] sm:text-base">
+                        </pre>
+                      ) : tool.mode === 'handwriting-to-text' ? (
+                        <pre className="whitespace-pre-wrap font-mono text-sm leading-[2.1] text-[#111827] sm:text-base">
 {isDe
   ? `Besprechungsnotiz - Projektplan
 - Entwurf bis Freitag prüfen
@@ -2193,10 +2089,10 @@ export function CreatorToolWorkspace({
 - Finalize onboarding checklist
 - Export clean .TXT notes
 - Review draft Friday 4 PM`}
-                            </pre>
-                          ) : tool.mode === 'image-to-code' ? (
-                            <pre className="overflow-x-auto whitespace-pre font-mono text-xs leading-relaxed text-[#111827] sm:text-[13px]">
-{`<div class="rounded-lg border p-4 bg-white">
+                        </pre>
+                      ) : tool.mode === 'image-to-code' ? (
+                        <pre className="overflow-x-auto whitespace-pre font-mono text-xs leading-relaxed text-[#111827] sm:text-[13px]">
+{`<div class="rounded-lg p-4 bg-white">
   <div class="flex justify-between">
     <span class="text-orange-600 font-bold">PRO PLAN</span>
     <span class="font-bold">$29/mo</span>
@@ -2205,29 +2101,27 @@ export function CreatorToolWorkspace({
     Get Started
   </button>
 </div>`}
-                            </pre>
-                          ) : (
-                            <pre className="whitespace-pre-wrap font-mono text-sm leading-relaxed text-[#111827]">
-{`artisan ceramic coffee cup on warm walnut wood desk, soft golden hour window light, natural shadows, 35mm lens, f/1.8 shallow depth of field, clean editorial photography --ar 16:9`}
-                            </pre>
-                          )}
-                        </div>
+                        </pre>
+                      ) : (
+                        <pre className="whitespace-pre-wrap font-mono text-sm leading-relaxed text-[#111827]">
+{`artisan speckled ceramic coffee mug on warm walnut wood desk beside sunlit window, soft golden hour light, leather journal and brass spoon, 35mm f/1.8 shallow depth of field --ar 4:3`}
+                        </pre>
+                      )}
+                    </div>
 
-                        {/* QR-style Optical Corner Viewfinder Brackets */}
-                        <div className="pointer-events-none absolute inset-3 z-30" aria-hidden="true">
-                          <span className="absolute top-0 left-0 h-4 w-4 rounded-tl-sm border-t-2 border-l-2 border-[#EA580C]" />
-                          <span className="absolute top-0 right-0 h-4 w-4 rounded-tr-sm border-t-2 border-r-2 border-[#EA580C]" />
-                          <span className="absolute bottom-0 left-0 h-4 w-4 rounded-bl-sm border-b-2 border-l-2 border-[#EA580C]" />
-                          <span className="absolute right-0 bottom-0 h-4 w-4 rounded-br-sm border-r-2 border-b-2 border-[#EA580C]" />
-                        </div>
+                    {/* Optical Corner Viewfinder Brackets */}
+                    <div className="pointer-events-none absolute inset-3 z-30" aria-hidden="true">
+                      <span className="absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-[#EA580C]" />
+                      <span className="absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-[#EA580C]" />
+                      <span className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-[#EA580C]" />
+                      <span className="absolute right-0 bottom-0 h-4 w-4 border-r-2 border-b-2 border-[#EA580C]" />
+                    </div>
 
-                        {/* Moving Laser Line Scanner Sweep (Reveals White-Background Output Above Beam) */}
-                        <div className="ocr-scan-beam pointer-events-none absolute inset-0 z-30" aria-hidden="true">
-                          <div className="absolute inset-x-0 bottom-0">
-                            <div className="h-14 w-full bg-gradient-to-t from-[#F97316]/25 via-[#F97316]/8 to-transparent" />
-                            <div className="h-[2.5px] w-full bg-[#EA580C] shadow-[0_0_14px_3px_rgba(249,115,22,0.85)]" />
-                          </div>
-                        </div>
+                    {/* Moving Laser Line Scanner Sweep */}
+                    <div className="ocr-scan-beam pointer-events-none absolute inset-0 z-30" aria-hidden="true">
+                      <div className="absolute inset-x-0 bottom-0">
+                        <div className="h-14 w-full bg-gradient-to-t from-[#F97316]/25 via-[#F97316]/8 to-transparent" />
+                        <div className="h-[2.5px] w-full bg-[#EA580C] shadow-[0_0_14px_3px_rgba(249,115,22,0.85)]" />
                       </div>
                     </div>
                   </div>
@@ -2860,6 +2754,39 @@ export function CreatorToolWorkspace({
             )}
           </div>
         )}
+
+        {/* Tool Header & Editorial Content Below Interactive Tool Workspace */}
+        <div className="mx-auto mt-10 max-w-3xl text-center">
+          <h1 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
+            {renderSplitHeadline(tool.h1Title ?? tool.title)}
+          </h1>
+          {(isHindiTool || tool.mode === 'handwriting-to-text') && (
+            <p className="mt-2.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-semibold tracking-tight text-[#059669] sm:text-sm">
+              <span>{isDe ? '100% Kostenlos' : '100% Free'}</span>
+              <span aria-hidden="true" className="text-[#D1D5DB]">
+                &middot;
+              </span>
+              <span>{isDe ? 'Ohne Anmeldung' : 'No Login / Signup'}</span>
+              <span aria-hidden="true" className="text-[#D1D5DB]">
+                &middot;
+              </span>
+              <span>{isDe ? 'Unbegrenzt nutzbar' : 'Unlimited Use'}</span>
+              <span aria-hidden="true" className="text-[#D1D5DB]">
+                &middot;
+              </span>
+              <span className="text-[#EA580C]">
+                {isHindiTool
+                  ? 'AI Editing, Batch OCR, PDF & Camera Scan'
+                  : isDe
+                  ? 'Schreibschrift, Tafeln & Formulare → .TXT'
+                  : 'Cursive, Notebooks, Whiteboards & Instant .TXT'}
+              </span>
+            </p>
+          )}
+          <p className="mx-auto mt-2.5 max-w-2xl text-sm leading-relaxed text-[#6B7280] sm:text-base">
+            {tool.description}
+          </p>
+        </div>
 
         {/* Pre-Scan Lightbox Modal for inspecting rotated/filtered/cropped photo clearly */}
         {isHindiTool &&
