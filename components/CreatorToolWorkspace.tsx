@@ -2092,30 +2092,33 @@ export function CreatorToolWorkspace({
                     </button>
                   </div>
 
-                  <div className="mt-4 grid grid-cols-1 items-stretch gap-4 md:grid-cols-2">
-                    {/* Left: Realistic Handwriting / Visual Input with QR-style Laser Line Scan */}
-                    <div className="flex flex-col rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3">
-                      <div className="mb-2.5 flex items-center justify-between text-[11px] font-semibold text-[#4B5563]">
+                  <div className="mt-4 mx-auto max-w-[580px]">
+                    <div className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3">
+                      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-[#4B5563]">
                         <span>
                           {isDe
                             ? 'Eingabe: Handschrift-Foto'
                             : isHi
-                            ? 'Input: Handwritten Copy Photo'
+                            ? 'Input: Handwritten Photo'
                             : tool.mode === 'image-to-code'
                             ? 'Input: UI Screenshot'
                             : tool.mode === 'gemini-image-to-prompt'
                             ? 'Input: Reference Photo'
                             : 'Input: Handwritten Photo'}
                         </span>
-                        <span className="font-mono text-[#6B7280]">
-                          {tool.mode === 'hindi-handwriting-to-text' ||
-                          tool.mode === 'handwriting-to-text'
-                            ? 'JPG · Optical Scan'
-                            : 'PNG · Optical Scan'}
+                        <span className="font-mono text-[#059669]">
+                          {isDe
+                            ? 'Live-Scan → Weißer Text'
+                            : isHi
+                            ? 'Scan → White-Page Text'
+                            : tool.mode === 'image-to-code'
+                            ? 'Live Scan → .HTML'
+                            : 'Live Scan → White-Page Text'}
                         </span>
                       </div>
 
-                      <div className="relative aspect-[4/3] w-full flex-1 overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#FFFDF7]">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#FFFDF7]">
+                        {/* Base Layer: Realistic Handwriting Photo / Visual Input */}
                         {tool.mode === 'hindi-handwriting-to-text' ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
@@ -2142,7 +2145,7 @@ export function CreatorToolWorkspace({
                           />
                         ) : tool.mode === 'image-to-code' ? (
                           <div className="relative z-10 flex h-full w-full items-center justify-center bg-[#F3F4F6] p-5">
-                            <div className="w-full max-w-[260px] rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm">
+                            <div className="w-full max-w-[280px] rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
                               <div className="flex items-center justify-between">
                                 <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#EA580C]">
                                   PRO PLAN
@@ -2151,82 +2154,36 @@ export function CreatorToolWorkspace({
                                   $29/mo
                                 </span>
                               </div>
-                              <p className="mt-2 text-xs font-semibold text-[#111827]">
+                              <p className="mt-2 text-sm font-semibold text-[#111827]">
                                 Unlimited Workspace Export
                               </p>
-                              <div className="mt-3 rounded-lg bg-[#EA580C] px-3 py-2 text-center text-[11px] font-semibold text-white">
+                              <div className="mt-3 rounded-lg bg-[#EA580C] px-3 py-2 text-center text-xs font-semibold text-white">
                                 Get Started
                               </div>
                             </div>
                           </div>
                         ) : (
-                          <div className="relative z-10 flex h-full w-full flex-col justify-center bg-gradient-to-br from-[#FFF7ED] via-[#FFEDD5] to-[#FDBA74]/50 p-5 text-[#111827]">
+                          <div className="relative z-10 flex h-full w-full flex-col justify-center bg-gradient-to-br from-[#FFF7ED] via-[#FFEDD5] to-[#FDBA74]/50 p-6 text-[#111827]">
                             <p className="font-mono text-[11px] font-semibold text-[#9A3412]">
                               SCENE SPECIMEN · 35MM F/1.8
                             </p>
-                            <p className="mt-1.5 text-sm font-semibold leading-relaxed text-[#111827]">
+                            <p className="mt-2 text-base font-semibold leading-relaxed text-[#111827]">
                               Minimalist ceramic coffee cup on walnut desk beside sunlit window, warm morning shadows, shallow depth of field.
                             </p>
                           </div>
                         )}
 
-                        {/* QR-style Optical Corner Viewfinder Brackets */}
-                        <div className="pointer-events-none absolute inset-2.5 z-20" aria-hidden="true">
-                          <span className="absolute top-0 left-0 h-4 w-4 rounded-tl-sm border-t-2 border-l-2 border-[#EA580C]" />
-                          <span className="absolute top-0 right-0 h-4 w-4 rounded-tr-sm border-t-2 border-r-2 border-[#EA580C]" />
-                          <span className="absolute bottom-0 left-0 h-4 w-4 rounded-bl-sm border-b-2 border-l-2 border-[#EA580C]" />
-                          <span className="absolute right-0 bottom-0 h-4 w-4 rounded-br-sm border-r-2 border-b-2 border-[#EA580C]" />
-                        </div>
-
-                        {/* Moving Laser Line Scanner Sweep (GPU-composited) */}
-                        <div className="ocr-scan-beam pointer-events-none absolute inset-0 z-20" aria-hidden="true">
-                          <div className="absolute inset-x-0 bottom-0">
-                            <div className="h-14 w-full bg-gradient-to-t from-[#F97316]/30 via-[#F97316]/10 to-transparent" />
-                            <div className="h-[2.5px] w-full bg-[#EA580C] shadow-[0_0_14px_3px_rgba(249,115,22,0.85)]" />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Right: Synced Output Text Revealed on Clean White Background */}
-                    <div className="flex flex-col rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3">
-                      <div className="mb-2.5 flex items-center justify-between text-[11px] font-semibold text-[#047857]">
-                        <span>
-                          {isDe
-                            ? 'Ausgabe: Erkannter Text (Weißer Hintergrund)'
-                            : isHi
-                            ? 'Output: Clean White Page Text'
-                            : tool.mode === 'image-to-code'
-                            ? 'Output: Production HTML + Tailwind'
-                            : tool.mode === 'gemini-image-to-prompt'
-                            ? 'Output: Midjourney / Flux Prompt'
-                            : 'Output: Extracted White-Page Text'}
-                        </span>
-                        <span className="font-mono text-[#059669]">
-                          {tool.mode === 'image-to-code' ? '.HTML' : '.TXT / .DOC'}
-                        </span>
-                      </div>
-
-                      <div className="relative aspect-[4/3] w-full flex-1 overflow-hidden rounded-xl border border-[#E5E7EB] !bg-[#FFFFFF] p-4 sm:p-5">
-                        {/* Base Unscanned Skeleton Lines on Pure White Paper */}
-                        <div className="flex h-full flex-col justify-center gap-3.5" aria-hidden="true">
-                          <div className="h-3 w-2/3 rounded bg-[#F3F4F6]" />
-                          <div className="h-3 w-5/6 rounded bg-[#F3F4F6]" />
-                          <div className="h-3 w-full rounded bg-[#F3F4F6]" />
-                          <div className="h-3 w-4/5 rounded bg-[#F3F4F6]" />
-                        </div>
-
-                        {/* Synced Revealed Output Layer on Pure White Background */}
-                        <div className="ocr-reveal-layer absolute inset-0 flex flex-col justify-center !bg-[#FFFFFF] p-4 sm:p-5">
+                        {/* Revealed Overlay Layer: Pure White Background Digital Text Synchronized With Scan Line */}
+                        <div className="ocr-reveal-layer pointer-events-none absolute inset-0 z-20 flex flex-col justify-center !bg-[#FFFFFF] p-6 sm:p-8">
                           {tool.mode === 'hindi-handwriting-to-text' ? (
-                            <pre className="whitespace-pre-wrap font-mono text-xs leading-loose text-[#111827] sm:text-[13px]">
+                            <pre className="whitespace-pre-wrap font-mono text-sm leading-[2.1] text-[#111827] sm:text-base">
 {`दिनांक: 18 दिसम्बर
 विषय: आधुनिक भारत का इतिहास
 1. भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।
 2. मुख्य बिंदु: मौलिक अधिकार (अनुच्छेद 12-35)`}
                             </pre>
                           ) : tool.mode === 'handwriting-to-text' ? (
-                            <pre className="whitespace-pre-wrap font-mono text-xs leading-loose text-[#111827] sm:text-[13px]">
+                            <pre className="whitespace-pre-wrap font-mono text-sm leading-[2.1] text-[#111827] sm:text-base">
 {isDe
   ? `Besprechungsnotiz - Projektplan
 - Entwurf bis Freitag prüfen
@@ -2238,7 +2195,7 @@ export function CreatorToolWorkspace({
 - Review draft Friday 4 PM`}
                             </pre>
                           ) : tool.mode === 'image-to-code' ? (
-                            <pre className="overflow-x-auto whitespace-pre font-mono text-[11px] leading-relaxed text-[#111827] sm:text-xs">
+                            <pre className="overflow-x-auto whitespace-pre font-mono text-xs leading-relaxed text-[#111827] sm:text-[13px]">
 {`<div class="rounded-lg border p-4 bg-white">
   <div class="flex justify-between">
     <span class="text-orange-600 font-bold">PRO PLAN</span>
@@ -2250,17 +2207,25 @@ export function CreatorToolWorkspace({
 </div>`}
                             </pre>
                           ) : (
-                            <pre className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-[#111827]">
+                            <pre className="whitespace-pre-wrap font-mono text-sm leading-relaxed text-[#111827]">
 {`artisan ceramic coffee cup on warm walnut wood desk, soft golden hour window light, natural shadows, 35mm lens, f/1.8 shallow depth of field, clean editorial photography --ar 16:9`}
                             </pre>
                           )}
                         </div>
 
-                        {/* Synced White-Paper Scan Edge Bar */}
-                        <div className="ocr-scan-beam pointer-events-none absolute inset-0 z-20" aria-hidden="true">
+                        {/* QR-style Optical Corner Viewfinder Brackets */}
+                        <div className="pointer-events-none absolute inset-3 z-30" aria-hidden="true">
+                          <span className="absolute top-0 left-0 h-4 w-4 rounded-tl-sm border-t-2 border-l-2 border-[#EA580C]" />
+                          <span className="absolute top-0 right-0 h-4 w-4 rounded-tr-sm border-t-2 border-r-2 border-[#EA580C]" />
+                          <span className="absolute bottom-0 left-0 h-4 w-4 rounded-bl-sm border-b-2 border-l-2 border-[#EA580C]" />
+                          <span className="absolute right-0 bottom-0 h-4 w-4 rounded-br-sm border-r-2 border-b-2 border-[#EA580C]" />
+                        </div>
+
+                        {/* Moving Laser Line Scanner Sweep (Reveals White-Background Output Above Beam) */}
+                        <div className="ocr-scan-beam pointer-events-none absolute inset-0 z-30" aria-hidden="true">
                           <div className="absolute inset-x-0 bottom-0">
-                            <div className="h-8 w-full bg-gradient-to-t from-[#FFF7ED]/90 to-transparent" />
-                            <div className="h-[1.5px] w-full bg-[#F97316]/80" />
+                            <div className="h-14 w-full bg-gradient-to-t from-[#F97316]/25 via-[#F97316]/8 to-transparent" />
+                            <div className="h-[2.5px] w-full bg-[#EA580C] shadow-[0_0_14px_3px_rgba(249,115,22,0.85)]" />
                           </div>
                         </div>
                       </div>

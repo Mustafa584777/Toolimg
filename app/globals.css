@@ -185,14 +185,14 @@ html.dark .upcoming-grey-badge {
     opacity: 0;
   }
   6% {
-    transform: translateY(-96%);
+    transform: translateY(-98%);
     opacity: 1;
   }
-  66% {
+  64% {
     transform: translateY(0%);
     opacity: 1;
   }
-  74% {
+  70% {
     transform: translateY(0%);
     opacity: 0;
   }
@@ -204,38 +204,38 @@ html.dark .upcoming-grey-badge {
 
 @keyframes ocr-text-reveal {
   0% {
-    clip-path: inset(0 0 100% 0);
-    opacity: 1;
+    clip-path: inset(0 0 98% 0);
+    opacity: 0;
   }
   6% {
-    clip-path: inset(0 0 96% 0);
+    clip-path: inset(0 0 98% 0);
     opacity: 1;
   }
-  66% {
+  64% {
     clip-path: inset(0 0 0% 0);
     opacity: 1;
   }
-  92% {
+  90% {
     clip-path: inset(0 0 0% 0);
     opacity: 1;
   }
-  98% {
+  97% {
     clip-path: inset(0 0 0% 0);
     opacity: 0;
   }
   100% {
-    clip-path: inset(0 0 100% 0);
+    clip-path: inset(0 0 98% 0);
     opacity: 0;
   }
 }
 
 .ocr-scan-beam {
-  animation: ocr-scan-sweep 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: ocr-scan-sweep 5.2s linear infinite;
   will-change: transform, opacity;
 }
 
 .ocr-reveal-layer {
-  animation: ocr-text-reveal 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: ocr-text-reveal 5.2s linear infinite;
   will-change: clip-path, opacity;
 }
 
