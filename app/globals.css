@@ -179,8 +179,76 @@ html.dark .upcoming-grey-badge {
   animation-play-state: paused;
 }
 
+@keyframes ocr-scan-sweep {
+  0% {
+    transform: translateY(-98%);
+    opacity: 0;
+  }
+  6% {
+    transform: translateY(-96%);
+    opacity: 1;
+  }
+  66% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  74% {
+    transform: translateY(0%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 0;
+  }
+}
+
+@keyframes ocr-text-reveal {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 1;
+  }
+  6% {
+    clip-path: inset(0 0 96% 0);
+    opacity: 1;
+  }
+  66% {
+    clip-path: inset(0 0 0% 0);
+    opacity: 1;
+  }
+  92% {
+    clip-path: inset(0 0 0% 0);
+    opacity: 1;
+  }
+  98% {
+    clip-path: inset(0 0 0% 0);
+    opacity: 0;
+  }
+  100% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+  }
+}
+
+.ocr-scan-beam {
+  animation: ocr-scan-sweep 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.ocr-reveal-layer {
+  animation: ocr-text-reveal 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: clip-path, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hindi-marquee-track {
     animation: none;
+  }
+  .ocr-scan-beam {
+    display: none;
+  }
+  .ocr-reveal-layer {
+    animation: none;
+    clip-path: inset(0 0 0% 0);
+    opacity: 1;
   }
 }

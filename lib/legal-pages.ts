@@ -25,7 +25,7 @@ const privacyPolicySpec: LegalPageSpec = {
   metaTitle: 'Privacy Policy | toolimg.online',
   metaDescription:
     'Learn how toolimg.online protects your privacy with client-side image processing and transparent data handling for AI vision tools.',
-  updatedAt: 'November 13, 2026',
+  updatedAt: 'December 22, 2026',
   summary:
     'toolimg.online is built around a privacy-first architecture. Local Canvas utilities never transmit your files to any server, and AI-assisted vision utilities process submitted images transiently without storing personal media.',
   sections: [
@@ -39,14 +39,22 @@ const privacyPolicySpec: LegalPageSpec = {
     {
       heading: '2. AI Vision & OCR Tools',
       paragraphs: [
-        'When you explicitly invoke an AI-assisted tool (/ocr/handwriting-to-text, /ocr/hindi-handwriting-to-text, /tools/image-to-code/, or /tools/gemini-image-to-prompt/), the selected image is sent securely over HTTPS to our server endpoint solely to perform the requested OCR, code generation, or prompt analysis.',
+        'When you explicitly invoke an AI-assisted tool (/ocr/handwriting-to-text, /ocr/hindi-handwriting-to-text, /tools/image-to-code, or /tools/gemini-image-to-prompt), the selected image is sent securely over HTTPS to our server endpoint solely to perform the requested OCR, code generation, or prompt analysis.',
         'toolimg.online does not permanently store, index, sell, or publish uploaded images on our servers.',
       ],
     },
     {
-      heading: '3. Cookies, Analytics & Logs',
+      heading: '3. Cookies, Analytics & Microsoft Clarity',
       paragraphs: [
-        'We do not require account sign-ups or personal profiles to use toolimg.online. Basic, non-identifying technical request metrics may be processed by our hosting infrastructure strictly to maintain uptime and prevent abuse.',
+        'We do not require account sign-ups or personal profiles to use toolimg.online. To improve tool reliability, page speed, and usability, we use Google Analytics 4 (GA4) and Microsoft Clarity.',
+        'We partner with Microsoft Clarity to capture how you use and interact with our website through behavioral metrics, heatmaps, and session replay to improve and optimize our tools. Website usage data is captured using first- and third-party cookies and other tracking technologies to determine tool popularity and online interaction flows. Additionally, we use this information for site optimization, fraud/security diagnostics, and UX improvements.',
+        'Images processed locally in browser memory are never transmitted to analytics services, and sensitive text inputs and extracted OCR outputs are automatically masked in session insights. For more information about how Microsoft collects and uses your data, visit the Microsoft Privacy Statement at https://privacy.microsoft.com/en-us/privacystatement.',
+      ],
+      bullets: [
+        'Google Analytics 4 (GA4): Measures aggregated page views, device categories, and anonymized tool interaction events (uploads, scans, copies, and downloads).',
+        'Microsoft Clarity: Captures anonymized click/scroll heatmaps and masked session replays solely to fix usability friction and broken workflows.',
+        'Zero File Capture: Your local images, EXIF photos, and personal documents are never recorded or stored by analytics scripts.',
+        'Opt-Out Controls: You may disable or clear cookies anytime in your browser settings, enable Global Privacy Control (GPC), or use browser tracker-blocking extensions.',
       ],
     },
     {
