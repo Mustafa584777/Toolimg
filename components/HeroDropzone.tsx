@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { InspectedImage } from '@/lib/image-processor';
+import { trackToolEvent } from '@/lib/analytics-events';
 import { useImageSession } from '@/components/ImageSessionProvider';
 
 interface QuickAction {
@@ -56,7 +57,7 @@ export function HeroDropzone() {
     };
   }, [inspected]);
 
-  const handleFile = useCallback(async (file: File) => {
+  const handleFile = useCallback(async (file: File, source: string = 'upload') => {
     setErrorMsg(null);
     setIsInspecting(true);
     try {
@@ -65,6 +66,11 @@ export function HeroDropzone() {
       setInspected((prev) => {
         if (prev?.previewUrl) URL.revokeObjectURL(prev.previewUrl);
         return result;
+      });
+      trackToolEvent('tool_file_selected', {
+        tool: 'hero-dropzone',
+        file_format: result.formatLabel,
+        source,
       });
     } catch {
       setErrorMsg('Unable to read this file. Please choose a valid image.');
@@ -81,7 +87,7 @@ export function HeroDropzone() {
         if (item.type.startsWith('image/')) {
           const file = item.getAsFile();
           if (file) {
-            void handleFile(file);
+            void handleFile(file, 'paste');
             break;
           }
         }
@@ -97,7 +103,7 @@ export function HeroDropzone() {
       setIsDragging(false);
       const droppedFile = e.dataTransfer.files?.[0];
       if (droppedFile) {
-        void handleFile(droppedFile);
+        void handleFile(droppedFile, 'drop');
       }
     },
     [handleFile]
@@ -106,7 +112,7 @@ export function HeroDropzone() {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.files?.[0];
     if (selected) {
-      void handleFile(selected);
+      void handleFile(selected, 'upload');
     }
     e.target.value = '';
   };
@@ -117,7 +123,8 @@ export function HeroDropzone() {
     try {
       const { createSampleImageFile } = await import('@/lib/image-processor');
       const sampleFile = await createSampleImageFile();
-      await handleFile(sampleFile);
+      trackToolEvent('tool_sample_loaded', { tool: 'hero-dropzone' });
+      await handleFile(sampleFile, 'sample');
     } catch {
       setErrorMsg('Could not generate sample image in this browser.');
       setIsInspecting(false);
@@ -137,6 +144,10 @@ export function HeroDropzone() {
     if (inspected?.file) {
       setPendingFile(inspected.file);
     }
+    trackToolEvent('hero_quick_launch', {
+      destination: href,
+      has_image: Boolean(inspected?.file),
+    });
     router.push(href);
   };
 
@@ -379,6 +390,12 @@ export function HeroDropzone() {
                   <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2">
                     <Link
                       href="/ocr/hindi-handwriting-to-text"
+                      onClick={() =>
+                        trackToolEvent('hero_quick_launch', {
+                          destination: '/ocr/hindi-handwriting-to-text',
+                          has_image: false,
+                        })
+                      }
                       className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-3 py-1.5 text-xs font-semibold text-[#C2410C] transition-colors hover:bg-[#FFEDD5]"
                     >
                       <Languages className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -387,6 +404,12 @@ export function HeroDropzone() {
                     </Link>
                     <Link
                       href="/ocr/handwriting-to-text"
+                      onClick={() =>
+                        trackToolEvent('hero_quick_launch', {
+                          destination: '/ocr/handwriting-to-text',
+                          has_image: false,
+                        })
+                      }
                       className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#FDBA74] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
                     >
                       <PenLine className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />
@@ -394,6 +417,12 @@ export function HeroDropzone() {
                     </Link>
                     <Link
                       href="/compress/compress-image-to-50kb"
+                      onClick={() =>
+                        trackToolEvent('hero_quick_launch', {
+                          destination: '/compress/compress-image-to-50kb',
+                          has_image: false,
+                        })
+                      }
                       className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#FDBA74] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
                     >
                       <Gauge className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />
@@ -401,6 +430,12 @@ export function HeroDropzone() {
                     </Link>
                     <Link
                       href="/compress-image-to-20kb"
+                      onClick={() =>
+                        trackToolEvent('hero_quick_launch', {
+                          destination: '/compress-image-to-20kb',
+                          has_image: false,
+                        })
+                      }
                       className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#FDBA74] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
                     >
                       <Gauge className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />
@@ -408,6 +443,12 @@ export function HeroDropzone() {
                     </Link>
                     <Link
                       href="/tools/image-to-code"
+                      onClick={() =>
+                        trackToolEvent('hero_quick_launch', {
+                          destination: '/tools/image-to-code',
+                          has_image: false,
+                        })
+                      }
                       className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#FDBA74] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
                     >
                       <Code2 className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />
@@ -415,6 +456,12 @@ export function HeroDropzone() {
                     </Link>
                     <Link
                       href="/tools/gemini-image-to-prompt"
+                      onClick={() =>
+                        trackToolEvent('hero_quick_launch', {
+                          destination: '/tools/gemini-image-to-prompt',
+                          has_image: false,
+                        })
+                      }
                       className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#FDBA74] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
                     >
                       <Wand2 className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />
@@ -422,6 +469,12 @@ export function HeroDropzone() {
                     </Link>
                     <Link
                       href="/convert/heic-to-jpg"
+                      onClick={() =>
+                        trackToolEvent('hero_quick_launch', {
+                          destination: '/convert/heic-to-jpg',
+                          has_image: false,
+                        })
+                      }
                       className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#FDBA74] hover:bg-[#FFF7ED] hover:text-[#C2410C]"
                     >
                       <RefreshCw className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />

@@ -34,6 +34,7 @@ import {
   type ToolCategory,
   type ToolMode,
 } from '@/lib/tools-data';
+import { trackToolEvent } from '@/lib/analytics-events';
 import { useImageSession } from '@/components/ImageSessionProvider';
 
 interface ToolWorkspaceProps {
@@ -133,7 +134,7 @@ export function ToolWorkspace({
   }, []);
 
   const loadFileIntoWorkspace = useCallback(
-    async (file: File) => {
+    async (file: File, source: string = 'upload') => {
       resetOutputs();
       try {
         const info = await inspectImageFile(file);
@@ -141,13 +142,26 @@ export function ToolWorkspace({
           if (prev?.previewUrl) URL.revokeObjectURL(prev.previewUrl);
           return info;
         });
+        trackToolEvent('tool_file_selected', {
+          tool: mode,
+          file_format: info.formatLabel,
+          source,
+        });
 
         if (mode === 'base64') {
           const dataUrl = await fileToDataUrl(file);
           setBase64Text(dataUrl);
+          trackToolEvent('tool_process_complete', {
+            tool: mode,
+            output_type: 'base64',
+          });
         } else if (mode === 'color-picker') {
           const colors = await extractDominantColors(file, 6);
           setPalette(colors);
+          trackToolEvent('tool_process_complete', {
+            tool: mode,
+            output_type: 'palette',
+          });
         }
       } catch {
         setErrorMsg('Failed to read image in browser.');
@@ -164,7 +178,7 @@ export function ToolWorkspace({
     Promise.resolve().then(() => {
       if (!active) return;
       setPendingFile(null);
-      void loadFileIntoWorkspace(fileToLoad);
+      void loadFileIntoWorkspace(fileToLoad, 'session');
     });
     return () => {
       active = false;
@@ -180,7 +194,7 @@ export function ToolWorkspace({
         if (item.type.startsWith('image/')) {
           const file = item.getAsFile();
           if (file) {
-            void loadFileIntoWorkspace(file);
+            void loadFileIntoWorkspace(file, 'paste');
             break;
           }
         }
@@ -212,7 +226,7 @@ export function ToolWorkspace({
 
   const handleFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
-    if (f) void loadFileIntoWorkspace(f);
+    if (f) void loadFileIntoWorkspace(f, 'upload');
     e.target.value = '';
   };
 
@@ -220,18 +234,20 @@ export function ToolWorkspace({
     e.preventDefault();
     setIsDragging(false);
     const f = e.dataTransfer.files?.[0];
-    if (f) void loadFileIntoWorkspace(f);
+    if (f) void loadFileIntoWorkspace(f, 'drop');
   };
 
   const handleTrySample = async () => {
     const sample = await createSampleImageFile();
-    await loadFileIntoWorkspace(sample);
+    trackToolEvent('tool_sample_loaded', { tool: mode });
+    await loadFileIntoWorkspace(sample, 'sample');
   };
 
   const handleCopy = async (text: string, key: string) => {
     try {
       await navigator.clipboard.writeText(text);
       setCopiedKey(key);
+      trackToolEvent('tool_output_copied', { tool: mode, key });
       setTimeout(() => setCopiedKey(null), 1500);
     } catch {
       // Clipboard fallback ignored
@@ -413,6 +429,10 @@ export function ToolWorkspace({
           ext: blob.type.split('/')[1] || 'png',
         });
       }
+      trackToolEvent('tool_process_complete', {
+        tool: mode,
+        output_type: mode === 'instagram-split' ? 'grid-tiles' : 'image',
+      });
     } catch {
       setErrorMsg(
         'Could not process this file format in your browser. For HEIC files on non-Safari browsers, try JPG, PNG, WebP, or SVG.'
@@ -1093,6 +1113,12 @@ export function ToolWorkspace({
                 <a
                   href={outputUrl}
                   download={`toolimg-${mode}.${outputMeta.ext}`}
+                  onClick={() =>
+                    trackToolEvent('tool_output_downloaded', {
+                      tool: mode,
+                      format: outputMeta.ext,
+                    })
+                  }
                   className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#059669] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#047857]"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
@@ -1120,6 +1146,12 @@ export function ToolWorkspace({
                     key={`${tile.row}-${tile.col}`}
                     href={tile.dataUrl}
                     download={`grid-r${tile.row}-c${tile.col}.png`}
+                    onClick={() =>
+                      trackToolEvent('tool_output_downloaded', {
+                        tool: mode,
+                        format: 'png-tile',
+                      })
+                    }
                     className="group relative overflow-hidden rounded-xl border border-[#E5E7EB] bg-white p-1.5 transition-colors hover:border-[#F97316]"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}

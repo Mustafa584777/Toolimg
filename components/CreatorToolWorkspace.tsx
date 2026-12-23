@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import {
   ArrowLeft,
+  ArrowRight,
   Camera,
   Check,
   Code2,
@@ -47,6 +48,7 @@ import {
   type InspectedImage,
 } from '@/lib/image-processor';
 import { CREATOR_TOOLS, type CreatorToolRoute } from '@/lib/tools-data';
+import { trackToolEvent } from '@/lib/analytics-events';
 import { useImageSession } from '@/components/ImageSessionProvider';
 import { OcrLanguageSwitcher } from '@/components/OcrLanguageSwitcher';
 import {
@@ -308,7 +310,7 @@ export function CreatorToolWorkspace({
   }, []);
 
   const loadHindiFiles = useCallback(
-    async (files: File[], append = false) => {
+    async (files: File[], append = false, source: string = 'upload') => {
       const validFiles = files.filter(
         (f) =>
           f.type.startsWith('image/') ||
@@ -382,6 +384,13 @@ export function CreatorToolWorkspace({
           setSourceImage(newEntries[0].current);
         }
         setShowPreScanPreview(true);
+        trackToolEvent('tool_file_selected', {
+          tool: tool.mode,
+          file_format: newEntries[0]?.current.formatLabel || 'IMAGE',
+          count: newEntries.length,
+          source,
+          locale,
+        });
       } catch {
         setErrorMsg(
           isHi
@@ -390,13 +399,13 @@ export function CreatorToolWorkspace({
         );
       }
     },
-    [hindiQueue, isHi, stopSpeech]
+    [hindiQueue, isHi, locale, stopSpeech, tool.mode]
   );
 
   const loadFile = useCallback(
-    async (file: File) => {
+    async (file: File, source: string = 'upload') => {
       if (isHindiTool) {
-        await loadHindiFiles([file], false);
+        await loadHindiFiles([file], false, source);
         return;
       }
       setErrorMsg(null);
@@ -412,6 +421,12 @@ export function CreatorToolWorkspace({
           if (prev?.previewUrl) URL.revokeObjectURL(prev.previewUrl);
           return inspected;
         });
+        trackToolEvent('tool_file_selected', {
+          tool: tool.mode,
+          file_format: inspected.formatLabel,
+          source,
+          locale,
+        });
       } catch {
         setErrorMsg(
           isDe
@@ -422,7 +437,7 @@ export function CreatorToolWorkspace({
         );
       }
     },
-    [isDe, isHi, isHindiTool, loadHindiFiles]
+    [isDe, isHi, isHindiTool, loadHindiFiles, locale, tool.mode]
   );
 
   const updateActiveHindiTransform = async (patch: {
@@ -509,7 +524,7 @@ export function CreatorToolWorkspace({
     Promise.resolve().then(() => {
       if (!active) return;
       setPendingFile(null);
-      void loadFile(fileToLoad);
+      void loadFile(fileToLoad, 'session');
     });
     return () => {
       active = false;
@@ -525,7 +540,7 @@ export function CreatorToolWorkspace({
         if (item.type.startsWith('image/')) {
           const file = item.getAsFile();
           if (file) {
-            void loadFile(file);
+            void loadFile(file, 'paste');
             break;
           }
         }
@@ -539,9 +554,9 @@ export function CreatorToolWorkspace({
     const fileList = Array.from(e.target.files ?? []);
     if (fileList.length > 0) {
       if (isHindiTool) {
-        void loadHindiFiles(fileList, false);
+        void loadHindiFiles(fileList, false, 'upload');
       } else {
-        void loadFile(fileList[0]);
+        void loadFile(fileList[0], 'upload');
       }
     }
     e.target.value = '';
@@ -550,7 +565,7 @@ export function CreatorToolWorkspace({
   const handleAddPageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const fileList = Array.from(e.target.files ?? []);
     if (fileList.length > 0) {
-      void loadHindiFiles(fileList, true);
+      void loadHindiFiles(fileList, true, 'upload');
     }
     e.target.value = '';
   };
@@ -560,7 +575,7 @@ export function CreatorToolWorkspace({
   ) => {
     const file = e.target.files?.[0];
     if (file) {
-      void loadHindiFiles([file], hindiQueue.length > 0);
+      void loadHindiFiles([file], hindiQueue.length > 0, 'camera');
     }
     e.target.value = '';
   };
@@ -571,9 +586,9 @@ export function CreatorToolWorkspace({
     const fileList = Array.from(e.dataTransfer.files ?? []);
     if (fileList.length > 0) {
       if (isHindiTool) {
-        void loadHindiFiles(fileList, false);
+        void loadHindiFiles(fileList, false, 'drop');
       } else {
-        void loadFile(fileList[0]);
+        void loadFile(fileList[0], 'drop');
       }
     }
   };
@@ -592,7 +607,8 @@ export function CreatorToolWorkspace({
     } else {
       sample = await createSampleImageFile();
     }
-    await loadFile(sample);
+    trackToolEvent('tool_sample_loaded', { tool: tool.mode, locale });
+    await loadFile(sample, 'sample');
   };
 
   const handleCopy = async () => {
@@ -600,6 +616,11 @@ export function CreatorToolWorkspace({
     try {
       await navigator.clipboard.writeText(textOutput);
       setCopied(true);
+      trackToolEvent('tool_output_copied', {
+        tool: tool.mode,
+        variant: 'primary',
+        locale,
+      });
       setTimeout(() => setCopied(false), 1500);
     } catch {
       // Clipboard fallback ignored
@@ -611,6 +632,11 @@ export function CreatorToolWorkspace({
     try {
       await navigator.clipboard.writeText(aiEditedText);
       setAiCopied(true);
+      trackToolEvent('tool_output_copied', {
+        tool: tool.mode,
+        variant: 'ai_edited',
+        locale,
+      });
       setTimeout(() => setAiCopied(false), 1500);
     } catch {
       // Clipboard fallback ignored
@@ -749,6 +775,11 @@ export function CreatorToolWorkspace({
       pre { font-family: inherit; white-space: pre-wrap; word-break: break-word; margin: 0; }
     </style></head><body><header>Extracted via toolimg.online — Hindi Handwriting to Text Converter</header><pre>${escapedText}</pre></body></html>`);
     doc.close();
+    trackToolEvent('tool_output_downloaded', {
+      tool: tool.mode,
+      format: 'pdf',
+      locale,
+    });
     setTimeout(() => {
       try {
         iframe.contentWindow?.focus();
@@ -864,6 +895,12 @@ export function CreatorToolWorkspace({
       setPreviousAiEditedText(null);
       setAiEditLabel(null);
       setRefineError(null);
+      trackToolEvent('tool_process_complete', {
+        tool: tool.mode,
+        pages: itemsToScan.length,
+        output_type: tool.mode === 'image-to-code' ? 'code' : 'text',
+        locale,
+      });
 
       if (isHindiTool && finalOutput.trim()) {
         const label =
@@ -967,6 +1004,11 @@ export function CreatorToolWorkspace({
             : renderFormat === 'image/webp'
             ? 'webp'
             : 'png',
+      });
+      trackToolEvent('tool_process_complete', {
+        tool: tool.mode,
+        output_type: 'image',
+        format: renderFormat,
       });
     } catch {
       setErrorMsg(
@@ -1383,6 +1425,12 @@ export function CreatorToolWorkspace({
                 <a
                   href={renderedUrl}
                   download={`html-render.${renderedMeta.ext}`}
+                  onClick={() =>
+                    trackToolEvent('tool_output_downloaded', {
+                      tool: tool.mode,
+                      format: renderedMeta.ext,
+                    })
+                  }
                   className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#059669] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#047857]"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
@@ -1990,6 +2038,214 @@ export function CreatorToolWorkspace({
               </p>
             )}
 
+            {/* Instant Visual Before -> After Proof Preview (Visible before upload so visitors see real output immediately) */}
+            {(isHindiTool ? hindiQueue.length === 0 : !sourceImage) &&
+              !textOutput &&
+              (tool.mode === 'hindi-handwriting-to-text' ||
+                tool.mode === 'handwriting-to-text' ||
+                tool.mode === 'image-to-code' ||
+                tool.mode === 'gemini-image-to-prompt') && (
+                <div className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-[0_6px_24px_-12px_rgba(17,24,39,0.08)] sm:p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F3F4F6] pb-3">
+                    <div>
+                      <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#EA580C]">
+                        {isDe
+                          ? 'SOFORT-VORSCHAU · VORHER → NACHHER'
+                          : isHi
+                          ? 'LIVE EXAMPLE · HANDWRITING SE UNICODE TEXT'
+                          : 'INSTANT PROOF · BEFORE → AFTER'}
+                      </p>
+                      <h2 className="mt-0.5 font-[family-name:var(--font-display)] text-sm font-bold text-[#111827] sm:text-base">
+                        {tool.mode === 'hindi-handwriting-to-text'
+                          ? isHi
+                            ? 'Dekhein kaise handwritten notes turant shuddh Hindi text bante hain'
+                            : 'See how handwritten Devanagari turns into clean Unicode Hindi text'
+                          : tool.mode === 'handwriting-to-text'
+                          ? isDe
+                            ? 'So verwandelt der Scanner Schreibschrift in editierbaren Text'
+                            : 'See how cursive notebook pages turn into clean editable text'
+                          : tool.mode === 'image-to-code'
+                          ? 'See how a UI screenshot compiles into clean Tailwind HTML'
+                          : 'See how a reference photo turns into a structured generation prompt'}
+                      </h2>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        trackToolEvent('proof_preview_sample_clicked', {
+                          tool: tool.mode,
+                          locale,
+                        });
+                        void handleTrySample();
+                      }}
+                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-3.5 py-1.5 text-xs font-semibold text-[#C2410C] transition-colors hover:bg-[#FFEDD5]"
+                    >
+                      <Sparkles className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+                      <span>
+                        {isDe
+                          ? 'Beispiel jetzt laden'
+                          : isHi
+                          ? 'Sample Load Karein'
+                          : 'Load & Test Sample'}
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  <div className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-2">
+                    {/* Left: Realistic Visual Input Specimen */}
+                    <div className="rounded-xl border border-[#E5E7EB] bg-[#FFFDF7] p-3.5">
+                      <div className="mb-2 flex items-center justify-between text-[11px] font-semibold text-[#6B7280]">
+                        <span>
+                          {isDe
+                            ? 'Eingabe: Notizbuch-Foto'
+                            : isHi
+                            ? 'Input: Handwritten Copy Photo'
+                            : tool.mode === 'image-to-code'
+                            ? 'Input: UI Screenshot'
+                            : tool.mode === 'gemini-image-to-prompt'
+                            ? 'Input: Reference Photo'
+                            : 'Input: Handwritten Photo'}
+                        </span>
+                        <span className="font-mono text-[#9CA3AF]">JPG / PNG</span>
+                      </div>
+
+                      {tool.mode === 'hindi-handwriting-to-text' ? (
+                        <div className="space-y-1.5 rounded-lg border border-[#F3E8D2] bg-[#FFFDF5] px-3.5 py-3 font-serif italic text-[13px] leading-relaxed text-[#1E3A8A]">
+                          <p className="border-b border-[#DBEAFE] pb-1">
+                            दिनांक: 18 दिसम्बर
+                          </p>
+                          <p className="border-b border-[#DBEAFE] pb-1">
+                            विषय: आधुनिक भारत का इतिहास
+                          </p>
+                          <p className="border-b border-[#DBEAFE] pb-1">
+                            १. भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।
+                          </p>
+                          <p className="border-b border-[#DBEAFE] pb-1">
+                            २. मुख्य बिंदु: मौलिक अधिकार (अनुच्छेद 12–35)
+                          </p>
+                        </div>
+                      ) : tool.mode === 'handwriting-to-text' ? (
+                        <div className="space-y-1.5 rounded-lg border border-[#F3E8D2] bg-[#FFFDF5] px-3.5 py-3 font-serif italic text-[13px] leading-relaxed text-[#1E3A8A]">
+                          {isDe ? (
+                            <>
+                              <p className="border-b border-[#DBEAFE] pb-1">
+                                Besprechungsnotiz — Projektplan
+                              </p>
+                              <p className="border-b border-[#DBEAFE] pb-1">
+                                • Entwurf bis Freitag 16:00 Uhr prüfen
+                              </p>
+                              <p className="border-b border-[#DBEAFE] pb-1">
+                                • Handschrift sauber als .TXT exportieren
+                              </p>
+                              <p className="border-b border-[#DBEAFE] pb-1">
+                                • Nächster Termin: Montag 10:00 Uhr
+                              </p>
+                            </>
+                          ) : (
+                            <>
+                              <p className="border-b border-[#DBEAFE] pb-1">
+                                Meeting Notes — Q4 Product Launch
+                              </p>
+                              <p className="border-b border-[#DBEAFE] pb-1">
+                                • Finalize onboarding checklist &amp; copy
+                              </p>
+                              <p className="border-b border-[#DBEAFE] pb-1">
+                                • Export handwritten notes to .TXT
+                              </p>
+                              <p className="border-b border-[#DBEAFE] pb-1">
+                                • Action: Review draft Friday 4:00 PM
+                              </p>
+                            </>
+                          )}
+                        </div>
+                      ) : tool.mode === 'image-to-code' ? (
+                        <div className="rounded-lg border border-[#E5E7EB] bg-white p-3.5 shadow-2xs">
+                          <div className="flex items-center justify-between">
+                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#EA580C]">
+                              PRO PLAN
+                            </span>
+                            <span className="font-mono text-xs font-bold text-[#111827] tabular-nums">
+                              $29/mo
+                            </span>
+                          </div>
+                          <p className="mt-1.5 text-xs font-semibold text-[#111827]">
+                            Unlimited Workspace Export
+                          </p>
+                          <div className="mt-2.5 rounded-lg bg-[#EA580C] px-3 py-1.5 text-center text-[11px] font-semibold text-white">
+                            Get Started
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="rounded-lg border border-[#E5E7EB] bg-gradient-to-br from-[#FFF7ED] via-[#FFEDD5] to-[#FDBA74]/40 p-3.5 text-[#111827]">
+                          <p className="font-mono text-[11px] font-semibold text-[#9A3412]">
+                            SCENE SPECIMEN · 35MM F/1.8
+                          </p>
+                          <p className="mt-1 text-xs font-semibold text-[#111827]">
+                            Minimalist ceramic coffee cup on walnut desk beside sunlit window, warm morning shadows, shallow depth of field.
+                          </p>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Right: Extracted Clean Digital Output */}
+                    <div className="rounded-xl border border-[#A7F3D0] bg-[#ECFDF5]/40 p-3.5">
+                      <div className="mb-2 flex items-center justify-between text-[11px] font-semibold text-[#047857]">
+                        <span>
+                          {isDe
+                            ? 'Ausgabe: Bearbeitbarer Text'
+                            : isHi
+                            ? 'Output: Shuddh Copy-Paste Unicode Text'
+                            : tool.mode === 'image-to-code'
+                            ? 'Output: Production HTML + Tailwind'
+                            : tool.mode === 'gemini-image-to-prompt'
+                            ? 'Output: Midjourney / Flux Prompt'
+                            : 'Output: Clean Editable Text'}
+                        </span>
+                        <span className="font-mono text-[#059669]">
+                          {tool.mode === 'image-to-code' ? '.HTML' : '.TXT / .DOC'}
+                        </span>
+                      </div>
+
+                      {tool.mode === 'hindi-handwriting-to-text' ? (
+                        <pre className="whitespace-pre-wrap rounded-lg border border-[#D1FAE5] bg-white px-3.5 py-3 font-mono text-xs leading-relaxed text-[#111827]">
+{`दिनांक: 18 दिसम्बर
+विषय: आधुनिक भारत का इतिहास
+1. भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।
+2. मुख्य बिंदु: मौलिक अधिकार (अनुच्छेद 12–35)`}
+                        </pre>
+                      ) : tool.mode === 'handwriting-to-text' ? (
+                        <pre className="whitespace-pre-wrap rounded-lg border border-[#D1FAE5] bg-white px-3.5 py-3 font-mono text-xs leading-relaxed text-[#111827]">
+{isDe
+  ? `Besprechungsnotiz — Projektplan
+• Entwurf bis Freitag 16:00 Uhr prüfen
+• Handschrift sauber als .TXT exportieren
+• Nächster Termin: Montag 10:00 Uhr`
+  : `Meeting Notes — Q4 Product Launch
+• Finalize onboarding checklist & copy
+• Export handwritten notes to .TXT
+• Action: Review draft Friday 4:00 PM`}
+                        </pre>
+                      ) : tool.mode === 'image-to-code' ? (
+                        <pre className="overflow-x-auto whitespace-pre rounded-lg border border-[#D1FAE5] bg-white px-3.5 py-3 font-mono text-[11px] leading-relaxed text-[#111827]">
+{`<div class="rounded-lg border p-4 bg-white">
+  <div class="flex justify-between">
+    <span class="text-orange-600 font-bold">PRO PLAN</span>
+    <span class="font-bold">$29/mo</span>
+  </div>
+  <button class="mt-3 w-full bg-orange-600 text-white py-1.5 rounded-lg">Get Started</button>
+</div>`}
+                        </pre>
+                      ) : (
+                        <pre className="whitespace-pre-wrap rounded-lg border border-[#D1FAE5] bg-white px-3.5 py-3 font-mono text-[11px] leading-relaxed text-[#111827]">
+{`artisan ceramic coffee cup on warm walnut wood desk, soft golden hour window light, natural shadows, 35mm lens, f/1.8 shallow depth of field, clean editorial photography --ar 16:9`}
+                        </pre>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+
             {textOutput && (
               <div className="mt-6 space-y-3 border-t border-[#F3F4F6] pt-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2142,6 +2398,13 @@ export function CreatorToolWorkspace({
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() =>
+                            trackToolEvent('tool_output_shared', {
+                              tool: tool.mode,
+                              channel: 'whatsapp',
+                              locale,
+                            })
+                          }
                           className="inline-flex items-center gap-1.5 rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-1.5 text-xs font-semibold text-[#047857] hover:bg-[#D1FAE5]"
                         >
                           <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -2165,6 +2428,13 @@ export function CreatorToolWorkspace({
                               .replace(/>/g, '&gt;')}</body></html>`
                           )}`}
                           download="hindi-handwriting-to-text.doc"
+                          onClick={() =>
+                            trackToolEvent('tool_output_downloaded', {
+                              tool: tool.mode,
+                              format: 'doc',
+                              locale,
+                            })
+                          }
                           className="inline-flex items-center gap-1.5 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-3 py-1.5 text-xs font-semibold text-[#C2410C] hover:bg-[#FFEDD5]"
                         >
                           <Download className="h-3.5 w-3.5" />
@@ -2176,6 +2446,13 @@ export function CreatorToolWorkspace({
                             textOutput
                           )}`}
                           download="hindi-handwriting-notes.md"
+                          onClick={() =>
+                            trackToolEvent('tool_output_downloaded', {
+                              tool: tool.mode,
+                              format: 'md',
+                              locale,
+                            })
+                          }
                           className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#FDBA74] hover:bg-[#FFF7ED]"
                         >
                           <Download className="h-3.5 w-3.5" />
@@ -2187,6 +2464,13 @@ export function CreatorToolWorkspace({
                             buildCsvPayload(textOutput)
                           )}`}
                           download="hindi-handwriting-table.csv"
+                          onClick={() =>
+                            trackToolEvent('tool_output_downloaded', {
+                              tool: tool.mode,
+                              format: 'csv',
+                              locale,
+                            })
+                          }
                           className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#FDBA74] hover:bg-[#FFF7ED]"
                         >
                           <Download className="h-3.5 w-3.5" />
@@ -2202,6 +2486,13 @@ export function CreatorToolWorkspace({
                       download={`${tool.slug}.${
                         tool.mode === 'image-to-code' ? 'html' : 'txt'
                       }`}
+                      onClick={() =>
+                        trackToolEvent('tool_output_downloaded', {
+                          tool: tool.mode,
+                          format: tool.mode === 'image-to-code' ? 'html' : 'txt',
+                          locale,
+                        })
+                      }
                       className="inline-flex items-center gap-1.5 rounded-xl bg-[#059669] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#047857]"
                     >
                       <Download className="h-3.5 w-3.5" />
@@ -2492,6 +2783,13 @@ export function CreatorToolWorkspace({
                               .replace(/>/g, '&gt;')}</body></html>`
                           )}`}
                           download="hindi-notes-ai-edited.doc"
+                          onClick={() =>
+                            trackToolEvent('tool_output_downloaded', {
+                              tool: tool.mode,
+                              format: 'doc_ai',
+                              locale,
+                            })
+                          }
                           className="inline-flex items-center gap-1.5 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-3 py-1.5 text-xs font-semibold text-[#C2410C] hover:bg-[#FFEDD5]"
                         >
                           <Download className="h-3.5 w-3.5" />
@@ -2501,6 +2799,13 @@ export function CreatorToolWorkspace({
                         <a
                           href={`data:text/plain;charset=utf-8,${encodeURIComponent(aiEditedText)}`}
                           download="hindi-notes-ai-edited.txt"
+                          onClick={() =>
+                            trackToolEvent('tool_output_downloaded', {
+                              tool: tool.mode,
+                              format: 'txt_ai',
+                              locale,
+                            })
+                          }
                           className="inline-flex items-center gap-1.5 rounded-xl bg-[#059669] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#047857]"
                         >
                           <Download className="h-3.5 w-3.5" />
@@ -2658,7 +2963,7 @@ export function CreatorToolWorkspace({
               isHi={isHi}
               onClose={() => setCameraModalOpen(false)}
               onCaptureFile={(file) =>
-                void loadHindiFiles([file], hindiQueue.length > 0)
+                void loadHindiFiles([file], hindiQueue.length > 0, 'camera')
               }
               onFallbackNativeCamera={() => cameraInputRef.current?.click()}
             />
